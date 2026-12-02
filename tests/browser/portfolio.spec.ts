@@ -88,6 +88,27 @@ test('prefix search lists elephant-goldfish without an empty answer', async ({ p
   await expect(dialog).toHaveCount(0)
 })
 
+test('search preserves Home and End text editing while navigating results', async ({ page }) => {
+  await page.route('**/api/search', route => route.fulfill({ json: { answer: '' } }))
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Search', exact: true }).click()
+  const input = page.getByRole('combobox')
+  await input.fill('design')
+  await expect(page.getByRole('option').nth(1)).toBeVisible()
+  await input.press('ArrowDown')
+  await expect(input).toHaveAttribute('aria-activedescendant', 'command-palette-option-1')
+  await input.evaluate(el => (el as HTMLInputElement).setSelectionRange(3, 3))
+
+  await input.press('Home')
+  await expect(input).toHaveJSProperty('selectionStart', 0)
+  await input.press('End')
+  await expect(input).toHaveJSProperty('selectionStart', 6)
+  await input.press('Shift+Home')
+  await expect(input).toHaveJSProperty('selectionStart', 0)
+  await expect(input).toHaveJSProperty('selectionEnd', 6)
+  await expect(input).toHaveAttribute('aria-activedescendant', 'command-palette-option-1')
+})
+
 test('long search answers remain scrollable without hiding local results', async ({ page }, testInfo) => {
   await page.route('**/api/search', route => route.fulfill({ json: {
     answer: 'This is an example answer about the projects and experience on this portfolio. '.repeat(28)
