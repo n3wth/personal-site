@@ -976,6 +976,18 @@ test('compact header is flush and its menu remains usable over photographs', asy
   await expect.poll(() => page.evaluate(() => scrollY)).toBe(0)
 })
 
+test('reselecting the current section restores compact menu focus', async ({ page }) => {
+  test.skip(page.viewportSize()!.width >= 1024, 'Compact navigation only')
+  await page.goto('/work')
+  const toggle = page.getByRole('button', { name: 'Open menu', exact: true })
+  await toggle.click()
+  const menu = page.locator('#primary-navigation')
+  await menu.getByRole('link', { name: 'Work', exact: true }).press('Enter')
+  await expect(menu).toBeHidden()
+  await expect(toggle).toBeFocused()
+  await expect(page).toHaveURL(/\/work$/)
+})
+
 test('primary navigation opens Work', async ({ page }) => {
   await page.goto('/art')
   const work = page.locator('#primary-navigation').getByRole('link', { name: 'Work', exact: true })
