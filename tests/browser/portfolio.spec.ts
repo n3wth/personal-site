@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test'
+import { chromium, test, expect } from '@playwright/test'
 
 test('search loads on demand and keeps keyboard focus across reopening', async ({ page }) => {
   const chunks: string[] = []
@@ -944,6 +944,23 @@ test('compact header is flush and its menu remains usable over photographs', asy
   await expect(currentSection).toHaveText('Work')
   await expect(menu).not.toBeVisible()
   await expect.poll(() => page.evaluate(() => scrollY)).toBe(0)
+})
+
+test('compact navigation keeps menu on screen with enlarged default text', async ({ baseURL }, testInfo) => {
+  test.skip(testInfo.project.use.viewport?.width !== 390, 'Checks a single compact viewport')
+  const browser = await chromium.launch({ args: ['--blink-settings=defaultFontSize=32'] })
+  try {
+    const page = await browser.newPage({ baseURL, viewport: { width: 320, height: 900 } })
+    await page.goto('/thinking')
+    await expect(page.locator('.portfolio-nav-context')).toBeHidden()
+    const menu = page.getByRole('button', { name: 'Open menu', exact: true })
+    const bounds = await menu.boundingBox()
+    expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(320)
+    await menu.click()
+    await expect(page.locator('#primary-navigation')).toBeVisible()
+  } finally {
+    await browser.close()
+  }
 })
 
 test('primary navigation opens Work', async ({ page }) => {

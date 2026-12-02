@@ -19,7 +19,7 @@
 
 .portfolio-nav-context { display: none; }
 
-@media (width < 1024px) {
+@media (20em <= width < 1024px) {
   .portfolio-nav-context {
     display: inline-block;
     margin-inline-start: var(--spacing-2);
