@@ -1,6 +1,6 @@
 import { type MouseEvent } from 'react'
 import { Search } from 'lucide-react'
-import { SiteNavigation } from '@n3wth/ui/site'
+import { SiteNavigation, SiteText } from '@n3wth/ui/site'
 import { navigation, sections } from '../data/content'
 import { useHydrated } from '../lib/navigation'
 
@@ -10,6 +10,7 @@ const topNavigation = [sections.art, ...navigation.filter(item => item !== secti
 
 export function Nav({ onOpenSearch, searchOpen = false, pathname = '/' }: NavProps) {
   const ready = useHydrated()
+  const currentSection = topNavigation.find(({ href }) => pathname === href || pathname.startsWith(`${href}/`))
   const sameRouteClick = (href: string) => (event: MouseEvent<HTMLAnchorElement>) => {
     if (href !== pathname || event.defaultPrevented || event.button !== 0
       || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
@@ -30,10 +31,12 @@ export function Nav({ onOpenSearch, searchOpen = false, pathname = '/' }: NavPro
       staticCompactFallback
       menuLabel="Open menu"
       data-nosnippet
-      brand={<a href="/" aria-label="Oliver Newth — home" onClick={sameRouteClick('/')}>Oliver Newth</a>}
+      brand={<>
+        <a href="/" aria-label="Oliver Newth — home" onClick={sameRouteClick('/')}>Oliver Newth</a>
+        {currentSection && <SiteText as="span" variant="supporting" className="portfolio-nav-context" aria-hidden="true">{currentSection.name}</SiteText>}
+      </>}
       links={topNavigation.map((item) => {
-        const active = pathname === item.href || pathname.startsWith(`${item.href}/`)
-        return <a key={item.href} href={item.href} aria-current={active ? 'page' : undefined} onClick={sameRouteClick(item.href)}>{item.name}</a>
+        return <a key={item.href} href={item.href} aria-current={item === currentSection ? 'page' : undefined} onClick={sameRouteClick(item.href)}>{item.name}</a>
       })}
       actions={<>
         {onOpenSearch && (

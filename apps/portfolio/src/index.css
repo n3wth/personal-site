@@ -17,6 +17,18 @@
 
 /* Fonts are supplied by @n3wth/ui/site.css. */
 
+.portfolio-nav-context { display: none; }
+
+@media (20em <= width < 1024px) {
+  .portfolio-nav-context {
+    display: inline-block;
+    margin-inline-start: var(--spacing-2);
+    padding-inline-start: var(--spacing-2);
+    border-inline-start: 1px solid var(--color-border-emphasized);
+    white-space: nowrap;
+  }
+}
+
 /* Bare-name aliases for var() usage outside utilities. Values are sourced
    from the shared Astryx design tokens — no re-hardcoding.
    --ink-label: accessible label tone for small meta;
