@@ -54,13 +54,35 @@ if (path.startsWith('thinking/')) schemas.push(buildArticleSchema({ url, title: 
     {[...siteSchema, ...schemas].map(schema => <script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />)}
     <script>import '../lib/initializeAnalytics'</script>
     <style is:inline>@view-transition { navigation: auto; }</style>
+    <link rel="expect" href="#portfolio-header" blocking="render" />
     <script is:inline>
       // Reduced motion swaps documents without the native cross-fade.
       for (var type of ['pageswap', 'pagereveal']) {
         window.addEventListener(type, function (event) {
           if (!event.viewTransition) return
           event.viewTransition.ready.catch(function () {})
-          if (matchMedia('(prefers-reduced-motion: reduce)').matches) event.viewTransition.skipTransition()
+          if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            event.viewTransition.skipTransition()
+            return
+          }
+          if (event.type !== 'pagereveal') return
+          var island = document.getElementById('primary-navigation')?.parentElement
+          if (!island) {
+            event.viewTransition.skipTransition()
+            return
+          }
+          // The transition overlay sits above fixed elements. Cut out the live navbar.
+          var { left, right, top, bottom } = island.getBoundingClientRect()
+          var radius = parseFloat(getComputedStyle(island).borderTopLeftRadius)
+          var viewport = `M 0 0 H ${innerWidth} V ${innerHeight} H 0 Z`
+          var navbar = `M ${left + radius} ${top} H ${right - radius}
+            Q ${right} ${top} ${right} ${top + radius} V ${bottom - radius}
+            Q ${right} ${bottom} ${right - radius} ${bottom} H ${left + radius}
+            Q ${left} ${bottom} ${left} ${bottom - radius} V ${top + radius}
+            Q ${left} ${top} ${left + radius} ${top} Z`
+          document.documentElement.style.setProperty('--route-transition-clip', `path(evenodd, "${viewport} ${navbar.replace(/\s+/g, ' ')}")`)
+          var clearClip = function () { document.documentElement.style.removeProperty('--route-transition-clip') }
+          event.viewTransition.finished.then(clearClip, clearClip)
         })
       }
       // Set the artwork harmony before first paint so it carries across pages.
