@@ -909,6 +909,9 @@ test('compact header is flush and its menu remains usable over photographs', asy
   test.skip(page.viewportSize()!.width >= 1024, 'Compact navigation only')
   await page.goto('/art')
   const bar = page.locator('header .n3wth-site-navigation-island')
+  const currentSection = bar.locator('.portfolio-nav-context')
+  await expect(currentSection).toBeVisible()
+  await expect(currentSection).toHaveText('Art')
   await expect(bar).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
   await page.getByRole('button', { name: 'Open menu', exact: true }).click()
   await expect(bar).not.toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
@@ -938,6 +941,7 @@ test('compact header is flush and its menu remains usable over photographs', asy
   await toggle.click()
   await menu.getByRole('link', { name: 'Work', exact: true }).click()
   await expect(page).toHaveURL(/\/work$/)
+  await expect(currentSection).toHaveText('Work')
   await expect(menu).not.toBeVisible()
   await expect.poll(() => page.evaluate(() => scrollY)).toBe(0)
 })
@@ -951,6 +955,9 @@ test('primary navigation opens Work', async ({ page }) => {
   }
   await work.click()
   await expect(page).toHaveURL(/\/work$/)
+  if (page.viewportSize()!.width >= 1024) {
+    await expect(page.locator('.portfolio-nav-context')).toBeHidden()
+  }
   await expect(page.locator('h1').first()).toBeVisible()
 })
 
