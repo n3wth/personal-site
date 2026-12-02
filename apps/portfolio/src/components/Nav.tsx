@@ -23,6 +23,7 @@ export function Nav({ onOpenSearch, searchOpen = false, pathname = '/' }: NavPro
       controlsReady={ready}
       collapseAt="lg"
       compactBar
+      staticCompactFallback
       menuLabel="Open menu"
       data-nosnippet
       brand={<a href="/" aria-label="Oliver Newth — home" onClick={sameRouteClick('/')}>Oliver Newth</a>}

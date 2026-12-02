@@ -867,12 +867,27 @@ test('home keeps ordinary writing navigation when WebGL is unavailable', async (
   await expect(page.getByRole('heading', { level: 1, name: '5 Whys', exact: true })).toBeVisible()
 })
 
-test('home renders the ribbon and navigation without JavaScript', async ({ browser, baseURL, viewport }) => {
+test('home renders the ribbon and navigation without JavaScript', async ({ browser, baseURL, viewport }, testInfo) => {
   const page = await browser.newPage({ baseURL, viewport, javaScriptEnabled: false })
   await page.goto('/')
   await expect(page.locator('.home-contours__terrain')).toBeVisible()
   await expect(page.getByRole('progressbar')).toHaveCount(0)
-  await expect(page.locator('#primary-navigation a[href="/work"]')).toHaveCount(1)
+  const nav = page.getByRole('navigation', { name: 'Primary', exact: true })
+  await expect(nav.getByRole('link')).toHaveText(['Art', 'Work', 'Projects', 'Thinking', 'Library', 'Contact'])
+  if (page.viewportSize()!.width < 1024) {
+    await expect(page.getByRole('button', { name: 'Open menu', exact: true })).toHaveCount(0)
+    await expect(page.getByRole('button', { name: 'Search', exact: true })).toHaveCount(0)
+    for (const link of await nav.getByRole('link').all()) {
+      await expect(link).toBeInViewport()
+      const bounds = await link.boundingBox()
+      expect(bounds?.width).toBeGreaterThanOrEqual(44)
+      expect(bounds?.height).toBeGreaterThanOrEqual(44)
+    }
+    await page.screenshot({ path: testInfo.outputPath('navigation-without-js.png') })
+  }
+  await nav.getByRole('link', { name: 'Work', exact: true }).click()
+  await expect(page).toHaveURL(/\/work$/)
+  await expect(nav.getByRole('link', { name: 'Work', exact: true })).toHaveAttribute('aria-current', 'page')
   await page.close()
 })
 

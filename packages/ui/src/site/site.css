@@ -332,6 +332,38 @@ html[data-astryx-theme='n3wth'] {
   .n3wth-site-navigation--compact-bar { --compact-gutter: var(--spacing-12); }
 }
 
+@media (max-width: 1023px) and (scripting: none) {
+  .n3wth-site-navigation--static-fallback {
+    position: relative;
+  }
+  .n3wth-site-navigation--static-fallback .n3wth-site-navigation-island {
+    height: auto;
+    flex-wrap: wrap;
+    gap: 0;
+  }
+  .n3wth-site-navigation--static-fallback .n3wth-site-navigation-links {
+    position: static;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0;
+    width: 100%;
+    max-height: none;
+    overflow: visible;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+  .n3wth-site-navigation--static-fallback .n3wth-site-navigation-links a {
+    min-width: 44px;
+    justify-content: center;
+    padding-inline: var(--spacing-1);
+  }
+  .n3wth-site-navigation--static-fallback :is(.n3wth-site-navigation-actions, .n3wth-site-navigation-toggle) {
+    display: none;
+  }
+}
+
 .n3wth-site-footer {
   padding-block: 24px;
   border-top: 1px solid var(--color-border);
