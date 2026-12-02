@@ -543,12 +543,6 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
     } else if (event.key === 'ArrowUp') {
       event.preventDefault()
       setActiveIndex((index) => (index - 1 + flat.length) % flat.length)
-    } else if (event.key === 'Home') {
-      event.preventDefault()
-      setActiveIndex(0)
-    } else if (event.key === 'End') {
-      event.preventDefault()
-      setActiveIndex(flat.length - 1)
     } else if (event.key === 'Enter') {
       event.preventDefault()
       const item = flat[safeIndex]

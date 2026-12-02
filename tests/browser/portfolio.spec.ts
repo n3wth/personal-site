@@ -88,6 +88,27 @@ test('prefix search lists elephant-goldfish without an empty answer', async ({ p
   await expect(dialog).toHaveCount(0)
 })
 
+test('search preserves Home and End text editing while navigating results', async ({ page }) => {
+  await page.route('**/api/search', route => route.fulfill({ json: { answer: '' } }))
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Search', exact: true }).click()
+  const input = page.getByRole('combobox')
+  await input.fill('design')
+  await expect(page.getByRole('option').nth(1)).toBeVisible()
+  await input.press('ArrowDown')
+  await expect(input).toHaveAttribute('aria-activedescendant', 'command-palette-option-1')
+  await input.evaluate(el => (el as HTMLInputElement).setSelectionRange(3, 3))
+
+  await input.press('Home')
+  await expect(input).toHaveJSProperty('selectionStart', 0)
+  await input.press('End')
+  await expect(input).toHaveJSProperty('selectionStart', 6)
+  await input.press('Shift+Home')
+  await expect(input).toHaveJSProperty('selectionStart', 0)
+  await expect(input).toHaveJSProperty('selectionEnd', 6)
+  await expect(input).toHaveAttribute('aria-activedescendant', 'command-palette-option-1')
+})
+
 test('long search answers remain scrollable without hiding local results', async ({ page }, testInfo) => {
   await page.route('**/api/search', route => route.fulfill({ json: {
     answer: 'This is an example answer about the projects and experience on this portfolio. '.repeat(28)
@@ -895,13 +916,26 @@ test('Art shows its opening sweep before the scene JavaScript loads', async ({ p
 test('Art preserves its light routes and selects a smaller opening photo on phones', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   await page.goto('/art')
-  await expect(page.locator('svg[data-story-ready] [data-art-route]')).toHaveCount(24)
+  await expect(page.locator('svg[data-story-ready] [data-art-route]:not(.section-story__transfer)')).toHaveCount(24)
   const photo = page.locator('.art-opening-image img')
   await expect(photo).toHaveAttribute('loading', 'lazy')
   await photo.scrollIntoViewIfNeeded()
   await expect.poll(() => photo.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0)
   if (page.viewportSize()!.width < 768) {
     expect(await photo.evaluate((image: HTMLImageElement) => image.currentSrc)).toMatch(/them-(800|1200)\.webp$/)
+  }
+})
+
+test('Art serves responsive photos for each installation after the opener', async ({ page }) => {
+  await page.goto('/art')
+  for (const name of ['pink-triangle', 'circle-of-light']) {
+    const photo = page.locator(`#${name} img`)
+    await expect(photo).toHaveAttribute('loading', 'lazy')
+    await photo.scrollIntoViewIfNeeded()
+    await expect.poll(() => photo.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0)
+    const source = await photo.evaluate((image: HTMLImageElement) => new URL(image.currentSrc).pathname)
+    const variant = page.viewportSize()!.width < 768 ? '-640' : ''
+    expect(source).toBe(`/images/installations/${name}${variant}.webp`)
   }
 })
 
@@ -961,6 +995,18 @@ test('compact navigation keeps menu on screen with enlarged default text', async
   } finally {
     await browser.close()
   }
+})
+
+test('reselecting the current section restores compact menu focus', async ({ page }) => {
+  test.skip(page.viewportSize()!.width >= 1024, 'Compact navigation only')
+  await page.goto('/work')
+  const toggle = page.getByRole('button', { name: 'Open menu', exact: true })
+  await toggle.click()
+  const menu = page.locator('#primary-navigation')
+  await menu.getByRole('link', { name: 'Work', exact: true }).press('Enter')
+  await expect(menu).toBeHidden()
+  await expect(toggle).toBeFocused()
+  await expect(page).toHaveURL(/\/work$/)
 })
 
 test('primary navigation opens Work', async ({ page }) => {

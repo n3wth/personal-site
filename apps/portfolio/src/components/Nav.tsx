@@ -15,6 +15,10 @@ export function Nav({ onOpenSearch, searchOpen = false, pathname = '/' }: NavPro
     if (href !== pathname || event.defaultPrevented || event.button !== 0
       || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
     event.preventDefault()
+    const menu = event.currentTarget.closest('#primary-navigation')
+    menu?.parentElement?.querySelector<HTMLButtonElement>(
+      `button[aria-controls="${menu.id}"][aria-expanded="true"]`,
+    )?.focus({ preventScroll: true })
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' })
   }
