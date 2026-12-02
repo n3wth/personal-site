@@ -609,6 +609,12 @@ test('the top navigation stays visible and receives pointer input during transit
   await page.addInitScript(() => {
     window.addEventListener('pagereveal', async event => {
       if (!event.viewTransition) return
+      const transition = event.viewTransition
+      const skipTransition = transition.skipTransition.bind(transition)
+      transition.skipTransition = () => {
+        document.documentElement.dataset.transitionInterrupted = ''
+        skipTransition()
+      }
       const style = document.createElement('style')
       style.textContent = '::view-transition-new(route-content) { animation-duration: 2s !important; }'
       document.head.append(style)
@@ -631,6 +637,11 @@ test('the top navigation stays visible and receives pointer input during transit
   expect(navigation.reachable).toBe(true)
   expect(navigation.clip).toContain('path(evenodd')
   await page.screenshot({ path: testInfo.outputPath('navigation-during-transition.png') })
+  if (page.viewportSize()!.width < 1024) {
+    await page.getByRole('button', { name: 'Open menu', exact: true }).click()
+    await expect(page.locator('#primary-navigation')).toBeVisible()
+    await expect(page.locator('html')).toHaveAttribute('data-transition-interrupted', '')
+  }
   await expect(page.locator('html')).toHaveCSS('--route-transition-clip', '')
 })
 

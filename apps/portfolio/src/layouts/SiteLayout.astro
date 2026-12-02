@@ -81,8 +81,14 @@ if (path.startsWith('thinking/')) schemas.push(buildArticleSchema({ url, title: 
             Q ${left} ${bottom} ${left} ${bottom - radius} V ${top + radius}
             Q ${left} ${top} ${left + radius} ${top} Z`
           document.documentElement.style.setProperty('--route-transition-clip', `path(evenodd, "${viewport} ${navbar.replace(/\s+/g, ' ')}")`)
-          var clearClip = function () { document.documentElement.style.removeProperty('--route-transition-clip') }
-          event.viewTransition.finished.then(clearClip, clearClip)
+          // Header actions can open UI outside the cutout. Reveal that UI immediately.
+          var interrupt = function () { event.viewTransition.skipTransition() }
+          island.addEventListener('click', interrupt, { capture: true, once: true })
+          var finish = function () {
+            island.removeEventListener('click', interrupt, true)
+            document.documentElement.style.removeProperty('--route-transition-clip')
+          }
+          event.viewTransition.finished.then(finish, finish)
         })
       }
       // Set the artwork harmony before first paint so it carries across pages.
