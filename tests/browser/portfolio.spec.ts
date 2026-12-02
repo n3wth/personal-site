@@ -895,13 +895,26 @@ test('Art shows its opening sweep before the scene JavaScript loads', async ({ p
 test('Art preserves its light routes and selects a smaller opening photo on phones', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   await page.goto('/art')
-  await expect(page.locator('svg[data-story-ready] [data-art-route]')).toHaveCount(24)
+  await expect(page.locator('svg[data-story-ready] [data-art-route]:not(.section-story__transfer)')).toHaveCount(24)
   const photo = page.locator('.art-opening-image img')
   await expect(photo).toHaveAttribute('loading', 'lazy')
   await photo.scrollIntoViewIfNeeded()
   await expect.poll(() => photo.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0)
   if (page.viewportSize()!.width < 768) {
     expect(await photo.evaluate((image: HTMLImageElement) => image.currentSrc)).toMatch(/them-(800|1200)\.webp$/)
+  }
+})
+
+test('Art serves responsive photos for each installation after the opener', async ({ page }) => {
+  await page.goto('/art')
+  for (const name of ['pink-triangle', 'circle-of-light']) {
+    const photo = page.locator(`#${name} img`)
+    await expect(photo).toHaveAttribute('loading', 'lazy')
+    await photo.scrollIntoViewIfNeeded()
+    await expect.poll(() => photo.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0)
+    const source = await photo.evaluate((image: HTMLImageElement) => new URL(image.currentSrc).pathname)
+    const variant = page.viewportSize()!.width < 768 ? '-640' : ''
+    expect(source).toBe(`/images/installations/${name}${variant}.webp`)
   }
 })
 

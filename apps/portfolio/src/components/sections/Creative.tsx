@@ -108,6 +108,10 @@ export function Creative() {
             <div className="art-work-image">
               <img
                 src={inst.image}
+                srcSet={[640, 960, 1280].map(width => (
+                  `${inst.image.replace('.webp', `-${width}.webp`)} ${width}w`
+                )).concat(`${inst.image} 2000w`).join(', ')}
+                sizes="(max-width: 767px) 100vw, max(100vw, 854px, 152svh)"
                 alt={inst.imageAlt}
                 loading="lazy"
                 decoding="async"
