@@ -14,6 +14,7 @@ export interface Note {
   updated?: string
   html: string
   headings: { id: string; text: string; level: number }[]
+  outgoing: { title: string; href: string }[]
   backlinks: { slug: string; title: string; href: string; context: { before: string; mention: string; after: string } | null }[]
 }
 
@@ -40,6 +41,14 @@ function ThinkingNote({ note }: { note: Note }) {
         <div className="min-w-0">
           {/* HTML comes from the repository's trusted Markdown build pipeline. */}
           <div className="n3wth-site-prose thinking-note-prose" dangerouslySetInnerHTML={{ __html: note.html }} />
+          {note.outgoing.length > 0 && <section className="mt-16" aria-labelledby="outgoing-heading">
+            <h2 id="outgoing-heading" className="text-lg">Links to</h2>
+            <ul className="mt-4 text-sm">
+              {note.outgoing.map(link => <li key={link.href}>
+                <a href={link.href} className="link-underline inline-flex min-h-11 items-center">{link.title}</a>
+              </li>)}
+            </ul>
+          </section>}
           {note.backlinks.length > 0 && <section className="mt-16" aria-labelledby="backlinks-heading">
             <h2 id="backlinks-heading" className="text-lg">Linked from</h2>
             <ul className="mt-6 space-y-6">

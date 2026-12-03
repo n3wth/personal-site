@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro'
 import { getCollection } from 'astro:content'
-import { registeredPieces } from '../components/thinking/registry'
+import articleMeta from '../data/article-index.json'
 import routes from '../data/routes.json'
 import notes from '../data/writing-index.json'
 import summaries from '../data/piece-summaries.json'
@@ -8,7 +8,7 @@ import llmsBase from '../data/llms-base.txt?raw'
 import llmsFullBase from '../data/llms-full-base.txt?raw'
 
 const origin = 'https://n3wth.com'
-const articles = registeredPieces.map(({ meta }) => ({ ...meta, updated: undefined as string | undefined }))
+const articles = articleMeta.map(meta => ({ ...meta, updated: undefined as string | undefined }))
 const entries = [...articles, ...notes.filter(note => note.date).map(note => ({ id: note.slug, title: note.title, dek: note.description, date: note.date!, updated: note.updated }))]
 const xml = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 const date = (value: string) => new Date(value).toISOString()
