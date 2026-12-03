@@ -6,7 +6,6 @@ import { markdownToHtml, extractHeadings } from './notes/lib/markdown.ts'
 import { getBacklinksForSlug } from './notes/lib/backlinks.ts'
 import { extractWikilinks } from './notes/lib/note-links.mjs'
 import { createRedirects, notePath, topicPath } from './notes/routes.mjs'
-import { parseThinkingMeta } from './lib/thinking-meta.mjs'
 import { noteDates } from './notes/lib/dates.mjs'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
@@ -69,13 +68,9 @@ write(resolve(root, '../garden/redirects.json'), redirects)
 // Preserve the existing palette's data interface while making it entirely local.
 write(resolve(root, 'src/data/garden-search.json'), { notes: index.map(note => ({ title: note.title, href: note.href, description: note.description, tags: note.tags, section: note.slug.includes('/') ? note.slug.split('/')[0] : null })) })
 write(resolve(root, 'src/data/garden-index.json'), { noteCount: index.length, indexedCount: index.length, topics: [...getAllTags()].map(([name, notes]) => ({ name, href: topicPath(name), count: notes.length })) })
-// Read literal article metadata without importing React or article bodies into Node.
-const registry = readFileSync(resolve(root, 'src/components/thinking/registry.tsx'), 'utf8')
-const articleMeta = parseThinkingMeta(registry)
+// Metadata is authored data shared with routes and search, independent of React bodies.
+const articleMeta = JSON.parse(readFileSync(resolve(root, 'src/data/article-index.json'), 'utf8'))
 const articles = articleMeta.map(meta => ({ id: `/thinking/${meta.id}`, title: meta.title, description: meta.dek, stage: 'evergreen', tags: ['articles'], linkCount: 0 }))
-if (articles.length !== (registry.match(/meta:\s*\{/g) || []).length) throw new Error('Article metadata could not be read')
-// Search and indexes need titles and dates, never the interactive article bodies.
-write(resolve(root, 'src/data/article-index.json'), articleMeta)
 for (const article of articles) {
   if (index.some(note => note.href === article.id)) throw new Error(`Article and note route collision: ${article.id}`)
 }
