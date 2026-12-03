@@ -616,7 +616,8 @@ test('the top navigation stays visible and receives pointer input during transit
         skipTransition()
       }
       const style = document.createElement('style')
-      style.textContent = '::view-transition-new(route-content) { animation-duration: 2s !important; }'
+      style.id = 'hold-route-transition'
+      style.textContent = '::view-transition-new(route-content) { animation-play-state: paused !important; }'
       document.head.append(style)
       await event.viewTransition.ready
       document.documentElement.dataset.transitionReady = ''
@@ -641,6 +642,8 @@ test('the top navigation stays visible and receives pointer input during transit
     await page.getByRole('button', { name: 'Open menu', exact: true }).click()
     await expect(page.locator('#primary-navigation')).toBeVisible()
     await expect(page.locator('html')).toHaveAttribute('data-transition-interrupted', '')
+  } else {
+    await page.locator('#hold-route-transition').evaluate(style => style.remove())
   }
   await expect(page.locator('html')).toHaveCSS('--route-transition-clip', '')
 })
