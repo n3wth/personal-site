@@ -11,7 +11,6 @@ export function Contact() {
   return (
     <section id="contact" aria-label="Contact">
       <SectionHeader
-        as="h1"
         story="contact"
         title={sections.contact.name}
       />

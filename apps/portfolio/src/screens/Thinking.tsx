@@ -4,7 +4,7 @@ import { SectionHeader } from '../components/Frame'
 
 function ThinkingPage() {
 
-  return <SectionHeader as="h1" story="thinking" title={sections.thinking.name} lede={sections.thinking.description} />
+  return <SectionHeader story="thinking" title={sections.thinking.name} />
 }
 
 export default withTheme(ThinkingPage)

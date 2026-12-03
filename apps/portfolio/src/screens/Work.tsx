@@ -9,10 +9,8 @@ function Work() {
   return (
     <>
       <SectionHeader
-        as="h1"
         story="work"
         title={sections.work.name}
-        lede={sections.work.description}
       />
       <Experience />
     </>

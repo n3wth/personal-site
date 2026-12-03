@@ -22,10 +22,8 @@ function Library() {
   return (
     <>
       <SectionHeader
-        as="h1"
         story="library"
         title={sections.library.name}
-        lede={sections.library.description}
       />
 
       <KitShelf />

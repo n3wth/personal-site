@@ -23,14 +23,14 @@ function ThinkingNote({ note }: { note: Note }) {
 
   return (
     <article className="site-content-gutter thinking-note thinking-reading-page">
-      <PageHeader title={note.title} description={note.description} />
-      <p className="text-sm mt-6" style={{ color: 'var(--ink-dim)' }}>
+      <PageHeader spacing="compact" title={note.title} description={note.description} />
+      <p className="text-sm mt-4" style={{ color: 'var(--ink-dim)' }}>
         {note.date && <><time dateTime={note.date}>{new Date(note.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}</time>{' · '}</>}
         {note.readingTime} · {note.stage}
       </p>
-      <nav aria-label="Note topics" className="flex flex-wrap gap-x-5 mt-2">
+      {note.tags.length > 0 && <nav aria-label="Note topics" className="flex flex-wrap gap-x-5 mt-2">
         {note.tags.map(tag => <a className="link-underline inline-flex min-h-11 items-center text-sm" key={tag} href={`/thinking?topic=${encodeURIComponent(tag)}#notes`}>{tag}</a>)}
-      </nav>
+      </nav>}
       <div className="thinking-note-layout">
         {headings.length > 0 && <details className="thinking-note-outline n3wth-site-reading-outline">
           <summary className="n3wth-site-reading-outline-label">Contents</summary>

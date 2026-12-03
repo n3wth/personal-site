@@ -10,7 +10,7 @@ const featuredIds = ['r3', 'ui']
 function Projects() {
 
   return <>
-    <SectionHeader as="h1" story="projects" title={sections.projects.name} lede={sections.projects.description} />
+    <SectionHeader story="projects" title={sections.projects.name} />
     <div className="site-content-gutter project-index">
       {featuredIds.map(slug => {
         const project = projects.find(item => item.id === slug)!
