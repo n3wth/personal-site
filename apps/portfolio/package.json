@@ -16,7 +16,7 @@
     "og:heroes": "node scripts/generate-hero-covers.mjs",
     "og:plates": "node scripts/extract-og-plates.mjs",
     "lint": "eslint .",
-    "check": "node scripts/build-notes.mjs && node --test scripts/notes.check.mjs scripts/notes/dates.check.mjs && npm run lint && npm test -- --run && npm run build && node --test scripts/prerender.check.mjs",
+    "check": "node scripts/build-notes.mjs && node --test scripts/notes.check.mjs scripts/notes/dates.check.mjs && npm run lint && npm run test --ignore-scripts -- --run && node scripts/verify-content.mjs && node ../../docs/check.mjs && npm run build --ignore-scripts && node --test scripts/prerender.check.mjs",
     "pretest": "node scripts/build-notes.mjs",
     "test": "vitest",
     "preview": "astro preview"
