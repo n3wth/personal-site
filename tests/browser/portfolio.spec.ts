@@ -648,20 +648,48 @@ test('section navigation is never intercepted and survives browser Back', async 
   expect(errors).toEqual([])
 })
 
-test('the top navigation receives pointer input during transitions', async ({ page }) => {
+test('the top navigation stays visible and receives pointer input during transitions', async ({ page }, testInfo) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.addInitScript(() => {
+    window.addEventListener('pagereveal', async event => {
+      if (!event.viewTransition) return
+      const transition = event.viewTransition
+      const skipTransition = transition.skipTransition.bind(transition)
+      transition.skipTransition = () => {
+        document.documentElement.dataset.transitionInterrupted = ''
+        skipTransition()
+      }
+      const style = document.createElement('style')
+      style.id = 'hold-route-transition'
+      style.textContent = '::view-transition-new(route-content) { animation-play-state: paused !important; }'
+      document.head.append(style)
+      await event.viewTransition.ready
+      document.documentElement.dataset.transitionReady = ''
+    })
+  })
   await page.goto('/thinking')
   const brand = page.getByRole('link', { name: 'Oliver Newth — home' })
-  await page.addStyleTag({ content: '::view-transition-group(*) { animation-duration: 2s !important; }' })
-  const reachable = await brand.evaluate(async link => {
+  await brand.click()
+  await expect(page.locator('html')).toHaveAttribute('data-transition-ready', '')
+  const navigation = await brand.evaluate(link => {
     const { x, y, width, height } = link.getBoundingClientRect()
-    const transition = document.startViewTransition(() => {})
-    await transition.ready
     const hit = document.elementFromPoint(x + width / 2, y + height / 2)
-    transition.skipTransition()
-    return link.contains(hit)
+    return {
+      reachable: link.contains(hit),
+      clip: getComputedStyle(document.documentElement, '::view-transition').clipPath,
+    }
   })
-  expect(reachable).toBe(true)
+  expect(navigation.reachable).toBe(true)
+  expect(navigation.clip).toContain('path(evenodd')
+  await page.screenshot({ path: testInfo.outputPath('navigation-during-transition.png') })
+  if (page.viewportSize()!.width < 1024) {
+    await page.getByRole('button', { name: 'Open menu', exact: true }).click()
+    await expect(page.locator('#primary-navigation')).toBeVisible()
+    await expect(page.locator('html')).toHaveAttribute('data-transition-interrupted', '')
+  } else {
+    await page.locator('#hold-route-transition').evaluate(style => style.remove())
+  }
+  await expect(page.locator('html')).toHaveCSS('--route-transition-clip', '')
 })
 
 test('every page shares one artwork layer for the transition', async ({ page }) => {

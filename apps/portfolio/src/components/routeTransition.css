@@ -7,10 +7,13 @@
   --route-ease-in: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-::view-transition { pointer-events: none; }
+::view-transition {
+  pointer-events: none;
+  clip-path: var(--route-transition-clip, none);
+}
 
 @media (prefers-reduced-motion: no-preference) {
-  /* Keep the header live and hit-testable while the page content is captured. */
+  /* Keep the live navigation outside the document and content snapshots. */
   :root { view-transition-name: none; }
   [data-route-content] { view-transition-name: route-content; }
 

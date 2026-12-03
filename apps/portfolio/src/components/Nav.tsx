@@ -24,6 +24,7 @@ export function Nav({ onOpenSearch, searchOpen = false, pathname = '/' }: NavPro
   }
   return (
     <SiteNavigation
+      id="portfolio-header"
       navigationId="primary-navigation"
       controlsReady={ready}
       collapseAt="lg"
