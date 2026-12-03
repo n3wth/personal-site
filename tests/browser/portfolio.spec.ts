@@ -352,6 +352,29 @@ test('Thinking loads more writing on scroll and restores its collection and filt
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
 })
 
+test('Thinking garden paths lead to notes, their connections, and filtered writing', async ({ page }, testInfo) => {
+  await page.goto('/thinking')
+  const garden = page.getByRole('navigation', { name: 'Explore the knowledge garden' })
+  await garden.scrollIntoViewIfNeeded()
+  await page.screenshot({ path: testInfo.outputPath('thinking-garden.png') })
+
+  const entry = garden.getByRole('link', { name: 'Digital Gardening', exact: true })
+  await entry.focus()
+  await entry.press('Enter')
+  await expect(page).toHaveURL(/\/thinking\/digital-gardening$/)
+  const connections = page.getByRole('region', { name: 'Links to', exact: true })
+  const next = connections.getByRole('link').first()
+  const destination = await next.getAttribute('href')
+  await next.click()
+  await expect(page).toHaveURL(new URL(destination!, page.url()).href)
+
+  await page.goto('/thinking')
+  await garden.getByRole('link', { name: 'Browse knowledge management' }).click()
+  await expect(page).toHaveURL(/\/thinking\?topic=knowledge-management#notes$/)
+  await expect(page.locator('.writing-filter-summary')).toContainText('knowledge management')
+  await expect(page.locator('.writing-results > li').first()).toBeVisible()
+})
+
 test('Thinking defers the index and Field Guide defers its WebGL code', async ({ page }) => {
   const scripts: string[] = []
   page.on('request', request => {
