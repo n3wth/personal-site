@@ -44,9 +44,9 @@
 .project-skill-collection strong { display: block; font-size: var(--font-size-lg); font-weight: 600; }
 .project-skill-collection span > span { display: block; margin-top: .5rem; font-size: var(--font-size-sm); line-height: 1.6; color: var(--color-text-secondary); }
 .project-skill-collection a:hover strong { text-decoration: underline; text-underline-offset: 4px; }
-.project-other { padding-top: 4rem; }
-.project-other-list { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 4rem; margin-top: 2rem; }
-.project-other-list article { border-top: 1px solid var(--color-border-emphasized); padding-top: 1rem; }
+.project-other { padding-top: var(--spacing-12); }
+.project-other-list { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 4rem; }
+.project-other-list article { border-top: 1px solid var(--color-border); padding-top: 1rem; }
 .project-other-list a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; text-underline-offset: 5px; }
 .project-other-list a:is(:hover, :focus-visible) { text-decoration: underline; }
 .project-other-list p { line-height: 1.65; margin-top: .5rem; }

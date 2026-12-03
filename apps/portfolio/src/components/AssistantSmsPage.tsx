@@ -76,7 +76,7 @@ export default function AssistantSmsPage({ line }: { line: AssistantSmsLine }) {
           <ul className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
             {features.map((feature) => (
               <li key={feature.title} className="flex flex-col gap-3">
-                <SiteHeading variant="item" level={3}>
+                <SiteHeading variant="item" level={2}>
                   {feature.title}
                 </SiteHeading>
                 <p className="text-sm leading-relaxed" style={{ color: 'var(--ink-dim)' }}>
