@@ -11,7 +11,7 @@ export function Experience() {
             that bring DeepMind models into production software. My earlier work
             spans robotics, video calling, and enterprise AI.
           </SiteText>
-          <a className="work-resume" href="https://r2.n3wth.com/resume/oliver-newth-resume.pdf">Open resume</a>
+          <a className="work-resume" href="https://r2.n3wth.com/resume/oliver-newth-resume-2026-12-02.pdf">Open resume</a>
         </div>
         <ol className="work-chapters">
           {experiences.map((exp) => (

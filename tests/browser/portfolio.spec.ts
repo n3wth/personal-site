@@ -600,7 +600,7 @@ test('work uses the shared theme and a usable resume action', async ({ page }, t
   }
   await page.locator('.work-chapter').last().scrollIntoViewIfNeeded()
   await page.screenshot({ path: testInfo.outputPath('work-alignment.png') })
-  await expect(page.getByRole('link', { name: 'Open resume', exact: true })).toHaveAttribute('href', 'https://r2.n3wth.com/resume/oliver-newth-resume.pdf')
+  await expect(page.getByRole('link', { name: 'Open resume', exact: true })).toHaveAttribute('href', 'https://r2.n3wth.com/resume/oliver-newth-resume-2026-12-02.pdf')
 })
 
 test('section navigation is never intercepted and survives browser Back', async ({ page }) => {
