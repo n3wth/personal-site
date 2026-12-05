@@ -29,7 +29,7 @@ tags:
 
 Those five fields are the whole frontmatter. The body is Markdown with headings, short sections, and links to the source posts on X. A level-1 heading in the body is omitted, the same way other writing pages take their title from frontmatter. Use heading levels from 2 down.
 
-An empty folder is a valid build. The index explains that no issue has been published yet. Do not commit sample or placeholder issues.
+An empty folder is a valid build. The index explains that no issue has been published yet. Do not commit sample or placeholder issues. These files are weekly posts, not editorial manuscripts, so the evidence check ignores `content/digest/`.
 
 ## Publishing
 
