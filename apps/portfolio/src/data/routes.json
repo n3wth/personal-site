@@ -110,6 +110,12 @@
     "ogImage": "/og/hero-thinking.png"
   },
   {
+    "path": "digest",
+    "title": "Digest — Oliver Newth",
+    "description": "A weekly roundup of posts on X.",
+    "ogImage": "/og-image.png"
+  },
+  {
     "path": "404",
     "title": "Not found — Oliver Newth",
     "description": "This page does not exist.",

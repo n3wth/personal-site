@@ -17,9 +17,9 @@ interface Props {
 const { path, title, description, ogImage = '/og-image.png', noindex, publishedTime, modifiedTime } = Astro.props
 const url = `https://n3wth.com/${path}`
 const image = new URL(ogImage, 'https://n3wth.com').href
-const breadcrumbs = path ? [{ name: 'Home', url: 'https://n3wth.com/' }, ...(path.startsWith('thinking/') ? [{ name: 'Thinking', url: 'https://n3wth.com/thinking' }] : path.startsWith('projects/') ? [{ name: 'Projects', url: 'https://n3wth.com/projects' }] : []), { name: title.replace(' — Oliver Newth', ''), url }] : undefined
+const breadcrumbs = path ? [{ name: 'Home', url: 'https://n3wth.com/' }, ...(path.startsWith('thinking/') ? [{ name: 'Thinking', url: 'https://n3wth.com/thinking' }] : path.startsWith('projects/') ? [{ name: 'Projects', url: 'https://n3wth.com/projects' }] : path.startsWith('digest/') ? [{ name: 'Digest', url: 'https://n3wth.com/digest' }] : []), { name: title.replace(' — Oliver Newth', ''), url }] : undefined
 const schemas = buildWebPageSchema({ url, title, description, datePublished: publishedTime, dateModified: modifiedTime, breadcrumbs })
-if (path.startsWith('thinking/')) schemas.push(buildArticleSchema({ url, title: title.replace(' — Oliver Newth', ''), description, datePublished: publishedTime, dateModified: modifiedTime, image }))
+if (path.startsWith('thinking/') || path.startsWith('digest/')) schemas.push(buildArticleSchema({ url, title: title.replace(' — Oliver Newth', ''), description, datePublished: publishedTime, dateModified: modifiedTime, image }))
 ---
 <!doctype html>
 <html lang="en" data-theme="dark" data-astryx-theme="n3wth">

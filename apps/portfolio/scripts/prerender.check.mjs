@@ -84,6 +84,59 @@ test('final note schema, sitemap and feed preserve source publication and revisi
   }
 })
 
+test('digest pages and discovery follow the generated index', () => {
+  const issues = JSON.parse(read('../src/data/digest-index.json'))
+  const dom = new JSDOM(read('../dist/digest/index.html'))
+  const sitemap = new JSDOM(read('../dist/sitemap.xml'), { contentType: 'application/xml' })
+  const feed = new JSDOM(read('../dist/feed.xml'), { contentType: 'application/xml' })
+  try {
+    const { document } = dom.window
+    assert.equal(document.querySelector('main h1')?.textContent, 'Digest')
+    assert.equal(document.querySelector('link[rel="canonical"]').getAttribute('href'), 'https://n3wth.com/digest')
+    const urls = new Map([...sitemap.window.document.querySelectorAll('url')].map(node => [node.querySelector('loc').textContent, node.querySelector('lastmod')?.textContent]))
+    const entries = new Map([...feed.window.document.querySelectorAll('entry')].map(node => [node.querySelector('id').textContent, node]))
+    assert.equal(urls.has('https://n3wth.com/digest'), true)
+    const llms = read('../dist/llms.txt')
+    const full = read('../dist/llms-full.txt')
+    const digestSection = text => text.split('\n').includes('## Digest')
+    assert.ok(llms.includes('https://n3wth.com/digest)'))
+    assert.ok(full.includes('https://n3wth.com/digest)'))
+    const listed = [...document.querySelectorAll('main .writing-results h2 a')].map(link => link.textContent)
+    const issueUrls = [...urls.keys()].filter(url => url.startsWith('https://n3wth.com/digest/'))
+    if (issues.length === 0) {
+      assert.match(document.body.textContent, /No digests yet/)
+      assert.deepEqual(listed, [])
+      assert.deepEqual(issueUrls, [])
+      assert.equal([...entries.keys()].some(url => url.includes('/digest/')), false)
+      assert.equal(digestSection(llms), false)
+      assert.equal(digestSection(full), false)
+      return
+    }
+    assert.equal(document.body.textContent.includes('No digests yet'), false)
+    assert.deepEqual(listed, issues.map(issue => issue.title))
+    assert.deepEqual(issueUrls.sort(), issues.map(issue => `https://n3wth.com${issue.href}`).sort())
+    for (const issue of issues) {
+      const url = `https://n3wth.com${issue.href}`
+      assert.equal(urls.get(url), issue.date, `${issue.slug}: sitemap`)
+      assert.equal(entries.get(url)?.querySelector('title')?.textContent, issue.title, `${issue.slug}: feed`)
+      assert.equal(entries.get(url)?.querySelector('published')?.textContent, new Date(issue.date).toISOString(), `${issue.slug}: feed publication`)
+      assert.ok(llms.includes(`[${issue.title}](${url})`), `${issue.slug}: llms.txt`)
+      assert.ok(full.includes(`[${issue.title}](${url})`), `${issue.slug}: llms-full.txt`)
+      const page = new JSDOM(read(`../dist${issue.href}/index.html`))
+      try {
+        assert.equal(page.window.document.title, `${issue.title} — Oliver Newth`)
+        assert.equal(page.window.document.querySelector('meta[name="description"]').content, issue.excerpt)
+        const article = [...page.window.document.querySelectorAll('script[type="application/ld+json"]')].map(node => JSON.parse(node.textContent)).find(value => value['@type'] === 'Article')
+        assert.equal(article.datePublished, issue.date, `${issue.slug}: publication`)
+      } finally { page.window.close() }
+    }
+  } finally {
+    dom.window.close()
+    sitemap.window.close()
+    feed.window.close()
+  }
+})
+
 test('final docs canonical and Open Graph URLs match the sitemap', () => {
   const sitemap = new JSDOM(read('../dist/sitemap.xml'), { contentType: 'application/xml' })
   try {
