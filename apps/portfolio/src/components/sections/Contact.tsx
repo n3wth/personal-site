@@ -13,8 +13,8 @@ export function Contact() {
       <SectionHeader
         story="contact"
         title={sections.contact.name}
-      />
-      <div className="site-content-gutter contact-invitation">
+        description="For collaborations and general inquiries, email me or find me on LinkedIn."
+      >
         <div className="contact-invitation-actions">
           <Button
             label={siteConfig.email}
@@ -33,7 +33,7 @@ export function Contact() {
             clickAction={() => track('contact_intent', { ...contactEventProps, method: 'linkedin' })}
           />
         </div>
-      </div>
+      </SectionHeader>
     </section>
   )
 }

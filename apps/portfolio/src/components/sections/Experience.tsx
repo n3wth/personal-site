@@ -5,14 +5,6 @@ export function Experience() {
   return (
     <SiteSection id="work" aria-label="Experience" className="site-content-gutter" style={{ paddingTop: 0 }}>
       <div className="work-body">
-        <div className="work-intro">
-          <SiteText>
-            I build AI products and developer tools. At Google, I work on platforms
-            that bring DeepMind models into production software. My earlier work
-            spans robotics, video calling, and enterprise AI.
-          </SiteText>
-          <a className="work-resume" href="https://r2.n3wth.com/resume/oliver-newth-resume-2026-12-02.pdf">Open resume</a>
-        </div>
         <ol className="work-chapters">
           {experiences.map((exp) => (
             <li key={exp.id} id={exp.id} className="work-chapter">
@@ -24,6 +16,7 @@ export function Experience() {
               </div>
               <div className="work-chapter-story">
                 <p>{exp.summary}</p>
+                {exp.project && <a className="link-underline work-project" href={exp.project.href}>{exp.project.label}</a>}
                 {exp.metric && <p className="work-recognition">{exp.metric.label}, {exp.metric.value}</p>}
               </div>
             </li>

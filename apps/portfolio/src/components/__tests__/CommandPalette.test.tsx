@@ -186,7 +186,7 @@ describe('CommandPalette AI search', () => {
     fireEvent.change(input, { target: { value: 'zzzznotathing' } })
     expect(globalThis.fetch).not.toHaveBeenCalled()
     expect(screen.getByRole('status', { name: 'Searching' })).toBeTruthy()
-    expect(screen.queryByText(/Nothing matches/)).toBeNull()
+    expect(screen.queryByText('No results found')).toBeNull()
     await waitFor(() => expect(globalThis.fetch).toHaveBeenCalledOnce())
     fireEvent.change(input, { target: { value: '' } })
     complete({ ok: true, body: null, json: async () => ({ answer: 'Stale answer' }) })

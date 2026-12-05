@@ -13,6 +13,7 @@ test('policy content is static while navigation and newsletter keep their island
       assert.equal(document.querySelector('main h1')?.textContent, title)
       assert.equal(document.querySelectorAll('main astro-island').length, 0)
       assert.ok(document.querySelector('main a[href="mailto:hey@n3wth.com"]'))
+      if (route !== 'consent') assert.ok(document.querySelector('main a[href="/consent"]'))
       assert.ok(document.querySelector('astro-island[component-url*="SiteHeader"]'))
       assert.ok(document.querySelector('astro-island[component-url*="Footer"] input[type="email"]'))
     } finally { dom.window.close() }
@@ -50,7 +51,7 @@ test('final article HTML preserves authored chapters and links without JavaScrip
     assert.equal(main.querySelectorAll('h1').length, 1)
     assert.ok([...main.querySelectorAll('h2')].some(h => h.textContent === 'Figure out the story'))
     assert.ok(main.querySelector('a[href="/thinking/night-field"]'))
-    for (const path of ['/support', '/privacy', '/terms', '/consent']) {
+    for (const path of ['/contact', '/support', '/privacy', '/terms']) {
       assert.ok(dom.window.document.querySelector(`a[href="${path}"]`), `Missing crawlable ${path}`)
     }
   } finally { dom.window.close() }

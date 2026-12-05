@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { renderToString } from 'react-dom/server'
 import { Footer as PortfolioFooter } from '../../apps/portfolio/src/components/Footer'
 
@@ -13,6 +13,15 @@ beforeEach(() => {
   vi.clearAllMocks()
 })
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); vi.unstubAllEnvs() })
+
+function openSignup() {
+  const trigger = screen.getByRole('button', { name: 'Subscribe' })
+  const dialog = document.getElementById(trigger.getAttribute('aria-controls')!) as HTMLDialogElement
+  // jsdom has no showModal. The browser suite covers native dialog behavior.
+  dialog.showModal = () => { dialog.open = true }
+  fireEvent.click(trigger)
+  return within(screen.getByRole('dialog', { name: 'Subscribe' }))
+}
 
 it('disables server-rendered signup until its submit handler is hydrated', () => {
   const html = new DOMParser().parseFromString(renderToString(<PortfolioFooter />), 'text/html')
@@ -29,9 +38,11 @@ for (const [source, Form] of [
       const request = vi.fn<typeof fetch>(() => new Promise<Response>(resolve => { complete = resolve }))
       vi.stubGlobal('fetch', request)
       render(<Form />)
-      fireEvent.change(screen.getByRole('textbox'), { target: { value: 'reader@example.com' } })
-      fireEvent.submit(screen.getByRole('button', { name: 'Subscribe' }).closest('form')!)
-      expect(screen.getByRole('button', { name: 'Subscribe' })).toBeDisabled()
+      const signup = openSignup()
+      const submit = signup.getByRole('button', { name: 'Subscribe' })
+      fireEvent.change(signup.getByRole('textbox', { name: 'Email address' }), { target: { value: 'reader@example.com' } })
+      fireEvent.submit(submit.closest('form')!)
+      expect(submit).toBeDisabled()
       expect(screen.queryByText('Thanks. You are on the list.')).toBeNull()
       expect(capture).not.toHaveBeenCalled()
       expect(trackSignup).not.toHaveBeenCalled()
@@ -47,14 +58,17 @@ for (const [source, Form] of [
         .mockResolvedValueOnce(Response.json({ ok: true }))
       vi.stubGlobal('fetch', request)
       render(<Form />)
-      fireEvent.change(screen.getByRole('textbox'), { target: { value: 'reader@example.com' } })
-      await act(async () => { fireEvent.submit(screen.getByRole('button', { name: 'Subscribe' }).closest('form')!) })
+      const signup = openSignup()
+      const email = signup.getByRole('textbox', { name: 'Email address' })
+      const submit = signup.getByRole('button', { name: 'Subscribe' })
+      fireEvent.change(email, { target: { value: 'reader@example.com' } })
+      await act(async () => { fireEvent.submit(submit.closest('form')!) })
       expect(screen.getByText('We could not subscribe this address. Contact hey@n3wth.com for help.')).toBeInTheDocument()
-      expect(screen.getByRole('textbox')).toHaveValue('reader@example.com')
-      expect(screen.getByRole('button', { name: 'Subscribe' })).toBeEnabled()
+      expect(email).toHaveValue('reader@example.com')
+      expect(submit).toBeEnabled()
       expect(capture).not.toHaveBeenCalled()
       expect(trackSignup).not.toHaveBeenCalled()
-      await act(async () => { fireEvent.submit(screen.getByRole('button', { name: 'Subscribe' }).closest('form')!) })
+      await act(async () => { fireEvent.submit(submit.closest('form')!) })
       expect(screen.getByText('Thanks. You are on the list.')).toBeInTheDocument()
       expect(request).toHaveBeenCalledTimes(2)
     })

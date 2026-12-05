@@ -56,7 +56,7 @@ if (path.startsWith('thinking/')) schemas.push(buildArticleSchema({ url, title: 
     <style is:inline>@view-transition { navigation: auto; }</style>
     <link rel="expect" href="#portfolio-header" blocking="render" />
     <script is:inline>
-      // Reduced motion swaps documents without the native cross-fade.
+      // Reduced motion swaps documents without animating the artwork.
       for (var type of ['pageswap', 'pagereveal']) {
         window.addEventListener(type, function (event) {
           if (!event.viewTransition) return
@@ -71,27 +71,16 @@ if (path.startsWith('thinking/')) schemas.push(buildArticleSchema({ url, title: 
             event.viewTransition.skipTransition()
             return
           }
-          // The transition overlay sits above fixed elements. Cut out the live navbar.
-          var { left, right, top, bottom } = island.getBoundingClientRect()
-          var radius = parseFloat(getComputedStyle(island).borderTopLeftRadius)
-          var viewport = `M 0 0 H ${innerWidth} V ${innerHeight} H 0 Z`
-          var navbar = `M ${left + radius} ${top} H ${right - radius}
-            Q ${right} ${top} ${right} ${top + radius} V ${bottom - radius}
-            Q ${right} ${bottom} ${right - radius} ${bottom} H ${left + radius}
-            Q ${left} ${bottom} ${left} ${bottom - radius} V ${top + radius}
-            Q ${left} ${top} ${left + radius} ${top} Z`
-          document.documentElement.style.setProperty('--route-transition-clip', `path(evenodd, "${viewport} ${navbar.replace(/\s+/g, ' ')}")`)
-          // Header actions can open UI outside the cutout. Reveal that UI immediately.
+          // Reveal menus and search above the artwork immediately.
           var interrupt = function () { event.viewTransition.skipTransition() }
           island.addEventListener('click', interrupt, { capture: true, once: true })
           var finish = function () {
             island.removeEventListener('click', interrupt, true)
-            document.documentElement.style.removeProperty('--route-transition-clip')
           }
           event.viewTransition.finished.then(finish, finish)
         })
       }
-      // Set the artwork harmony before first paint so it carries across pages.
+      // Set the artwork accents before first paint so they carry across pages.
       try {
         var journey = null
         try { journey = JSON.parse(sessionStorage.getItem('n3wth-story-journey') || 'null') } catch (error) { /* storage can be blocked */ }
@@ -104,17 +93,16 @@ if (path.startsWith('thinking/')) schemas.push(buildArticleSchema({ url, title: 
         var share = (1 - rest * rest * (3 - 2 * rest)) * 100 + '%'
         var harmony = function (role, space) { return 'color-mix(in ' + space + ', var(--harmony-' + role + '-' + names[first] + ') ' + share + ', var(--harmony-' + role + '-' + names[(first + 1) % 4] + '))' }
         var rootStyle = document.documentElement.style
-        rootStyle.setProperty('--journey-body', 'color-mix(in oklab, ' + harmony('ground', 'oklab') + ' 18%, var(--color-background-body))')
         rootStyle.setProperty('--journey-ink', harmony('ink', 'oklch shorter hue'))
         rootStyle.setProperty('--journey-accent', harmony('accent', 'oklch shorter hue'))
-      } catch (error) { /* the untinted ground remains */ }
+      } catch (error) { /* the default accents remain */ }
     </script>
   </head>
   <body>
     <a href="#main" class="skip-link">Skip to content</a>
     <SiteHeader pathname={`/${path}`} client:load />
-    <div class="n3wth-site-main" data-route-content><div class="frame"><main id="main" tabindex="-1"><slot /></main></div></div>
-    {path !== '' && <Footer client:load />}
+    <div class="n3wth-site-main"><div class="frame"><main id="main" tabindex="-1"><slot /></main></div></div>
+    <Footer client:load />
     <script>
       import { mountRouteTransitions } from '../lib/routeTransition'
       mountRouteTransitions()
