@@ -82,7 +82,9 @@ function WorkCredit({ inst }: { inst: Installation }) {
 export function Creative() {
   return (
     <section aria-label="Art" className="art-exhibition">
-      <SectionHeader story="art" title={sections.art.name} />
+      <SectionHeader story="art" title={sections.art.name} description={sections.art.description}>
+        <a className="art-exhibition-link link-underline" href={`#${opener.id}`}>See {opener.title}</a>
+      </SectionHeader>
       <figure id={opener.id} className="art-opening m-0">
         <div className="art-opening-scene">
           <div className="art-opening-image">

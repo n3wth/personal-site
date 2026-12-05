@@ -10,7 +10,7 @@ const featuredIds = ['r3', 'ui']
 function Projects() {
 
   return <>
-    <SectionHeader story="projects" title={sections.projects.name} />
+    <SectionHeader story="projects" title={sections.projects.name} description="Tools and prototypes for working with AI, building interfaces, and planning travel." />
     <div className="site-content-gutter project-index">
       {featuredIds.map(slug => {
         const project = projects.find(item => item.id === slug)!
@@ -30,7 +30,7 @@ function Projects() {
         </article>
       })}
       <section className="project-other">
-        <div className="project-other-list">{projects.filter(project => !featuredIds.includes(project.id)).map(project => <article key={project.id}>
+        <div className="project-other-list">{projects.filter(project => !featuredIds.includes(project.id)).map(project => <article id={project.id} key={project.id}>
           <SiteHeading level={2} variant="item"><a href={project.url} target={project.url.startsWith('/') ? undefined : '_blank'} rel={project.url.startsWith('/') ? undefined : 'noopener noreferrer'}>{project.name}</a></SiteHeading>
           <p>{project.description}</p>
           {project.github && project.github !== project.url && <p><a className="link-underline" href={project.github} target="_blank" rel="noopener noreferrer">Source on GitHub</a></p>}

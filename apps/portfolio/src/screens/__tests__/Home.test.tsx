@@ -25,10 +25,11 @@ describe('Contour homepage', () => {
       expect(screen.getByRole('link', { name, exact: true })).toHaveAttribute('href', `/${name.toLowerCase()}`)
     }
     expect(screen.queryByRole('navigation', { name: 'Scene destinations' })).toBeNull()
-    expect(screen.queryByRole('link', { name: 'Explore my projects' })).toBeNull()
-    expect(screen.queryByText('I build new ways to work with AI.')).toBeNull()
+    expect(screen.getByRole('link', { name: 'See my work' })).toHaveAttribute('href', '/work')
+    expect(screen.getByRole('link', { name: 'Explore projects' })).toHaveAttribute('href', '/projects')
+    expect(screen.getByText(/AI product lead at Google/)).toBeInTheDocument()
     expect(screen.queryByRole('navigation', { name: 'Site chapters' })).toBeNull()
-    const landscape = screen.getByRole('region', { name: 'Contour landscape' })
+    const landscape = screen.getByRole('region', { name: 'Oliver Newth' }).querySelector('.home-artwork')!
     expect(landscape.querySelector('svg')).toBeInTheDocument()
     expect(landscape.querySelectorAll('svg path')).toHaveLength(15)
     expect(landscape.querySelectorAll('.home-ribbon__flow')).toHaveLength(12)

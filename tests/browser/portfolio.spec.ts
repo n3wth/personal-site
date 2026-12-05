@@ -166,7 +166,7 @@ test('section content follows the hero without repeated artwork', async ({ page 
   }
 })
 
-test('projects artwork fills the available stage without visible captions', async ({ page }) => {
+test('projects artwork fills its stage without delaying the first project', async ({ page }) => {
   const widths = [page.viewportSize()!.width]
   // The project matrix covers mobile, tablet and desktop; check the two
   // artwork breakpoints once, rather than repeating every width per project.
@@ -180,14 +180,13 @@ test('projects artwork fills the available stage without visible captions', asyn
       const bounds = svg.getBoundingClientRect()
       const hero = document.querySelector('.portfolio-story-hero')!.getBoundingClientRect()
       const stage = document.querySelector('.portfolio-story-hero > .section-story')!.getBoundingClientRect()
-      return { center: bounds.x + bounds.width / 2, heroLeft: hero.x, heroWidth: hero.width, width: bounds.width, height: bounds.height, stageHeight: stage.height, stageBottom: stage.bottom, heroBottom: hero.bottom }
+      return { center: bounds.x + bounds.width / 2, stageCenter: stage.x + stage.width / 2, width: bounds.width, height: bounds.height, stageHeight: stage.height, heroBottom: hero.bottom }
     })
-    const center = geometry.heroLeft + geometry.heroWidth / 2
-    expect(Math.abs(geometry.center - center)).toBeLessThanOrEqual(1)
+    expect(Math.abs(geometry.center - geometry.stageCenter)).toBeLessThanOrEqual(1)
     expect(geometry.width).toBeGreaterThan(Math.min(width * .6, geometry.stageHeight * .9))
     expect(geometry.height).toBeGreaterThan(Math.min(width, geometry.stageHeight) * .8)
-    expect(Math.abs(geometry.stageBottom - geometry.heroBottom)).toBeLessThanOrEqual(1)
-    await expect(page.getByRole('heading', { level: 1 })).toHaveClass('sr-only')
+    expect(geometry.heroBottom).toBeLessThan(600)
+    await expect(page.getByRole('heading', { name: 'r3', exact: true })).toBeInViewport({ ratio: 1 })
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
   }
 })
@@ -229,44 +228,41 @@ test('reading pages center their columns and put dates below the title', async (
   }
 })
 
-test('section openings fill the screen with distinct accessible stories', async ({ page }, testInfo) => {
+test('section openings pair visible titles and actions with their stories', async ({ page }, testInfo) => {
+  const actions: Record<string, string> = {
+    '/art': 'See THEM',
+    '/thinking': 'Search all writing',
+    '/work': 'Open resume',
+    '/projects': 'r3',
+    '/contact': 'hey@n3wth.com',
+  }
   for (const route of ['/art', '/thinking', '/work', '/library', '/projects', '/contact']) {
     await page.goto(route)
-    await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1)
-    await expect(page.locator('.portfolio-story-hero > h1')).toHaveClass('sr-only')
-    await expect(page.locator('.portfolio-story-copy')).toHaveCount(0)
+    const heading = page.getByRole('heading', { level: 1 })
+    await expect(heading).toHaveCount(1)
+    await expect(heading).toBeInViewport({ ratio: 1 })
+    if (actions[route]) await expect(page.getByRole('link', { name: actions[route], exact: true })).toBeInViewport({ ratio: 1 })
     const hero = page.locator('.portfolio-story-hero')
-    const bounds = await hero.boundingBox()
     await expect(page.locator('.section-story')).toHaveCount(1)
-    const artwork = await hero.locator('.section-story svg').boundingBox()
-    expect(Math.abs(artwork!.x + artwork!.width / 2 - (bounds!.x + bounds!.width / 2))).toBeLessThanOrEqual(1)
-    expect(bounds!.y + bounds!.height).toBeGreaterThanOrEqual(page.viewportSize()!.height - 1)
-    await expect(hero.locator('svg').first()).toHaveAttribute('aria-hidden', 'true')
+    const artwork = hero.locator('.section-story svg')
+    await expect(artwork).toBeInViewport()
+    await expect(artwork).toHaveAttribute('aria-hidden', 'true')
     const stage = await hero.locator('.section-story').boundingBox()
     const navigation = await page.locator('.n3wth-site-navigation-island').boundingBox()
-    if (route === '/thinking') {
-      const rootY = artwork!.y + artwork!.height * (740 + 25) / 860
-      expect(Math.abs(rootY - (bounds!.y + bounds!.height))).toBeLessThanOrEqual(1)
-    } else {
-      expect(stage!.y).toBeGreaterThanOrEqual(navigation!.y + navigation!.height)
-      expect(Math.abs(stage!.y + stage!.height - (bounds!.y + bounds!.height))).toBeLessThanOrEqual(1)
-      expect(Math.abs(artwork!.y + artwork!.height / 2 - (stage!.y + stage!.height / 2))).toBeLessThanOrEqual(1)
-    }
-    await expect(page.locator('.portfolio-story-description')).toHaveCount(0)
-    await expect(hero.locator('a, button')).toHaveCount(0)
+    expect(stage!.y).toBeGreaterThanOrEqual(navigation!.y + navigation!.height)
+    await expect(hero.locator('.portfolio-story-description')).toBeInViewport({ ratio: 1 })
     expect(await hero.evaluate(element => element.getAnimations({ subtree: true }).filter(animation => animation.playState === 'running').length)).toBe(0)
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
     await page.screenshot({ path: testInfo.outputPath(`${route.slice(1)}-hero.png`) })
   }
 })
 
-test('projects story art sits under the center of the island nav', async ({ page }) => {
+test('projects artwork and opening copy occupy separate areas', async ({ page }) => {
   await page.goto('/projects')
-  const art = page.locator('.section-story--projects svg')
-  await expect(art).toBeVisible()
-  const island = await page.locator('.n3wth-site-navigation-island').boundingBox()
-  const bounds = await art.boundingBox()
-  expect(Math.abs(bounds!.x + bounds!.width / 2 - (island!.x + island!.width / 2))).toBeLessThan(2)
+  const art = await page.locator('.section-story--projects').boundingBox()
+  const copy = await page.locator('.portfolio-story-copy').boundingBox()
+  if (page.viewportSize()!.width < 768) expect(art!.y + art!.height).toBeLessThanOrEqual(copy!.y + 1)
+  else expect(art!.x).toBeGreaterThanOrEqual(copy!.x + copy!.width - 1)
 })
 
 test('Art uses each installation image once', async ({ page }) => {
@@ -376,18 +372,22 @@ test('Thinking garden paths lead to notes, their connections, and filtered writi
 })
 
 test('Thinking defers the index and Field Guide defers its WebGL code', async ({ page }) => {
+  const viewport = page.viewportSize()!
+  await page.setViewportSize({ ...viewport, height: 650 })
   const scripts: string[] = []
   page.on('request', request => {
     if (request.resourceType() === 'script') scripts.push(request.url())
   })
   await page.goto('/thinking')
   await expect(page.locator('.writing-results > li')).toHaveCount(24)
+  await expect(page.locator('#notes')).not.toBeInViewport()
   expect(scripts.some(url => /\/NotesIndex\./.test(url))).toBe(false)
   const search = page.getByRole('textbox', { name: 'Search writing' })
   await search.scrollIntoViewIfNeeded()
   await expect(search).toBeEnabled()
   expect(scripts.some(url => /\/NotesIndex\./.test(url))).toBe(true)
 
+  await page.setViewportSize(viewport)
   scripts.length = 0
   await page.goto('/thinking/field-guide')
   await expect(page.getByRole('heading', { name: 'Figure out the story' })).toBeAttached()
@@ -607,7 +607,6 @@ test('work uses the shared theme and a usable resume action', async ({ page }, t
   await expectSiteFoundation(page, {
     artworkHero: true,
     sectionTopPadding: '0px',
-    headerPadding: '0px',
     navigationBorder: page.viewportSize()!.width < 1024 ? '0px' : '1px',
   })
   await expect(page.locator('#building')).toHaveCount(0)
@@ -922,9 +921,9 @@ test('home keeps ordinary writing navigation when WebGL is unavailable', async (
   await page.goto('/')
   await expect(page.locator('.home-contours__terrain')).toBeVisible()
   await expect(page.locator('canvas')).toHaveCount(0)
-  await expect(page.getByRole('link', { name: 'Explore my projects' })).toHaveCount(0)
-  await expect(page.getByText('I build new ways to work with AI.', { exact: true })).toHaveCount(0)
-  const scene = await page.getByRole('region', { name: 'Contour landscape' }).boundingBox()
+  await expect(page.getByRole('link', { name: 'Explore projects' })).toBeInViewport({ ratio: 1 })
+  await expect(page.getByText(/AI product lead at Google/)).toBeInViewport({ ratio: 1 })
+  const scene = await page.getByRole('region', { name: 'Oliver Newth' }).boundingBox()
   expect(scene!.height).toBeGreaterThanOrEqual(page.viewportSize()!.height)
   const thinking = page.locator('#primary-navigation').getByRole('link', { name: 'Thinking', exact: true })
   if (!await thinking.isVisible()) await page.getByRole('button', { name: 'Open menu', exact: true }).click()
@@ -939,10 +938,29 @@ test('home keeps ordinary writing navigation when WebGL is unavailable', async (
   await expect(page.getByRole('heading', { level: 1, name: '5 Whys', exact: true })).toBeVisible()
 })
 
+test('home links fit at 320px and open Work from the keyboard', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'portfolio-390', 'One narrow-phone check is sufficient.')
+  await page.setViewportSize({ width: 320, height: 568 })
+  await page.goto('/')
+  const work = page.getByRole('link', { name: 'See my work', exact: true })
+  const projects = page.getByRole('link', { name: 'Explore projects', exact: true })
+  await expect(work).toBeInViewport({ ratio: 1 })
+  await expect(projects).toBeInViewport({ ratio: 1 })
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+  await work.focus()
+  await expect(work).toBeFocused()
+  await work.press('Enter')
+  await expect(page).toHaveURL(/\/work$/)
+  await expect(page.getByRole('link', { name: 'Open resume', exact: true })).toBeInViewport({ ratio: 1 })
+})
+
 test('home renders the ribbon and navigation without JavaScript', async ({ browser, baseURL, viewport }, testInfo) => {
   const page = await browser.newPage({ baseURL, viewport, javaScriptEnabled: false })
   await page.goto('/')
   await expect(page.locator('.home-contours__terrain')).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Oliver Newth', exact: true })).toBeInViewport({ ratio: 1 })
+  await expect(page.getByRole('link', { name: 'See my work' })).toHaveAttribute('href', '/work')
+  await expect(page.getByRole('link', { name: 'Explore projects' })).toHaveAttribute('href', '/projects')
   await expect(page.getByRole('progressbar')).toHaveCount(0)
   const nav = page.getByRole('navigation', { name: 'Primary', exact: true })
   await expect(nav.getByRole('link')).toHaveText(['Art', 'Work', 'Projects', 'Thinking', 'Library', 'Contact'])

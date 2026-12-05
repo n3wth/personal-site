@@ -1,7 +1,5 @@
-.contact-invitation {
-  padding-block: 3rem;
-}
-.contact-invitation-actions { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+.contact-invitation-actions { display: flex; flex-wrap: wrap; gap: var(--spacing-3); align-items: center; margin-block-start: var(--spacing-4); }
+.contact-invitation-actions > a { min-block-size: 44px; }
 .contact-support-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

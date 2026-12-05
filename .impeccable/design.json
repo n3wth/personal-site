@@ -9,6 +9,7 @@
     ],
     "breakpoints": [
       { "name": "portfolio-artwork", "value": "768px" },
+      { "name": "portfolio-home-composition", "value": "900px" },
       { "name": "portfolio-desktop-navigation", "value": "1024px" }
     ]
   },

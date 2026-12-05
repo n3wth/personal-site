@@ -5,13 +5,43 @@
   position: relative;
   min-height: 100svh;
   background-color: var(--bg);
+  display: grid;
+  align-items: end;
+  justify-items: start;
+  padding: max(8rem, 28svh) max(var(--gutter), calc((100% - var(--frame-max)) / 2 + var(--gutter))) clamp(3rem, 10svh, 7rem);
 }
-.home-artwork { position: absolute; inset: 0; }
-@media (orientation: portrait) {
-  .home-artwork {
-    /* Pan toward the fold as the viewport crops the 1586 × 992 drawing. */
-    transform: translateX(min(calc(65svh - 65vw), 29.5svh));
+.home-artwork { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.home-intro {
+  position: relative;
+  max-inline-size: min(100%, 37rem);
+  background-color: var(--bg);
+}
+.home-intro .home-title {
+  font-size: clamp(var(--font-size-4xl), 5.8vw, 5rem);
+  line-height: 1;
+  letter-spacing: -.055em;
+}
+.home-intro .home-summary { margin-block-start: var(--spacing-4); max-inline-size: 36ch; }
+.home-intro-links { display: flex; flex-wrap: wrap; gap: 0 var(--spacing-6); margin-block-start: var(--spacing-4); }
+.home-intro-links a { display: inline-flex; align-items: center; min-block-size: 44px; gap: var(--spacing-2); text-decoration: underline; text-underline-offset: .25em; }
+.home-intro-links a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+@media (min-width: 900px) {
+  .home-artwork .home-contours { transform: translate(30%, 8svh); }
+}
+@media (max-width: 899px) {
+  .home-opening-scene {
+    grid-template-rows: minmax(12rem, 1fr) auto;
+    padding: 0 0 var(--spacing-8);
   }
+  .home-artwork {
+    position: relative;
+    inset: auto;
+    align-self: stretch;
+    inline-size: 100%;
+  }
+  .home-artwork .home-contours { transform: translateX(clamp(0px, calc(50svh - 50vw), 20vw)); }
+  .home-intro { padding-block-start: var(--spacing-5); margin-inline: var(--gutter); }
+  .home-intro .home-summary { font-size: var(--font-size-base); }
 }
 .home-contours { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; color: var(--home-neutral-ink); shape-rendering: geometricPrecision; }
 .home-contours path { vector-effect: non-scaling-stroke; stroke-width: 1.05; stroke-linecap: round; stroke-linejoin: round; }
