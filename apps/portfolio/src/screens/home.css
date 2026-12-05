@@ -46,6 +46,17 @@
   .home-intro .home-title { font-size: clamp(var(--font-size-3xl), 10vw, var(--font-size-4xl)); }
   .home-intro .home-summary { font-size: var(--font-size-base); max-inline-size: 34ch; }
 }
+@media (min-width: 601px) and (max-width: 899px) {
+  .home-opening-scene { padding-block-start: max(13rem, 43svh); }
+  .home-artwork { opacity: .82; }
+  .home-artwork .home-contours {
+    /* Cap the fold by width so the incoming strands clear the wordmark on tall tablets. */
+    inset-block-start: min(27svh, calc(34vw - 3.5rem));
+    inset-inline-start: 73%;
+    width: 94vw;
+    transform: translate(-31.5%, -40.3%) rotate(72deg);
+  }
+}
 @media (max-width: 360px), (max-width: 600px) and (max-height: 650px) {
   .home-opening-scene { padding-block-start: max(15rem, 48svh); }
   .home-artwork .home-contours {

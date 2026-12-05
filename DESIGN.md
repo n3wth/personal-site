@@ -92,7 +92,7 @@ The homepage opens with neutral ink and a dark canvas, then develops full color 
 
 The sparse moving currents carry a complementary accent against the dominant ribbon: amber on ice blue, turquoise on coral, lavender on gold and peach on seafoam. Keep their visual dosage small and their lightness high against the dark ground. The accent enters with the primary color, shares its transition timing and returns to neutral under reduced motion. Derive every accent from existing semantic colors; add no extra drawing layers.
 
-Crop the homepage's fixed-aspect landscape to the opening viewport. Rotate and anchor the compact crop at the fold, with open space for the introduction and its links. Keep navigation legible at its ordinary size.
+Crop the homepage's fixed-aspect landscape to the opening viewport. Rotate and anchor the compact crop at the fold, with open space around the wordmark, introduction and links. On tablets, use the width to limit how far the fold drops on tall screens.
 
 Keep descriptions short and let them wrap naturally. Place the résumé and contact links next to the section introduction so they are available on arrival.
 
