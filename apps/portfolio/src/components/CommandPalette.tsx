@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { KeyboardEvent as ReactKeyboardEvent, MouseEvent as ReactMouseEvent, ReactElement } from 'react'
-import { Search, X, RotateCcw } from 'lucide-react'
+import { ArrowUpRight, Search, X, RotateCcw } from 'lucide-react'
 import { highlightRanges, searchItems } from '../lib/search'
 import { shipReviewPath } from '../lib/shipReview'
 import { answerLinkHref } from '../lib/answerLinks'
@@ -535,7 +535,21 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
       return
     }
 
-    if (event.target !== inputRef.current || flat.length === 0) return
+    const input = inputRef.current
+    if (!input || event.target !== input) return
+
+    // Keep macOS Home and End in the field when the page underneath can scroll.
+    if ((event.key === 'Home' || event.key === 'End') && !event.metaKey && !event.ctrlKey && !event.altKey) {
+      event.preventDefault()
+      const edge = event.key === 'Home' ? 0 : input.value.length
+      const anchor = event.shiftKey
+        ? (input.selectionDirection === 'backward' ? input.selectionEnd : input.selectionStart) ?? edge
+        : edge
+      input.setSelectionRange(Math.min(anchor, edge), Math.max(anchor, edge), edge < anchor ? 'backward' : 'forward')
+      return
+    }
+
+    if (flat.length === 0) return
 
     if (event.key === 'ArrowDown') {
       event.preventDefault()
@@ -584,8 +598,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
            to the full column height, so a single result would sit at the top
            of an otherwise empty 700px box. It hugs its content and caps at
            maxHeight instead. */
-        className="absolute inset-0 flex items-start justify-center overflow-hidden px-3 sm:px-4"
-        style={{ paddingTop: '14vh', paddingBottom: '6vh' }}
+        className="command-palette-position absolute inset-0 flex items-start justify-center overflow-hidden px-3 sm:px-4"
         /* This wrapper sits above the backdrop, so clicks in the space
            around the panel land here — treat them as clicks off. */
         onClick={(event) => {
@@ -599,9 +612,8 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
           aria-modal="true"
           aria-label="Search n3wth.com"
           onKeyDown={onPanelKeyDown}
-          className="flex w-full flex-col overflow-hidden"
+          className="command-palette-panel flex w-full flex-col overflow-hidden"
           style={{
-            maxWidth: trimmed.length >= AI_MIN_CHARS ? '920px' : '640px',
             maxHeight: '100%',
             background: 'var(--bg-raise)',
             border: '1px solid var(--rail)',
@@ -633,10 +645,19 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
               autoComplete="off"
               autoCorrect="off"
               spellCheck={false}
-              placeholder="Search"
-              className="command-palette-input min-w-0 flex-1 bg-transparent font-sans text-sm outline-none placeholder:text-[color:var(--ink-dim)]"
+              placeholder="Search pages, projects and writing"
+              className="command-palette-input min-w-0 flex-1 bg-transparent font-sans outline-none placeholder:text-[color:var(--ink-dim)]"
               style={{ color: 'var(--ink)', height: '52px' }}
             />
+            {query && <button
+              type="button"
+              className="command-palette-clear"
+              onClick={() => {
+                setQuery('')
+                inputRef.current?.focus()
+              }}
+              aria-label="Clear search"
+            >Clear</button>}
             <button
               type="button"
               onClick={onClose}
@@ -656,18 +677,20 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
 
           <div className={`command-palette-body${split ? ' command-palette-body--split' : ''}`}>
           {/* Local results paint with the keystroke. */}
+          {flat.length === 0 && !searchingWithoutMatches && (
+            <div className="command-palette-empty">
+              <p>No results found</p>
+              <p>Try a name, topic, or shorter phrase.</p>
+            </div>
+          )}
           <div
             ref={listRef}
             id={LIST_ID}
             role="listbox"
             aria-label="Search results"
-            className={`command-palette-results min-h-0 overflow-y-auto overscroll-contain${searchingWithoutMatches ? '' : ' py-2'}`}
+            className={`command-palette-results min-h-0 overflow-y-auto overscroll-contain${flat.length ? ' py-2' : ''}`}
           >
-            {flat.length === 0 ? (searchingWithoutMatches ? null : (
-              <p className="px-4 py-6 font-sans text-sm leading-relaxed" style={{ color: 'var(--ink-dim)' }}>
-                {`Nothing matches “${trimmed}”. Try a name, topic, or shorter phrase.`}
-              </p>
-            )) : (
+            {flat.length > 0 && (
               rendered.map((group) => {
                 const labelId = `command-palette-group-${group.group.toLowerCase()}`
                 return (
@@ -695,7 +718,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
                           rel={item.external ? 'noreferrer' : undefined}
                           onClick={onResultClick(item)}
                           onMouseMove={() => setActiveIndex(index)}
-                          className="flex items-center px-4 py-2"
+                          className="command-palette-option flex items-center gap-3 px-4 py-2"
                           style={{
                             minHeight: '44px',
                             background: isActive
@@ -705,17 +728,17 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
                           }}
                         >
                           <span
-                            className="min-w-0 truncate font-sans text-sm"
+                            className="min-w-0 flex-1 font-sans text-sm"
                             style={{ color: 'var(--ink)', fontWeight: 400 }}
                           >
                             <Marked text={item.title} query={trimmed} />
                             {hint ? (
-                              <span style={{ color: 'var(--ink-dim)', fontWeight: 400 }}>
-                                {' · '}
+                              <span className="command-palette-hint">
                                 <Marked text={hint} query={trimmed} />
                               </span>
                             ) : null}
                           </span>
+                          {item.external && <ArrowUpRight size={14} className="shrink-0" aria-hidden="true" />}
                         </a>
                       )
                     })}
@@ -799,6 +822,11 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
             </div>
           )}
           </div>
+          {flat.length > 0 && <div className="command-palette-keyboard" aria-hidden="true">
+            <span><kbd>↑</kbd><kbd>↓</kbd> Move</span>
+            <span><kbd>↵</kbd> Open</span>
+            <span><kbd>Esc</kbd> Close</span>
+          </div>}
         </div>
       </div>
     </div>

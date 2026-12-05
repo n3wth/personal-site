@@ -1,6 +1,4 @@
-/* One transition for every page change, built only from opacity and scale so the compositor
-   runs it without repainting. The page cross-fades, the navigation holds still, and the
-   artwork recedes inward as it leaves and settles outward as it arrives. */
+/* Only the artwork animates on page changes. Navigation and content render immediately. */
 
 :root {
   --route-ease-out: cubic-bezier(0.4, 0, 1, 1);
@@ -9,21 +7,11 @@
 
 ::view-transition {
   pointer-events: none;
-  clip-path: var(--route-transition-clip, none);
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* Keep the live navigation outside the document and content snapshots. */
+  /* Keep the live page outside the artwork snapshot. */
   :root { view-transition-name: none; }
-  [data-route-content] { view-transition-name: route-content; }
-
-  /* The outgoing page clears quickly; the incoming one settles in behind it. */
-  ::view-transition-old(route-content) {
-    animation: route-fade-out 200ms var(--route-ease-out) both;
-  }
-  ::view-transition-new(route-content) {
-    animation: route-fade-in 440ms var(--route-ease-in) 60ms both;
-  }
 
   /* Every page's artwork is one shared layer: its lines recede inward on exit and fade in on arrival. */
   .portfolio-story-hero > .section-story,
@@ -48,9 +36,6 @@
   }
 }
 
-@keyframes route-fade-out {
-  to { opacity: 0; }
-}
 @keyframes route-fade-in {
   from { opacity: 0; }
 }

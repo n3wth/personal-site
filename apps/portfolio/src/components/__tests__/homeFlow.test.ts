@@ -66,14 +66,14 @@ describe('continuous ribbon surface', () => {
     host.className = 'home-opening-scene'
     host.innerHTML = '<svg><g data-home-plane><path class="home-ribbon__strands"/><path class="home-ribbon__skin"/><path class="home-ribbon__front"/></g></svg>'
     const svg = host.querySelector('svg')!, flow = createHomeFlow(svg)
-    const ground = () => document.documentElement.style.getPropertyValue('--journey-body')
+    const ink = () => svg.querySelector<SVGGElement>('[data-home-plane]')!.style.stroke
     flow.update(0)
-    const opening = ground()
-    expect(opening).toContain('--harmony-ground-ice')
+    const opening = ink()
+    expect(opening).toContain('--harmony-ink-ice')
     flow.update(32)
-    expect(ground()).not.toBe(opening)
+    expect(ink()).not.toBe(opening)
     flow.reset()
-    expect(ground()).toBe(opening)
+    expect(ink()).toBe(opening)
     expect(svg.style.getPropertyValue('--home-flow-offset')).toBe('0px')
   })
 

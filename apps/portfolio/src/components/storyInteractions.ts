@@ -457,9 +457,10 @@ export function useStoryInteractions(ref: RefObject<SVGSVGElement | null>, kind:
       if (!paused) frame = requestAnimationFrame(tick)
     }
     const observer = typeof IntersectionObserver === 'undefined' ? null : new IntersectionObserver(([entry]) => {
+      if (visible === entry.isIntersecting) return
       visible = entry.isIntersecting
       sync()
-    })
+    }, { rootMargin: '64px 0px' })
     // Observe the clipped scene, not overflowing SVG paths or the whole page.
     observer?.observe(svg.parentElement ?? svg)
     media.addEventListener('change', sync)

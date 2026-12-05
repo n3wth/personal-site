@@ -1,4 +1,4 @@
-import { groundLag, harmonyMix, harmonySeconds, paintHarmony } from './harmony'
+import { groundLag, harmonyMix, harmonySeconds } from './harmony'
 import { readStoryJourney, saveStoryJourney } from './storyJourney'
 
 const smooth = (value: number) => {
@@ -32,8 +32,6 @@ export function createHomeFlow(svg: SVGSVGElement, start = 0) {
     const index = Math.floor(phase) % 4
     const transition = smooth((phase % 1 - .25) / .75)
     if (energy === lastEnergy && index === lastIndex && transition === lastTransition) return
-    // The ground holds its harmony from first paint; only the line gathers colour.
-    if (index !== lastIndex || transition !== lastTransition) paintHarmony(index, transition)
     lastEnergy = energy; lastIndex = index; lastTransition = transition
     if (plane) {
       plane.style.stroke = `color-mix(in oklab, ${harmonyMix('ink', index, transition)} ${energy * 88}%, var(--home-neutral-ink))`
@@ -77,9 +75,10 @@ export function mountHomeFlow(svg: SVGSVGElement) {
     if (!paused) frame = requestAnimationFrame(tick)
   }
   const observer = typeof IntersectionObserver === 'undefined' ? null : new IntersectionObserver(([entry]) => {
+    if (visible === entry.isIntersecting) return
     visible = entry.isIntersecting
     sync()
-  })
+  }, { rootMargin: '64px 0px' })
   observer?.observe(svg.parentElement ?? svg)
   media.addEventListener('change', sync)
   document.addEventListener('visibilitychange', sync)

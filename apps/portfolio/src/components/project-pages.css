@@ -45,11 +45,12 @@
 .project-skill-collection span > span { display: block; margin-top: .5rem; font-size: var(--font-size-sm); line-height: 1.6; color: var(--color-text-secondary); }
 .project-skill-collection a:hover strong { text-decoration: underline; text-underline-offset: 4px; }
 .project-other { padding-top: var(--spacing-12); }
-.project-other-list { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 4rem; }
-.project-other-list article { border-top: 1px solid var(--color-border); padding-top: 1rem; }
+.project-other-list { margin-top: var(--spacing-4); }
+.project-other-list article { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); align-items: baseline; column-gap: var(--spacing-8); border-top: 1px solid var(--color-border); padding-block: var(--spacing-4); }
 .project-other-list a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; text-underline-offset: 5px; }
 .project-other-list a:is(:hover, :focus-visible) { text-decoration: underline; }
-.project-other-list p { line-height: 1.65; margin-top: .5rem; }
+.project-other-list p { line-height: 1.65; max-width: 65ch; }
+.project-other-source { font-size: var(--font-size-sm); color: var(--color-text-secondary); }
 .project-detail { padding-top: 3rem; }
 .project-attribution { max-width: 65ch; }
 .project-attribution p a { text-decoration: underline; text-underline-offset: 4px; }
@@ -72,5 +73,5 @@
   .project-visual { padding: 1.5rem; min-height: 320px; }
   .project-detail { padding-top: 1.5rem; }
   .project-detail-title { font-size: var(--font-size-4xl); }
-  .project-other-list { grid-template-columns: 1fr; }
+  .project-other-list article { grid-template-columns: 1fr; }
 }

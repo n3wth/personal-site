@@ -1,13 +1,24 @@
 import type { ReactNode } from 'react'
+import { SiteHeading, SiteText } from '@n3wth/ui/site'
 import { SectionStory, type SectionStoryKind } from './SectionStory'
 import './sectionHero.css'
 
-/** A section's opening artwork. Its page heading stays available to screen readers. */
-export function SectionHeader({ title, story }: { title: ReactNode; story: SectionStoryKind }) {
+interface SectionHeaderProps {
+  title: string
+  story: SectionStoryKind
+  description: string
+  children?: ReactNode
+}
+
+export function SectionHeader({ title, story, description, children }: SectionHeaderProps) {
   return (
-    <div className="portfolio-story-hero">
+    <header className="portfolio-story-hero">
       <SectionStory kind={story} />
-      <h1 className="sr-only">{title}</h1>
-    </div>
+      <div className="portfolio-story-copy">
+        <SiteHeading className="portfolio-story-title" variant="page">{title}</SiteHeading>
+        <SiteText variant="lede" className="portfolio-story-description">{description}</SiteText>
+        {children}
+      </div>
+    </header>
   )
 }

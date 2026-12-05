@@ -25,6 +25,8 @@ export function Nav({ onOpenSearch, searchOpen = false, pathname = '/' }: NavPro
   return (
     <SiteNavigation
       id="portfolio-header"
+      className="portfolio-navigation"
+      data-compact-panel
       navigationId="primary-navigation"
       controlsReady={ready}
       collapseAt="lg"
@@ -37,7 +39,7 @@ export function Nav({ onOpenSearch, searchOpen = false, pathname = '/' }: NavPro
         {currentSection && <SiteText as="span" variant="supporting" className="portfolio-nav-context" aria-hidden="true">{currentSection.name}</SiteText>}
       </>}
       links={topNavigation.map((item) => {
-        return <a key={item.href} href={item.href} aria-current={item === currentSection ? 'page' : undefined} onClick={sameRouteClick(item.href)}>{item.name}</a>
+        return <a key={item.href} className="portfolio-nav-link" href={item.href} aria-current={item === currentSection ? 'page' : undefined} onClick={sameRouteClick(item.href)}><span>{item.name}</span></a>
       })}
       actions={<>
         {onOpenSearch && (

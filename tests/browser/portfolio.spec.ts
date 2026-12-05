@@ -48,6 +48,33 @@ test('search can close while its first chunk is loading', async ({ page }) => {
   await expect(search).toBeFocused()
 })
 
+test('search and writing filters recover from no matches with keyboard focus', async ({ page }, testInfo) => {
+  await page.route('**/api/search', route => route.fulfill({ json: { answer: 'No relevant information found.' } }))
+  await page.goto('/thinking?sort=title#notes')
+  await page.getByRole('button', { name: 'Search', exact: true }).click()
+  const dialog = page.getByRole('dialog', { name: 'Search n3wth.com' })
+  const paletteInput = dialog.getByRole('combobox')
+  await paletteInput.fill('zqx-no-matches-10217')
+  await expect(page.getByText('No results found', { exact: true })).toBeVisible()
+  await dialog.screenshot({ path: testInfo.outputPath('search-empty.png') })
+  await page.keyboard.press('Tab')
+  await expect(page.getByRole('button', { name: 'Clear search' })).toBeFocused()
+  await page.keyboard.press('Enter')
+  await expect(paletteInput).toHaveValue('')
+  await expect(paletteInput).toBeFocused()
+  await page.keyboard.press('Escape')
+
+  const writingInput = page.getByRole('textbox', { name: 'Search writing' })
+  await writingInput.fill('zqx-no-matches-10217')
+  await expect(page.getByRole('heading', { name: 'No matching writing' })).toBeVisible()
+  await page.locator('.writing-empty').screenshot({ path: testInfo.outputPath('writing-empty.png') })
+  await page.getByRole('link', { name: 'Clear filters' }).focus()
+  await page.keyboard.press('Enter')
+  await expect(writingInput).toHaveValue('')
+  await expect(writingInput).toBeFocused()
+  await expect(page).toHaveURL(/\/thinking\?sort=title#notes$/)
+})
+
 test('prefix search lists elephant-goldfish without an empty answer', async ({ page }, testInfo) => {
   await page.route('**/api/search', route => route.fulfill({
     json: { answer: 'No relevant information found. Try another search.' },
@@ -97,6 +124,12 @@ test('search preserves Home and End text editing while navigating results', asyn
   await expect(page.getByRole('option').nth(1)).toBeVisible()
   await input.press('ArrowDown')
   await expect(input).toHaveAttribute('aria-activedescendant', 'command-palette-option-1')
+  const selectedStroke = await page.getByRole('option', { selected: true }).evaluate(element => {
+    const style = getComputedStyle(element, '::before')
+    return { width: style.borderInlineStartWidth, scale: new DOMMatrixReadOnly(style.transform).d, seconds: Number.parseFloat(style.transitionDuration) }
+  })
+  expect(selectedStroke).toMatchObject({ width: '2px', scale: 1 })
+  expect(selectedStroke.seconds).toBeLessThan(0.001)
   await input.evaluate(el => (el as HTMLInputElement).setSelectionRange(3, 3))
 
   await input.press('Home')
@@ -121,6 +154,9 @@ test('long search answers remain scrollable without hiding local results', async
   await expect(answer.getByText('This is an example answer', { exact: false })).toBeVisible()
   const results = page.getByRole('listbox', { name: 'Search results' })
   await expect(results.getByRole('option', { name: 'Projects', exact: true, selected: true })).toBeInViewport()
+  if (page.viewportSize()!.width < 740) {
+    expect((await results.boundingBox())!.y).toBeLessThan((await answer.boundingBox())!.y)
+  }
   expect(await answer.evaluate(el => el.scrollHeight > el.clientHeight)).toBe(true)
   await answer.focus()
   await page.keyboard.press('End')
@@ -132,17 +168,33 @@ test('long search answers remain scrollable without hiding local results', async
   await expect(page).toHaveURL(/\/projects$/)
 })
 
-test('permanent footer navigation starts new pages at the top', async ({ page }, testInfo) => {
+test('compact footer navigation starts new pages at the top', async ({ page }, testInfo) => {
   await page.goto('/work')
   const continuation = page.getByRole('navigation', { name: 'Footer', exact: true })
   await continuation.scrollIntoViewIfNeeded()
-  await expect(continuation.getByRole('link')).toHaveText(['Work', 'Projects', 'Art', 'Thinking', 'Library', 'Contact', 'Privacy', 'Terms', 'Support', 'SMS consent', 'GitHub'])
+  await expect(continuation.getByRole('link')).toHaveText(['Contact', 'Support', 'GitHub', 'Privacy', 'Terms'])
   await expect(page.locator('.n3wth-site-footer')).toHaveCSS('border-top-width', '0px')
+  const subscribe = page.getByRole('button', { name: 'Subscribe', exact: true })
+  const dialog = page.getByRole('dialog', { name: 'Subscribe', exact: true })
+  const footer = page.locator('footer')
+  const initialFooter = await footer.boundingBox()
+  await expect(dialog).toBeHidden()
+  await subscribe.press('Enter')
+  await expect(dialog.getByRole('textbox', { name: 'Email address' })).toBeFocused()
+  await expect(dialog.getByRole('button', { name: 'Subscribe', exact: true })).toBeEnabled()
+  await expect(dialog).toBeVisible()
+  expect(await footer.boundingBox()).toEqual(initialFooter)
+  await page.keyboard.press('Escape')
+  await expect(dialog).toBeHidden()
+  await expect(subscribe).toBeFocused()
+  await subscribe.press('Enter')
+  await dialog.getByRole('button', { name: 'Close subscription' }).click()
+  await expect(subscribe).toBeFocused()
   await page.screenshot({ path: testInfo.outputPath('work-continuation.png') })
   await page.locator('.n3wth-site-footer').screenshot({ path: testInfo.outputPath('footer.png') })
-  await continuation.getByRole('link', { name: 'Projects', exact: true }).click()
-  await expect(page).toHaveURL(/\/projects$/)
-  await expect(page.locator('main h1')).toHaveText('Projects')
+  await continuation.getByRole('link', { name: 'Privacy', exact: true }).click()
+  await expect(page).toHaveURL(/\/privacy$/)
+  await expect(page.locator('main').getByRole('link', { name: 'SMS Consent page' })).toHaveAttribute('href', '/consent')
   await expect.poll(() => page.evaluate(() => scrollY)).toBe(0)
   await page.locator('footer').getByRole('link', { name: 'Contact', exact: true }).click()
   await expect(page.locator('main h1')).toHaveText('Contact')
@@ -166,7 +218,7 @@ test('section content follows the hero without repeated artwork', async ({ page 
   }
 })
 
-test('projects artwork fills the available stage without visible captions', async ({ page }) => {
+test('projects artwork fills the first screen and leads into the project list', async ({ page }) => {
   const widths = [page.viewportSize()!.width]
   // The project matrix covers mobile, tablet and desktop; check the two
   // artwork breakpoints once, rather than repeating every width per project.
@@ -180,14 +232,15 @@ test('projects artwork fills the available stage without visible captions', asyn
       const bounds = svg.getBoundingClientRect()
       const hero = document.querySelector('.portfolio-story-hero')!.getBoundingClientRect()
       const stage = document.querySelector('.portfolio-story-hero > .section-story')!.getBoundingClientRect()
-      return { center: bounds.x + bounds.width / 2, heroLeft: hero.x, heroWidth: hero.width, width: bounds.width, height: bounds.height, stageHeight: stage.height, stageBottom: stage.bottom, heroBottom: hero.bottom }
+      return { center: bounds.x + bounds.width / 2, stageCenter: stage.x + stage.width / 2, width: bounds.width, height: bounds.height, stageHeight: stage.height, heroBottom: hero.bottom }
     })
-    const center = geometry.heroLeft + geometry.heroWidth / 2
-    expect(Math.abs(geometry.center - center)).toBeLessThanOrEqual(1)
+    expect(Math.abs(geometry.center - geometry.stageCenter)).toBeLessThanOrEqual(1)
     expect(geometry.width).toBeGreaterThan(Math.min(width * .6, geometry.stageHeight * .9))
     expect(geometry.height).toBeGreaterThan(Math.min(width, geometry.stageHeight) * .8)
-    expect(Math.abs(geometry.stageBottom - geometry.heroBottom)).toBeLessThanOrEqual(1)
-    await expect(page.getByRole('heading', { level: 1 })).toHaveClass('sr-only')
+    const project = page.getByRole('heading', { name: 'r3', exact: true })
+    expect((await project.boundingBox())!.y).toBeGreaterThanOrEqual(geometry.heroBottom)
+    await project.scrollIntoViewIfNeeded()
+    await expect(project).toBeInViewport({ ratio: 1 })
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
   }
 })
@@ -229,44 +282,44 @@ test('reading pages center their columns and put dates below the title', async (
   }
 })
 
-test('section openings fill the screen with distinct accessible stories', async ({ page }, testInfo) => {
+test('section artwork fills the opening before the visible title and actions', async ({ page }, testInfo) => {
+  const actions: Record<string, string> = {
+    '/art': 'See THEM',
+    '/thinking': 'Search all writing',
+    '/work': 'Open resume',
+    '/projects': 'r3',
+    '/contact': 'hey@n3wth.com',
+  }
   for (const route of ['/art', '/thinking', '/work', '/library', '/projects', '/contact']) {
     await page.goto(route)
-    await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1)
-    await expect(page.locator('.portfolio-story-hero > h1')).toHaveClass('sr-only')
-    await expect(page.locator('.portfolio-story-copy')).toHaveCount(0)
+    const heading = page.getByRole('heading', { level: 1 })
+    await expect(heading).toHaveCount(1)
     const hero = page.locator('.portfolio-story-hero')
-    const bounds = await hero.boundingBox()
     await expect(page.locator('.section-story')).toHaveCount(1)
-    const artwork = await hero.locator('.section-story svg').boundingBox()
-    expect(Math.abs(artwork!.x + artwork!.width / 2 - (bounds!.x + bounds!.width / 2))).toBeLessThanOrEqual(1)
-    expect(bounds!.y + bounds!.height).toBeGreaterThanOrEqual(page.viewportSize()!.height - 1)
-    await expect(hero.locator('svg').first()).toHaveAttribute('aria-hidden', 'true')
+    const artwork = hero.locator('.section-story svg')
+    await expect(artwork).toBeInViewport()
+    await expect(artwork).toHaveAttribute('aria-hidden', 'true')
     const stage = await hero.locator('.section-story').boundingBox()
     const navigation = await page.locator('.n3wth-site-navigation-island').boundingBox()
-    if (route === '/thinking') {
-      const rootY = artwork!.y + artwork!.height * (740 + 25) / 860
-      expect(Math.abs(rootY - (bounds!.y + bounds!.height))).toBeLessThanOrEqual(1)
-    } else {
-      expect(stage!.y).toBeGreaterThanOrEqual(navigation!.y + navigation!.height)
-      expect(Math.abs(stage!.y + stage!.height - (bounds!.y + bounds!.height))).toBeLessThanOrEqual(1)
-      expect(Math.abs(artwork!.y + artwork!.height / 2 - (stage!.y + stage!.height / 2))).toBeLessThanOrEqual(1)
-    }
-    await expect(page.locator('.portfolio-story-description')).toHaveCount(0)
-    await expect(hero.locator('a, button')).toHaveCount(0)
+    expect(stage!.y).toBeGreaterThanOrEqual(navigation!.y + navigation!.height)
+    expect(stage!.width).toBeGreaterThanOrEqual(page.viewportSize()!.width - 1)
+    expect(stage!.y + stage!.height).toBeGreaterThanOrEqual(page.viewportSize()!.height - 1)
+    expect((await heading.boundingBox())!.y).toBeGreaterThanOrEqual(stage!.y + stage!.height)
     expect(await hero.evaluate(element => element.getAnimations({ subtree: true }).filter(animation => animation.playState === 'running').length)).toBe(0)
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
     await page.screenshot({ path: testInfo.outputPath(`${route.slice(1)}-hero.png`) })
+    await heading.scrollIntoViewIfNeeded()
+    await expect(heading).toBeInViewport({ ratio: 1 })
+    await expect(hero.locator('.portfolio-story-description')).toBeVisible()
+    if (actions[route]) await expect(page.getByRole('link', { name: actions[route], exact: true })).toBeVisible()
   }
 })
 
-test('projects story art sits under the center of the island nav', async ({ page }) => {
+test('projects artwork and opening copy occupy separate areas', async ({ page }) => {
   await page.goto('/projects')
-  const art = page.locator('.section-story--projects svg')
-  await expect(art).toBeVisible()
-  const island = await page.locator('.n3wth-site-navigation-island').boundingBox()
-  const bounds = await art.boundingBox()
-  expect(Math.abs(bounds!.x + bounds!.width / 2 - (island!.x + island!.width / 2))).toBeLessThan(2)
+  const art = await page.locator('.section-story--projects').boundingBox()
+  const copy = await page.locator('.portfolio-story-copy').boundingBox()
+  expect(art!.y + art!.height).toBeLessThanOrEqual(copy!.y + 1)
 })
 
 test('Art uses each installation image once', async ({ page }) => {
@@ -376,18 +429,22 @@ test('Thinking garden paths lead to notes, their connections, and filtered writi
 })
 
 test('Thinking defers the index and Field Guide defers its WebGL code', async ({ page }) => {
+  const viewport = page.viewportSize()!
+  await page.setViewportSize({ ...viewport, height: 650 })
   const scripts: string[] = []
   page.on('request', request => {
     if (request.resourceType() === 'script') scripts.push(request.url())
   })
   await page.goto('/thinking')
   await expect(page.locator('.writing-results > li')).toHaveCount(24)
+  await expect(page.locator('#notes')).not.toBeInViewport()
   expect(scripts.some(url => /\/NotesIndex\./.test(url))).toBe(false)
   const search = page.getByRole('textbox', { name: 'Search writing' })
   await search.scrollIntoViewIfNeeded()
   await expect(search).toBeEnabled()
   expect(scripts.some(url => /\/NotesIndex\./.test(url))).toBe(true)
 
+  await page.setViewportSize(viewport)
   scripts.length = 0
   await page.goto('/thinking/field-guide')
   await expect(page.getByRole('heading', { name: 'Figure out the story' })).toBeAttached()
@@ -425,6 +482,9 @@ test('projects index connects navigation, product pages and documentation', asyn
     }
     await feature.screenshot({ path: testInfo.outputPath(`project-${slug}.png`) })
   }
+  const moreProjects = page.getByRole('region', { name: 'More projects' })
+  await expect(moreProjects.getByRole('heading', { level: 3 }).first()).toBeVisible()
+  await moreProjects.screenshot({ path: testInfo.outputPath('more-projects.png') })
   await page.getByRole('textbox', { name: 'Edit the headline' }).fill('A shared foundation')
   await expect(page.locator('.project-type-sample')).toHaveText('A shared foundation')
   await page.getByRole('button', { name: 'Reset', exact: true }).click()
@@ -463,6 +523,14 @@ test('page content and footer are readable without client JavaScript', async ({ 
   const context = await browser.newContext({ javaScriptEnabled: false })
   const page = await context.newPage()
   try {
+    await page.goto('http://127.0.0.1:4281/')
+    await expect(page.getByRole('navigation', { name: 'Footer', exact: true })).toBeVisible()
+    const selection = page.getByRole('region', { name: 'Selected work and writing' })
+    await expect(selection.getByRole('link', { name: 'THEM', exact: true })).toHaveAttribute('href', '/art#them')
+    await expect(selection.getByRole('link', { name: 'r3', exact: true })).toHaveAttribute('href', '/projects/r3')
+    await expect(selection.getByRole('link', { name: 'Tell it as a place' })).toHaveAttribute('href', '/thinking/field-guide')
+    await selection.getByRole('link', { name: 'THEM', exact: true }).click()
+    await expect(page.locator('#them')).toBeInViewport()
     await page.goto('http://127.0.0.1:4281/thinking')
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
     await expect(page.locator('.n3wth-site-footer')).toHaveCount(1)
@@ -532,7 +600,8 @@ test('site identity is present in initial HTML and rendered routes', async ({ pa
     expect(websites).toHaveLength(1)
     expect(websites[0]).toMatchObject({ name: 'Oliver Newth', alternateName: 'n3wth.com', url: 'https://n3wth.com/' })
   }
-  await expect(page.getByRole('heading', { level: 1, name: 'Oliver Newth', exact: true })).toHaveCount(1)
+  await expect(page.getByRole('link', { name: 'Oliver Newth — home', exact: true })).toHaveCount(1)
+  await expect(page.getByRole('heading', { level: 1, name: 'AI product lead at Google', exact: true })).toHaveCount(1)
 })
 
 test('diagrams are immediately visible with normal motion', async ({ page }) => {
@@ -607,7 +676,6 @@ test('work uses the shared theme and a usable resume action', async ({ page }, t
   await expectSiteFoundation(page, {
     artworkHero: true,
     sectionTopPadding: '0px',
-    headerPadding: '0px',
     navigationBorder: page.viewportSize()!.width < 1024 ? '0px' : '1px',
   })
   await expect(page.locator('#building')).toHaveCount(0)
@@ -633,7 +701,9 @@ test('section navigation is never intercepted and survives browser Back', async 
   await page.goto('/work')
   await expect(page.locator('html')).toHaveAttribute('data-route-transitions', 'on')
   // Clicking before the scene hydrates must still navigate cleanly.
-  await page.getByRole('navigation', { name: 'Footer', exact: true }).getByRole('link', { name: 'Projects', exact: true }).dispatchEvent('click')
+  const projects = page.locator('#primary-navigation').getByRole('link', { name: 'Projects', exact: true })
+  if (!await projects.isVisible()) await page.getByRole('button', { name: 'Open menu', exact: true }).click()
+  await projects.dispatchEvent('click')
   await expect(page).toHaveURL(/\/projects$/)
   await expect(page.locator('.section-story svg')).toHaveAttribute('data-story-ready', '')
   await expect(page.locator('html')).not.toHaveAttribute('data-route-arrive')
@@ -661,7 +731,7 @@ test('the top navigation stays visible and receives pointer input during transit
       }
       const style = document.createElement('style')
       style.id = 'hold-route-transition'
-      style.textContent = '::view-transition-new(route-content) { animation-play-state: paused !important; }'
+      style.textContent = '::view-transition-new(route-artwork) { animation-play-state: paused !important; }'
       document.head.append(style)
       await event.viewTransition.ready
       document.documentElement.dataset.transitionReady = ''
@@ -680,7 +750,8 @@ test('the top navigation stays visible and receives pointer input during transit
     }
   })
   expect(navigation.reachable).toBe(true)
-  expect(navigation.clip).toContain('path(evenodd')
+  expect(navigation.clip).toBe('none')
+  await expect(page.locator('.n3wth-site-navigation-island')).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
   await page.screenshot({ path: testInfo.outputPath('navigation-during-transition.png') })
   if (page.viewportSize()!.width < 1024) {
     await page.getByRole('button', { name: 'Open menu', exact: true }).click()
@@ -689,7 +760,6 @@ test('the top navigation stays visible and receives pointer input during transit
   } else {
     await page.locator('#hold-route-transition').evaluate(style => style.remove())
   }
-  await expect(page.locator('html')).toHaveCSS('--route-transition-clip', '')
 })
 
 test('every page shares one artwork layer for the transition', async ({ page }) => {
@@ -717,8 +787,17 @@ test('route hints do not prefetch other origins', async ({ page }) => {
 test('keyboard navigation prefetches a section once with reduced motion', async ({ page }) => {
   await page.goto('/work')
   await expect(page.locator('html')).toHaveAttribute('data-route-transitions', 'on')
-  const projects = page.getByRole('navigation', { name: 'Footer', exact: true }).getByRole('link', { name: 'Projects', exact: true })
-  await projects.focus()
+  const menu = page.locator('#primary-navigation')
+  const projects = menu.getByRole('link', { name: 'Projects', exact: true })
+  if (!await projects.isVisible()) {
+    await page.getByRole('button', { name: 'Open menu', exact: true }).press('Enter')
+    await expect(menu.getByRole('link').first()).toBeFocused()
+    await page.keyboard.press('Tab')
+    await page.keyboard.press('Tab')
+  } else {
+    await projects.focus()
+  }
+  await expect(projects).toBeFocused()
   const hint = page.locator('link[rel="prefetch"][href="/projects"]')
   await expect(hint).toHaveCount(1)
   await projects.hover()
@@ -748,6 +827,10 @@ test('contour light respects motion preferences and pauses offscreen', async ({ 
   const first = await offset()
   await expect.poll(offset).not.toBe(first)
   expect(await plane.getAttribute('d')).toBe(initial)
+  const canvas = await page.locator('body').evaluate(element => getComputedStyle(element).backgroundColor)
+  await expect(scene).toHaveCSS('background-color', canvas)
+  await scene.evaluate(element => window.scrollTo(0, scrollY + element.getBoundingClientRect().bottom - 12))
+  await expect(art).not.toHaveAttribute('data-story-paused', '')
   await page.evaluate(() => {
     const spacer = document.createElement('div')
     spacer.style.height = '200vh'
@@ -756,13 +839,13 @@ test('contour light respects motion preferences and pauses offscreen', async ({ 
   })
   await expect(art).toHaveAttribute('data-story-paused', '')
   const paused = await offset()
-  const pausedBackground = await scene.evaluate(el => (el as HTMLElement).style.backgroundColor)
   await page.waitForTimeout(150)
   expect(await offset()).toBe(paused)
-  expect(await scene.evaluate(el => (el as HTMLElement).style.backgroundColor)).toBe(pausedBackground)
+  await expect(scene).toHaveCSS('background-color', canvas)
   await page.evaluate(() => window.scrollTo(0, 0))
   await expect(art).not.toHaveAttribute('data-story-paused', '')
   await expect.poll(offset).not.toBe(paused)
+  await expect(scene).toHaveCSS('background-color', canvas)
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await expect.poll(() => art.evaluate(el => el.getAnimations({ subtree: true }).length)).toBe(0)
   await expect.poll(() => scene.evaluate(el => el.getAnimations({ subtree: true }).length)).toBe(0)
@@ -798,7 +881,7 @@ test('homepage effects stay bounded through a complete color cycle', async ({ pa
     const opacities = new Map<SVGPathElement, number>()
     const sample = (now: number) => {
       if (now - previousTime >= 100) {
-        const paths = [...scene.querySelectorAll<SVGPathElement>('svg path')]
+        const paths = [...scene.querySelectorAll<SVGPathElement>('.home-contours path')]
         result.maxTrails = Math.max(result.maxTrails, paths.length)
         const skin = scene.querySelector('.home-ribbon__skin')!
         result.surfaceMismatch ||= getComputedStyle(skin).fill !== getComputedStyle(scene).backgroundColor
@@ -922,9 +1005,10 @@ test('home keeps ordinary writing navigation when WebGL is unavailable', async (
   await page.goto('/')
   await expect(page.locator('.home-contours__terrain')).toBeVisible()
   await expect(page.locator('canvas')).toHaveCount(0)
-  await expect(page.getByRole('link', { name: 'Explore my projects' })).toHaveCount(0)
-  await expect(page.getByText('I build new ways to work with AI.', { exact: true })).toHaveCount(0)
-  const scene = await page.getByRole('region', { name: 'Contour landscape' }).boundingBox()
+  await expect(page.getByRole('link', { name: 'Explore projects' })).toBeInViewport({ ratio: 1 })
+  await expect(page.getByText(/AI product lead at Google/)).toBeInViewport({ ratio: 1 })
+  await expect(page.locator('.home-intro')).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
+  const scene = await page.getByRole('region', { name: 'AI product lead at Google' }).boundingBox()
   expect(scene!.height).toBeGreaterThanOrEqual(page.viewportSize()!.height)
   const thinking = page.locator('#primary-navigation').getByRole('link', { name: 'Thinking', exact: true })
   if (!await thinking.isVisible()) await page.getByRole('button', { name: 'Open menu', exact: true }).click()
@@ -939,10 +1023,34 @@ test('home keeps ordinary writing navigation when WebGL is unavailable', async (
   await expect(page.getByRole('heading', { level: 1, name: '5 Whys', exact: true })).toBeVisible()
 })
 
+test('home links fit at 320px and open Work from the keyboard', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'portfolio-390', 'One narrow-phone check is sufficient.')
+  await page.setViewportSize({ width: 320, height: 568 })
+  await page.goto('/')
+  const work = page.getByRole('link', { name: 'See my work', exact: true })
+  const projects = page.getByRole('link', { name: 'Explore projects', exact: true })
+  await expect(work).toBeInViewport({ ratio: 1 })
+  await expect(projects).toBeInViewport({ ratio: 1 })
+  const scene = await page.locator('.home-opening-scene').boundingBox()
+  const artwork = await page.locator('.home-artwork').boundingBox()
+  expect(artwork).toEqual(scene)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+  await work.focus()
+  await expect(work).toBeFocused()
+  await work.press('Enter')
+  await expect(page).toHaveURL(/\/work$/)
+  const resume = page.getByRole('link', { name: 'Open resume', exact: true })
+  await resume.scrollIntoViewIfNeeded()
+  await expect(resume).toBeInViewport({ ratio: 1 })
+})
+
 test('home renders the ribbon and navigation without JavaScript', async ({ browser, baseURL, viewport }, testInfo) => {
   const page = await browser.newPage({ baseURL, viewport, javaScriptEnabled: false })
   await page.goto('/')
   await expect(page.locator('.home-contours__terrain')).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'AI product lead at Google', exact: true })).toBeInViewport({ ratio: 1 })
+  await expect(page.getByRole('link', { name: 'See my work' })).toHaveAttribute('href', '/work')
+  await expect(page.getByRole('link', { name: 'Explore projects' })).toHaveAttribute('href', '/projects')
   await expect(page.getByRole('progressbar')).toHaveCount(0)
   const nav = page.getByRole('navigation', { name: 'Primary', exact: true })
   await expect(nav.getByRole('link')).toHaveText(['Art', 'Work', 'Projects', 'Thinking', 'Library', 'Contact'])
@@ -970,6 +1078,12 @@ test('Art shows its opening sweep before the scene JavaScript loads', async ({ p
   await page.goto('/art', { waitUntil: 'domcontentloaded' })
   const scene = page.locator('.section-story--art svg')
   const mask = scene.locator('.section-story__art-opening-mask')
+  const clearance = await scene.evaluate(svg => {
+    const stage = svg.parentElement!.getBoundingClientRect()
+    const arches = [...svg.querySelectorAll('[data-art-loop]')].map(path => path.getBoundingClientRect())
+    return Math.min(...arches.map(arch => Math.min(arch.top - stage.top, stage.bottom - arch.bottom)))
+  })
+  expect(clearance).toBeGreaterThan(1)
   await expect(scene).not.toHaveAttribute('data-story-ready', '')
   const transform = () => mask.evaluate(el => getComputedStyle(el).transform)
   const opening = await transform()
@@ -1012,12 +1126,15 @@ test('compact header is flush and its menu remains usable over photographs', asy
   const currentSection = bar.locator('.portfolio-nav-context')
   await expect(currentSection).toBeVisible()
   await expect(currentSection).toHaveText('Art')
+  await expect(currentSection).toHaveCSS('font-size', '16px')
   await expect(bar).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
   await page.getByRole('button', { name: 'Open menu', exact: true }).click()
-  await expect(bar).not.toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
+  await expect(bar).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
   await page.keyboard.press('Escape')
   await page.locator('.art-opening').scrollIntoViewIfNeeded()
-  await expect(bar).not.toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
+  await expect(bar).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
+  await expect(bar).not.toBeInViewport()
+  await page.evaluate(() => window.scrollTo(0, 0))
   const bounds = await bar.boundingBox()
   expect(bounds!.x).toBe(0)
   expect(bounds!.y).toBe(0)
@@ -1029,7 +1146,11 @@ test('compact header is flush and its menu remains usable over photographs', asy
   await toggle.click()
   const menu = page.locator('#primary-navigation')
   await expect(menu).toBeVisible()
-  expect((await menu.boundingBox())!.y).toBe(bounds!.height)
+  const menuBounds = (await menu.boundingBox())!
+  expect(menuBounds.y).toBe(bounds!.height)
+  expect(menuBounds.width).toBeLessThan(bounds!.width)
+  expect(menuBounds.x + menuBounds.width).toBeLessThanOrEqual(bounds!.width)
+  await expect(menu).toHaveCSS('display', page.viewportSize()!.width >= 600 ? 'grid' : 'flex')
   await expect(menu.getByRole('link').first()).toBeFocused()
   for (const link of await menu.getByRole('link').all()) {
     expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(44)

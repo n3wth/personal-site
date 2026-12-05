@@ -1,10 +1,73 @@
 ---
 import Layout from '../layouts/SiteLayout.astro'
 import Content from '../screens/Home'
+import { SiteHeading, SiteText } from '@n3wth/ui/site'
+import { installations, projects, sections } from '../data/content'
+import articles from '../data/article-index.json'
 import routes from '../data/routes.json'
 const meta = routes.find(route => route.path === '')!
+const installation = installations.find(item => item.id === 'them')!
+const project = projects.find(item => item.id === 'r3')!
+const essay = articles.find(item => item.id === 'field-guide')!
 ---
-<Layout {...meta}><Content /></Layout>
+<Layout {...meta}>
+  <Content />
+  <section class="home-selection site-content-gutter" aria-labelledby="home-selection-title">
+    <SiteHeading id="home-selection-title" level={2}>Selected work and writing</SiteHeading>
+    <div class="home-selection-grid">
+      <article class="home-installation">
+        <img
+          src={installation.image}
+          srcset={`${installation.image.replace('.webp', '-800.webp')} 800w, ${installation.image.replace('.webp', '-1200.webp')} 1200w, ${installation.image} 2000w`}
+          sizes="(min-width: 1152px) 680px, (min-width: 768px) 60vw, 100vw"
+          width="2000"
+          height="1500"
+          alt={installation.imageAlt}
+          loading="lazy"
+          decoding="async"
+        />
+        <div>
+          <SiteHeading level={3} variant="section"><a href={`${sections.art.href}#${installation.id}`}>{installation.title}</a></SiteHeading>
+          <SiteText>Lighting and Circle of Light ring.</SiteText>
+          <SiteText variant="supporting" className="home-installation-location">{installation.location} · {installation.year}</SiteText>
+        </div>
+      </article>
+      <div class="home-selection-stories">
+        <article>
+          <SiteHeading level={3} variant="item"><a href={project.url}>{project.name}</a></SiteHeading>
+          <SiteText>{project.description}</SiteText>
+        </article>
+        <article>
+          <SiteHeading level={3} variant="item"><a href={`${sections.thinking.href}/${essay.id}`}>{essay.title}</a></SiteHeading>
+          <SiteText>A field guide to telling a story through place and motion on the web.</SiteText>
+        </article>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .home-selection { padding-block: var(--spacing-8) var(--spacing-12); }
+  .home-selection-grid { margin-block-start: var(--spacing-6); }
+  .home-installation { display: grid; gap: var(--spacing-3); align-items: center; }
+  .home-installation img { display: block; width: 100%; height: auto; }
+  .home-installation-location { margin-block-start: var(--spacing-2); }
+  .home-selection a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+    text-decoration: underline;
+    text-underline-offset: .25em;
+  }
+  .home-selection a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .home-selection-stories { display: grid; gap: var(--spacing-4); margin-block-start: var(--spacing-6); }
+  .home-selection-stories article { padding-block-start: var(--spacing-4); border-block-start: 1px solid var(--rail); }
+  .home-selection-stories p { max-inline-size: 54ch; }
+  @media (min-width: 768px) {
+    .home-installation { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--spacing-8); }
+    .home-selection-stories { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-8); }
+  }
+</style>
 
 <script>
   import { mountHomeFlow } from '../components/homeFlow'
