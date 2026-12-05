@@ -84,6 +84,28 @@ test('final note schema, sitemap and feed preserve source publication and revisi
   }
 })
 
+test('digest index is an empty collection in the sitemap and llm indexes', () => {
+  const issues = JSON.parse(read('../src/data/digest-index.json'))
+  assert.equal(issues.length, 0)
+  const dom = new JSDOM(read('../dist/digest/index.html'))
+  const sitemap = new JSDOM(read('../dist/sitemap.xml'), { contentType: 'application/xml' })
+  try {
+    assert.equal(dom.window.document.querySelector('main h1')?.textContent, 'Digest')
+    assert.match(dom.window.document.body.textContent, /No digests yet/)
+    assert.equal(dom.window.document.querySelector('link[rel="canonical"]').getAttribute('href'), 'https://n3wth.com/digest')
+    const urls = [...sitemap.window.document.querySelectorAll('loc')].map(node => node.textContent)
+    assert.ok(urls.includes('https://n3wth.com/digest'))
+    assert.equal(urls.some(url => url.startsWith('https://n3wth.com/digest/')), false)
+    const llms = read('../dist/llms.txt')
+    assert.match(llms, /https:\/\/n3wth\.com\/digest\)/)
+    assert.equal(llms.includes('## Digest'), false)
+    assert.match(read('../dist/llms-full.txt'), /https:\/\/n3wth\.com\/digest\)/)
+  } finally {
+    dom.window.close()
+    sitemap.window.close()
+  }
+})
+
 test('final docs canonical and Open Graph URLs match the sitemap', () => {
   const sitemap = new JSDOM(read('../dist/sitemap.xml'), { contentType: 'application/xml' })
   try {

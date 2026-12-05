@@ -8,6 +8,8 @@ const contentRoot = fileURLToPath(new URL('../../../content/', import.meta.url))
 function readNotes(dir: string): Record<string, string> {
   return Object.fromEntries(readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name)).flatMap(entry => {
     if (entry.name.startsWith('.') || ['Attachments', 'space', 'space 1', 'Tags'].includes(entry.name)) return []
+    // Weekly issues live beside the garden but are a separate collection.
+    if (dir === contentRoot && entry.name === 'digest') return []
     const file = path.join(dir, entry.name)
     if (entry.isDirectory()) return Object.entries(readNotes(file))
     return entry.name.endsWith('.md') ? [[path.relative(contentRoot, file), readFileSync(file, 'utf8')]] : []

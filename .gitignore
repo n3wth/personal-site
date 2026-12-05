@@ -61,9 +61,11 @@ test-results/
 .vinext/
 .astro/
 apps/portfolio/public/writing/
+apps/portfolio/public/digest/
 apps/portfolio/src/data/garden-index.json
 apps/portfolio/src/data/garden-search.json
 apps/portfolio/src/data/writing-index.json
+apps/portfolio/src/data/digest-index.json
 
 # This is source code, not the macOS custom-folder Icon file.
 !/packages/ui/src/atoms/Icon/

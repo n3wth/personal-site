@@ -7,17 +7,17 @@
     "node": "24.x"
   },
   "scripts": {
-    "predev": "node scripts/build-notes.mjs",
+    "predev": "node scripts/build-notes.mjs && node scripts/build-digest.mjs",
     "dev": "astro dev",
-    "prebuild": "node scripts/build-notes.mjs && node scripts/verify-content.mjs && node ../../docs/check.mjs",
+    "prebuild": "node scripts/build-notes.mjs && node scripts/build-digest.mjs && node scripts/verify-content.mjs && node ../../docs/check.mjs",
     "build": "astro sync && tsc -b && astro build",
     "content:refresh": "node scripts/refresh-content.mjs",
     "og:cards": "node scripts/generate-og-images.mjs",
     "og:heroes": "node scripts/generate-hero-covers.mjs",
     "og:plates": "node scripts/extract-og-plates.mjs",
     "lint": "eslint .",
-    "check": "node scripts/build-notes.mjs && node --test scripts/notes.check.mjs scripts/notes/dates.check.mjs && npm run lint && npm run test --ignore-scripts -- --run && node scripts/verify-content.mjs && node ../../docs/check.mjs && npm run build --ignore-scripts && node --test scripts/prerender.check.mjs",
-    "pretest": "node scripts/build-notes.mjs",
+    "check": "node scripts/build-notes.mjs && node scripts/build-digest.mjs && node --test scripts/notes.check.mjs scripts/notes/dates.check.mjs scripts/digest.check.mjs && npm run lint && npm run test --ignore-scripts -- --run && node scripts/verify-content.mjs && node ../../docs/check.mjs && npm run build --ignore-scripts && node --test scripts/prerender.check.mjs",
+    "pretest": "node scripts/build-notes.mjs && node scripts/build-digest.mjs",
     "test": "vitest",
     "preview": "astro preview"
   },
