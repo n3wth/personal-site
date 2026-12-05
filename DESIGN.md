@@ -47,7 +47,7 @@ Change the lowest appropriate shared layer. Do not copy shared components, CSS o
 - Portfolio uses a flush, solid header below 1024px, with an attached menu and 44px touch targets. Desktop keeps the floating navigation. Other sites opt into the shared compact bar when appropriate.
 - Section openings pair a visible title and short description with artwork. On wider screens, Work, Projects, Thinking, Library and Contact use a compact split layout. On phones, the artwork sits above the copy, with space left for the section’s useful action or first item.
 - The homepage renders its contour landscape as SVG paths in initial HTML. Ordinary navigation stays available without waiting for hydration or artwork animation; no image or model-loading state is involved.
-- The homepage scene fills the opening viewport. Place the visible name, a short introduction and direct links to Work and Projects left of the ribbon on wider screens and below it on phones.
+- The homepage scene fills the opening viewport. Place the name, a short introduction and direct links to Work and Projects in the ribbon’s open space. On compact screens, the arc frames the copy from above and the right.
 - For a few section or documentation destinations, use `SiteSectionLinks`: plain wrapping links in page flow, without a selected-section marker. Persistent desktop sidebars may track the current section.
 - For a grouped documentation hierarchy on compact screens, put the pages in the top navigation menu and show the documentation context in its brand path. Include every page, mark the current page and close after navigation; do not add a second navigation row.
 - Use a clear title and short description in a hero. Omit actions that repeat navigation or merely jump to the content immediately below. Keep useful product actions such as installation or a resume download.
@@ -92,7 +92,7 @@ The homepage opens with neutral ink and a dark canvas, then develops full color 
 
 The sparse moving currents carry a complementary accent against the dominant ribbon: amber on ice blue, turquoise on coral, lavender on gold and peach on seafoam. Keep their visual dosage small and their lightness high against the dark ground. The accent enters with the primary color, shares its transition timing and returns to neutral under reduced motion. Derive every accent from existing semantic colors; add no extra drawing layers.
 
-Crop the homepage's fixed-aspect landscape to its available stage. At phone widths, shift the crop toward the ribbon's fold. Keep navigation legible at its ordinary size.
+Crop the homepage's fixed-aspect landscape to the opening viewport. Rotate and anchor the compact crop at the fold, with open space for the introduction and its links. Keep navigation legible at its ordinary size.
 
 Keep descriptions short and let them wrap naturally. Place the résumé and contact links next to the section introduction so they are available on arrival.
 
