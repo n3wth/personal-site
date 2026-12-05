@@ -797,7 +797,7 @@ test('homepage effects stay bounded through a complete color cycle', async ({ pa
     const opacities = new Map<SVGPathElement, number>()
     const sample = (now: number) => {
       if (now - previousTime >= 100) {
-        const paths = [...scene.querySelectorAll<SVGPathElement>('svg path')]
+        const paths = [...scene.querySelectorAll<SVGPathElement>('.home-contours path')]
         result.maxTrails = Math.max(result.maxTrails, paths.length)
         const skin = scene.querySelector('.home-ribbon__skin')!
         result.surfaceMismatch ||= getComputedStyle(skin).fill !== getComputedStyle(scene).backgroundColor
