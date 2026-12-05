@@ -8,7 +8,10 @@ after confirmed success and records source without an email address.
 
 Production destinations are configured in `apps/portfolio/wrangler.jsonc`.
 `RESEND_API_KEY` is a Worker and GitHub Actions secret. Never put it in a public
-build variable. The newsletter segment is Agent infrastructure notes. Topics
+build variable. The newsletter segment is n3wth newsletter
+(`81e5fc1a-4390-4aff-92a5-fd4593365c36`). Preview signups use the isolated
+segment n3wth newsletter preview (`bf4273fd-3390-48c8-b310-8c2a84a7ea83`) and
+topic `635d03b2-9cdc-49c7-aae0-13bbab1c5978`. Topics
 are Portfolio, Skills, Garden, r3, and UI docs. Plex uses a separate topic and
 segment through its Auth0 integration. New production website contacts receive
 one introductory welcome after their selected subscription is confirmed.
