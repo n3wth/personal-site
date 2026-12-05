@@ -1,50 +1,72 @@
 .portfolio-story-hero {
   --bg: color-mix(in oklab, var(--journey-body, var(--color-background-body)) 25%, var(--color-background-body));
-  background-color: var(--bg);
+  --story-gutter: max(var(--gutter), calc((100% - var(--frame-max)) / 2 + var(--gutter)));
   position: relative;
   isolation: isolate;
   width: 100vw;
   margin-inline: calc(50% - 50vw);
-  /* Reserve navigation space before centering the artwork. */
   margin-block-start: -96px;
-  padding-block-start: calc(var(--spacing-12) + var(--spacing-2) + env(safe-area-inset-top));
-  height: 100svh;
-  min-height: 100svh;
+  padding-block-start: max(96px, calc(var(--spacing-12) + var(--spacing-4) + env(safe-area-inset-top)));
+  background-color: var(--bg);
   display: grid;
-  grid-template-rows: minmax(0, 1fr);
-  overflow: hidden;
+}
+
+.portfolio-story-copy {
+  min-inline-size: 0;
+  padding: var(--spacing-5) var(--story-gutter) var(--spacing-8);
+}
+
+.portfolio-story-copy .portfolio-story-title {
+  font-size: clamp(var(--font-size-3xl), 4vw, var(--font-size-5xl));
+  letter-spacing: -.04em;
+}
+
+.portfolio-story-description {
+  margin-block-start: var(--spacing-3);
+  max-inline-size: 43ch;
 }
 
 .portfolio-story-hero > .section-story {
   position: relative;
   inset: auto;
-  min-height: 0;
+  order: -1;
+  block-size: clamp(8rem, 26svh, 13rem);
   container-type: size;
-  overflow: visible;
 }
 
 .portfolio-story-hero > .section-story svg {
-  --story-size: min(135vw, 100cqh);
-  top: 50%;
-  bottom: auto;
-  transform: translate(-50%, -50%);
+  --story-size: min(95vw, 145cqh);
 }
 
-.portfolio-story-hero > .section-story--thinking {
-  position: absolute;
-  inset: 0;
-  container-type: normal;
-}
-
-@media (min-width: 1024px) {
-  .portfolio-story-hero { min-height: max(640px, 100svh); padding-block-start: 96px; }
-  .portfolio-story-hero > .section-story svg { --story-size: min(78vw, 110cqh); }
-}
-
-/* Keep the floor-rooted tree's scale after the shared desktop artwork rule. */
 .portfolio-story-hero > .section-story--thinking svg {
-  --story-size: min(150vw, 108svh);
-  top: auto;
   bottom: calc(var(--story-size) * -.1104651163);
-  transform: translateX(-50%);
+}
+
+.portfolio-story-hero--exhibition > .section-story {
+  block-size: clamp(16rem, 56svh, 38rem);
+}
+
+.portfolio-story-hero--exhibition > .section-story svg {
+  --story-size: min(135vw, 105cqh);
+}
+
+@media (min-width: 768px) {
+  .portfolio-story-hero:not(.portfolio-story-hero--exhibition) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    padding-inline-start: var(--story-gutter);
+  }
+
+  .portfolio-story-hero:not(.portfolio-story-hero--exhibition) .portfolio-story-copy {
+    padding: var(--spacing-8) var(--spacing-6) var(--spacing-8) 0;
+  }
+
+  .portfolio-story-hero:not(.portfolio-story-hero--exhibition) > .section-story {
+    order: 0;
+    block-size: clamp(15rem, 36svh, 22rem);
+  }
+
+  .portfolio-story-hero:not(.portfolio-story-hero--exhibition) > .section-story svg {
+    --story-size: min(100cqw, 145cqh);
+  }
 }
