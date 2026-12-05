@@ -1,7 +1,7 @@
 import { ArrowRight } from 'lucide-react'
 import { SiteHeading, SiteText } from '@n3wth/ui/site'
 import { ribbonFrame } from '../components/ribbonSurface'
-import { sections, siteConfig } from '../data/content'
+import { sections } from '../data/content'
 import './home.css'
 
 const opening = ribbonFrame()
@@ -21,8 +21,8 @@ export default function Home() {
       </svg>
       </div>
       <div className="home-intro">
-        <SiteHeading id="home-title" className="home-title" variant="page">{siteConfig.name}</SiteHeading>
-        <SiteText className="home-summary" variant="lede">AI product lead at Google. I build tools for working with AI and make large-scale light art.</SiteText>
+        <SiteHeading id="home-title" className="home-title" variant="page">AI product lead at Google</SiteHeading>
+        <SiteText className="home-summary" variant="lede">I build tools for working with AI and make large-scale light art.</SiteText>
         <div className="home-intro-links">
           <a href={sections.work.href}>See my work <ArrowRight size={16} aria-hidden="true" /></a>
           <a href={sections.projects.href}>Explore projects <ArrowRight size={16} aria-hidden="true" /></a>

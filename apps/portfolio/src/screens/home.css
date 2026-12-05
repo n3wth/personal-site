@@ -8,7 +8,7 @@
   display: grid;
   align-items: end;
   justify-items: start;
-  padding: max(8rem, 28svh) max(var(--gutter), calc((100% - var(--frame-max)) / 2 + var(--gutter))) clamp(3rem, 10svh, 7rem);
+  padding: max(8rem, 28svh) max(var(--gutter), calc((100% - var(--frame-max)) / 2 + var(--gutter))) clamp(var(--spacing-6), 7svh, var(--spacing-12));
 }
 .home-artwork { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
 .home-intro {
@@ -17,52 +17,50 @@
   background-color: var(--bg);
 }
 .home-intro .home-title {
-  font-size: clamp(var(--font-size-4xl), 5.8vw, 5rem);
-  line-height: 1;
-  letter-spacing: -.055em;
+  font-size: clamp(var(--font-size-2xl), 4.2vw, var(--font-size-4xl));
+  line-height: 1.1;
+  letter-spacing: -.04em;
+  text-wrap: balance;
 }
-.home-intro .home-summary { margin-block-start: var(--spacing-4); max-inline-size: 36ch; }
-.home-intro-links { display: flex; flex-wrap: wrap; gap: 0 var(--spacing-6); margin-block-start: var(--spacing-4); }
+.home-intro .home-summary { margin-block-start: var(--spacing-3); max-inline-size: 40ch; text-wrap: balance; }
+.home-intro-links { display: flex; flex-wrap: wrap; gap: 0 var(--spacing-6); margin-block-start: var(--spacing-3); }
 .home-intro-links a { display: inline-flex; align-items: center; min-block-size: 44px; gap: var(--spacing-2); text-decoration: underline; text-underline-offset: .25em; }
 .home-intro-links a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 @media (min-width: 900px) {
-  .home-artwork .home-contours { transform: translate(30%, 8svh); }
+  .home-artwork .home-contours { transform: translate(39%, 16svh) scale(1.1); }
 }
 @media (max-width: 899px) {
   .home-opening-scene {
-    align-items: start;
-    padding: max(15rem, 47svh) var(--gutter) var(--spacing-8);
+    padding-inline: var(--gutter);
+    padding-block-start: max(12rem, 42svh);
   }
   .home-artwork .home-contours {
     /* Pivot at the fold so the sweep frames the intro from above and the right. */
     inset: max(12.5rem, calc(7rem + 16vw)) auto auto clamp(78%, calc(98% - 7rem), 88%);
-    width: clamp(39rem, 118vw, 69rem);
+    width: clamp(41rem, 123vw, 69rem);
     height: auto;
     aspect-ratio: 1586 / 992;
     transform-origin: 31.5% 40.3%;
     transform: translate(-31.5%, -40.3%) rotate(62deg);
   }
   .home-intro { background-color: transparent; }
-  .home-intro .home-title { font-size: clamp(var(--font-size-3xl), 10vw, var(--font-size-4xl)); }
   .home-intro .home-summary { font-size: var(--font-size-base); max-inline-size: 34ch; }
 }
 @media (min-width: 601px) and (max-width: 899px) {
-  .home-opening-scene { padding-block-start: max(13rem, 43svh); }
   .home-artwork { opacity: .82; }
   .home-artwork .home-contours {
     /* Cap the fold by width so the incoming strands clear the wordmark on tall tablets. */
-    inset-block-start: min(27svh, calc(34vw - 3.5rem));
-    inset-inline-start: 73%;
-    width: 94vw;
-    transform: translate(-31.5%, -40.3%) rotate(72deg);
+    inset-block-start: min(28svh, calc(33vw - 3.5rem));
+    inset-inline-start: 75%;
+    width: 104vw;
+    transform: translate(-31.5%, -40.3%) rotate(76deg);
   }
 }
 @media (max-width: 360px), (max-width: 600px) and (max-height: 650px) {
-  .home-opening-scene { padding-block-start: max(15rem, 48svh); }
   .home-artwork .home-contours {
     inset-block-start: max(9rem, 24svh);
     inset-inline-start: clamp(78%, 17.5rem, 88%);
-    width: 31.5rem;
+    width: 33rem;
     transform: translate(-31.5%, -40.3%) rotate(54deg);
   }
 }

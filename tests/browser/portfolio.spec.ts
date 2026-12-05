@@ -532,7 +532,8 @@ test('site identity is present in initial HTML and rendered routes', async ({ pa
     expect(websites).toHaveLength(1)
     expect(websites[0]).toMatchObject({ name: 'Oliver Newth', alternateName: 'n3wth.com', url: 'https://n3wth.com/' })
   }
-  await expect(page.getByRole('heading', { level: 1, name: 'Oliver Newth', exact: true })).toHaveCount(1)
+  await expect(page.getByRole('link', { name: 'Oliver Newth — home', exact: true })).toHaveCount(1)
+  await expect(page.getByRole('heading', { level: 1, name: 'AI product lead at Google', exact: true })).toHaveCount(1)
 })
 
 test('diagrams are immediately visible with normal motion', async ({ page }) => {
@@ -923,7 +924,7 @@ test('home keeps ordinary writing navigation when WebGL is unavailable', async (
   await expect(page.locator('canvas')).toHaveCount(0)
   await expect(page.getByRole('link', { name: 'Explore projects' })).toBeInViewport({ ratio: 1 })
   await expect(page.getByText(/AI product lead at Google/)).toBeInViewport({ ratio: 1 })
-  const scene = await page.getByRole('region', { name: 'Oliver Newth' }).boundingBox()
+  const scene = await page.getByRole('region', { name: 'AI product lead at Google' }).boundingBox()
   expect(scene!.height).toBeGreaterThanOrEqual(page.viewportSize()!.height)
   const thinking = page.locator('#primary-navigation').getByRole('link', { name: 'Thinking', exact: true })
   if (!await thinking.isVisible()) await page.getByRole('button', { name: 'Open menu', exact: true }).click()
@@ -961,7 +962,7 @@ test('home renders the ribbon and navigation without JavaScript', async ({ brows
   const page = await browser.newPage({ baseURL, viewport, javaScriptEnabled: false })
   await page.goto('/')
   await expect(page.locator('.home-contours__terrain')).toBeVisible()
-  await expect(page.getByRole('heading', { name: 'Oliver Newth', exact: true })).toBeInViewport({ ratio: 1 })
+  await expect(page.getByRole('heading', { name: 'AI product lead at Google', exact: true })).toBeInViewport({ ratio: 1 })
   await expect(page.getByRole('link', { name: 'See my work' })).toHaveAttribute('href', '/work')
   await expect(page.getByRole('link', { name: 'Explore projects' })).toHaveAttribute('href', '/projects')
   await expect(page.getByRole('progressbar')).toHaveCount(0)
