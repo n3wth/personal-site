@@ -8,11 +8,12 @@ export function Experience() {
         <ol className="work-chapters">
           {experiences.map((exp) => (
             <li key={exp.id} id={exp.id} className="work-chapter">
-              <div>
+              <div className="work-identity">
                 <SiteHeading variant="item" level={2}>
                   <span className="work-company">{exp.company}</span>
                 </SiteHeading>
-                <SiteText className="work-detail">{exp.role} · {exp.period}</SiteText>
+                <SiteText className="work-detail">{exp.role}</SiteText>
+                <SiteText className="work-detail">{exp.period}</SiteText>
               </div>
               <div className="work-chapter-story">
                 <p>{exp.summary}</p>
@@ -22,7 +23,7 @@ export function Experience() {
             </li>
           ))}
         </ol>
-        <div className="mt-8">
+        <div className="work-education">
           <SiteText className="work-detail">{education}</SiteText>
         </div>
       </div>

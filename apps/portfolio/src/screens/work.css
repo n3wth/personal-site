@@ -2,8 +2,26 @@
 .work-resume, .work-project { display: inline-flex; align-items: center; min-height: 44px; width: fit-content; margin-top: var(--spacing-2); }
 .work-resume.link-underline, .work-project.link-underline { text-decoration: underline; text-underline-offset: .25em; }
 .work-chapters { list-style: none; padding: 0; margin: 0; }
-.work-chapter { display: grid; align-content: start; gap: .65rem; padding-block: clamp(1.5rem, 4vw, 2.4rem); scroll-margin-top: 6rem; }
-.work-company { display: block; font-size: clamp(1.65rem, 3.5vw, 2.65rem); line-height: 1.1; letter-spacing: -.035em; font-weight: 500; margin-bottom: .4rem; }
-.work-chapter-story > p:first-child { font-size: var(--font-size-base); line-height: 1.65; }
+.work-chapter {
+  display: grid;
+  align-content: start;
+  gap: var(--spacing-5);
+  padding-block: var(--spacing-8);
+  scroll-margin-top: 6rem;
+}
+.work-identity { display: grid; gap: var(--spacing-1); }
+.work-identity :is(h2, p) { margin: 0; }
+.work-company {
+  display: block;
+  font-size: clamp(var(--font-size-2xl), 3.5vw, var(--font-size-4xl));
+  line-height: 1.1;
+  letter-spacing: -.035em;
+  font-weight: 500;
+}
+.work-chapter-story { display: grid; gap: var(--spacing-2); }
+.work-chapter-story > p { margin: 0; font-size: var(--font-size-base); line-height: 1.65; }
 .work-detail, .work-recognition { font-size: var(--font-size-sm); color: var(--ink-dim); }
-.work-recognition { margin-top: .5rem; }
+.work-education {
+  margin-top: var(--spacing-4);
+  padding-top: var(--spacing-8);
+}

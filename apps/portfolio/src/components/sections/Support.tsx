@@ -45,22 +45,18 @@ export default function Support() {
           />
         <ul className="contact-support-list">
           {projects.map((project) => (
-            <li
-              key={project.name}
-              className="border-t pt-5"
-              style={{ borderColor: 'var(--rail-strong)' }}
-            >
+            <li key={project.name}>
               <SiteHeading variant="item" level={3}>
                 <a href={project.href} className="link-underline">
                   {project.name}
                 </a>
               </SiteHeading>
-              <p className="mt-3 text-sm leading-relaxed" style={{ color: 'var(--ink-dim)' }}>
+              <p className="text-sm leading-relaxed" style={{ color: 'var(--ink-dim)' }}>
                 {project.purpose}
               </p>
               <a
                 href={`mailto:${project.contact}`}
-                className="link-underline mt-2 inline-block py-3 text-sm"
+                className="link-underline inline-flex min-h-11 items-center text-sm"
                 style={{ color: 'var(--ink-dim)' }}
                 onClick={() => track('support_contact_clicked', { project: project.name, channel: 'email' })}
               >

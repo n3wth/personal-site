@@ -1,6 +1,11 @@
-.library-shelf { padding-block: 0; margin-top: clamp(3rem, 8svh, 6rem); }
+.library-shelf { padding-block: 0; margin-top: clamp(var(--spacing-12), 8svh, calc(var(--spacing-12) * 2)); }
 .library-shelf-opening {
-  padding-block: 2rem;
+  max-width: 64ch;
+  padding-block: var(--spacing-8) var(--spacing-4);
 }
-.library-shelf-title { font-size: clamp(2rem, 4vw, 3.5rem); }
+.library-shelf-opening :is(h2, p) { margin: 0; }
+.library-shelf-opening h2 + p,
+.library-shelf-opening p + p { margin-top: var(--spacing-4); }
+.library-shelf-opening h2 + p:not(:last-child) { margin-top: var(--spacing-2); }
+.library-shelf-title { font-size: clamp(var(--font-size-2xl), 2.5vw, var(--font-size-3xl)); }
 .library-shelf-title a { display: inline-block; padding-block: .25rem; }

@@ -3,11 +3,21 @@
 .contact-support-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 2.5rem 4rem;
-  margin-top: 3rem;
+  gap: 1px;
+  margin-top: var(--spacing-12);
   padding: 0;
   list-style: none;
+  background: var(--rail);
+  border-block: 1px solid var(--rail);
 }
+.contact-support-list > li {
+  display: grid;
+  align-content: start;
+  gap: var(--spacing-2);
+  background: var(--bg);
+  padding: var(--spacing-6) var(--spacing-5) var(--spacing-4);
+}
+.contact-support-list :is(h2, h3, p) { margin: 0; }
 @media (max-width: 767px) {
   .contact-support-list { grid-template-columns: minmax(0, 1fr); }
 }

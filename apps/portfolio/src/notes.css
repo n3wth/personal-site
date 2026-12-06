@@ -1,4 +1,3 @@
-.thinking-note { padding-block-start: 3rem; }
 .thinking-note-layout { display: grid; gap: 1.5rem; max-width: 72ch; margin: 1.5rem auto 3rem; }
 .thinking-note-outline summary { min-height: 44px; cursor: pointer; }
 .thinking-note-outline summary::after { content: '+' / ''; }
@@ -27,4 +26,5 @@
 .thinking-note-prose .callout { padding: 1rem; margin-block: 1.5rem; background: var(--color-background-muted); }
 .thinking-note-prose .callout-title { font-weight: 600; }
 .thinking-note-prose .contains-task-list { list-style: none; padding-inline-start: 0; }
-.thinking-reading-page { max-width: 48rem; margin-inline: auto; }
+.thinking-reading-page { max-width: 48rem; margin-inline: auto; padding-block-start: var(--spacing-8); }
+.thinking-piece-body { padding-block-start: var(--spacing-6); }

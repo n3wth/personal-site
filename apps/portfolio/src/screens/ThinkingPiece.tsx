@@ -18,7 +18,7 @@ function ThinkingPiece({ slug }: { slug: string }) {
   return (
     <section aria-label={meta.title} className="thinking-reading-page">
       <div className="site-content-gutter">
-        <PageHeader title={meta.title} description={meta.dek} actions={
+        <PageHeader spacing="compact" title={meta.title} description={meta.dek} actions={
           <p className="text-sm" style={{ color: 'var(--ink-dim)' }}>
             <time dateTime={meta.date}>{new Date(meta.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}</time>
           </p>
@@ -27,7 +27,7 @@ function ThinkingPiece({ slug }: { slug: string }) {
         {/* Tall fallback keeps the footer out of the initially tappable
             region while the piece chunk loads — a 160px placeholder put
             footer links exactly where the article lands when it resolves. */}
-        <SiteSection><Suspense fallback={<div className="min-h-[70vh]" aria-hidden />}>
+        <SiteSection className="thinking-piece-body"><Suspense fallback={<div className="min-h-[70vh]" aria-hidden />}>
           <Body />
         </Suspense></SiteSection>
       </div>
