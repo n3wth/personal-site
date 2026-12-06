@@ -681,18 +681,13 @@ test('work uses the shared theme and a usable resume action', async ({ page }, t
   await expect(page.locator('#building')).toHaveCount(0)
   const chapters = await page.locator('.work-chapters').boundingBox()
   const compact = page.viewportSize()!.width < 1024
+  // Each role is a full-screen chapter: the company name and story share the left edge.
   for (const chapter of await page.locator('.work-chapter').all()) {
     const company = await chapter.locator('.work-company').boundingBox()
     const story = await chapter.locator('.work-chapter-story > p:first-child').boundingBox()
-    expect(company!.x).toBeCloseTo(chapters!.x, 0)
-    if (compact) {
-      expect(story!.x).toBeCloseTo(chapters!.x, 0)
-      expect(story!.width).toBeCloseTo(chapters!.width, 0)
-    } else {
-      // Wide screens place the story in a second column beside the company.
-      expect(story!.x).toBeGreaterThan(company!.x + company!.width)
-      expect(story!.x + story!.width).toBeLessThanOrEqual(chapters!.x + chapters!.width + 1)
-    }
+    expect(Math.abs(story!.x - chapters!.x)).toBeLessThan(2)
+    expect(company!.x + company!.width).toBeLessThanOrEqual(chapters!.x + chapters!.width + 1)
+    expect((await chapter.boundingBox())!.height).toBeGreaterThanOrEqual(page.viewportSize()!.height - 1)
   }
   if (compact) {
     const brand = await page.locator('.n3wth-site-navigation-brand').boundingBox()
