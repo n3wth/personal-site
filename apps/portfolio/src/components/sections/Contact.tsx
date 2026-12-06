@@ -1,5 +1,4 @@
 import { ArrowUpRight } from 'lucide-react'
-import { Button } from '@n3wth/ui/primitives'
 import { siteConfig, sections } from '../../data/content'
 import { SectionHeader } from '../Frame'
 import './contact.css'
@@ -16,22 +15,22 @@ export function Contact() {
         description="For collaborations and general inquiries, email me or find me on LinkedIn."
       >
         <div className="contact-invitation-actions">
-          <Button
-            label={siteConfig.email}
-            variant="primary"
-            size="md"
+          <a
+            className="contact-mail"
             href={`mailto:${siteConfig.email}`}
-            clickAction={() => track('contact_intent', { ...contactEventProps, method: 'email' })}
-            endContent={<ArrowUpRight size={16} strokeWidth={1.5} aria-hidden="true" />}
-          />
-          <Button
-            label="LinkedIn"
-            variant="secondary"
-            size="md"
+            onClick={() => track('contact_intent', { ...contactEventProps, method: 'email' })}
+          >
+            {siteConfig.email}
+            <ArrowUpRight size={24} strokeWidth={1.5} aria-hidden="true" />
+          </a>
+          <a
+            className="contact-elsewhere"
             href={siteConfig.social.linkedin}
             rel="me noopener"
-            clickAction={() => track('contact_intent', { ...contactEventProps, method: 'linkedin' })}
-          />
+            onClick={() => track('contact_intent', { ...contactEventProps, method: 'linkedin' })}
+          >
+            LinkedIn
+          </a>
         </div>
       </SectionHeader>
     </section>

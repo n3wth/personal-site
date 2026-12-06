@@ -22,7 +22,7 @@ export function Experience() {
             </li>
           ))}
         </ol>
-        <div className="mt-8">
+        <div className="work-education">
           <SiteText className="work-detail">{education}</SiteText>
         </div>
       </div>
