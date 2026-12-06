@@ -41,23 +41,17 @@ function WorkCredit({ inst }: { inst: Installation }) {
   return (
     <>
       <div className="min-w-0">
-        <h2
-          className="display text-2xl md:text-3xl mb-2"
-          style={{ letterSpacing: '-0.02em' }}
-        >
+        <h2 className="display art-title">
           {inst.title}
         </h2>
-        <p className="meta m-0 mb-3">
+        <p className="meta art-provenance">
           <span>{inst.year}</span>
-          <span className="mx-2" style={{ color: 'var(--ink-faint)' }}>·</span>
+          <span className="art-dot" aria-hidden="true">·</span>
           {inst.location}
-          <span className="mx-2" style={{ color: 'var(--ink-faint)' }}>·</span>
+          <span className="art-dot" aria-hidden="true">·</span>
           {sentenceCase(inst.type)}
         </p>
-        <p
-          className="text-sm leading-relaxed m-0"
-          style={{ color: 'var(--ink-dim)', maxWidth: '72ch', textWrap: 'balance' }}
-        >
+        <p className="art-credit">
           {taglineParts(inst).map((part, i) =>
             typeof part === 'string' ? (
               <Fragment key={i}>{part}</Fragment>
@@ -86,6 +80,7 @@ export function Creative() {
         <a className="art-exhibition-link link-underline" href={`#${opener.id}`}>See {opener.title}</a>
       </SectionHeader>
       <figure id={opener.id} className="art-opening m-0">
+        <div className="art-pin">
         <div className="art-opening-scene">
           <div className="art-opening-image">
             <img
@@ -103,10 +98,12 @@ export function Creative() {
         <figcaption className={railClass}>
           <WorkCredit inst={opener} />
         </figcaption>
+        </div>
       </figure>
       <div className="art-works">
         {works.map((inst) => (
           <figure id={inst.id} key={inst.id} className="art-work m-0 scroll-mt-20">
+            <div className="art-pin">
             <div className="art-work-image">
               <img
                 src={inst.image}
@@ -122,6 +119,7 @@ export function Creative() {
             <figcaption className={railClass}>
               <WorkCredit inst={inst} />
             </figcaption>
+            </div>
           </figure>
         ))}
       </div>
