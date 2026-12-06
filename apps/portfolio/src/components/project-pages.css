@@ -99,17 +99,20 @@
 @keyframes project-rise { from { opacity: 0; transform: translateY(6svh); } to { opacity: 1; transform: translateY(0); } }
 @keyframes project-visual-in { from { opacity: 0; transform: translateX(8vw); } to { opacity: 1; transform: translateX(0); } }
 @keyframes project-name {
-  0%, entry 25% { opacity: 0; transform: translateY(10svh); }
-  entry 100%, exit 0% { opacity: 1; transform: translateY(0); }
-  exit 70%, 100% { opacity: 0; transform: translateY(-8svh); }
+  0%, entry 25% { opacity: 0; transform: translateY(14svh); }
+  entry 100% { opacity: 1; transform: translateY(5svh); }
+  exit 0% { opacity: 1; transform: translateY(-5svh); }
+  exit 70%, 100% { opacity: 0; transform: translateY(-14svh); }
 }
 @keyframes project-copy {
-  0%, entry 55% { opacity: 0; transform: translateY(6svh); }
-  contain 8%, exit 0% { opacity: 1; transform: translateY(0); }
-  exit 55%, 100% { opacity: 0; transform: translateY(-8svh); }
+  0%, entry 55% { opacity: 0; transform: translateY(16svh); }
+  contain 0% { opacity: 1; transform: translateY(9svh); }
+  exit 0% { opacity: 1; transform: translateY(-9svh); }
+  exit 55%, 100% { opacity: 0; transform: translateY(-18svh); }
 }
 @keyframes project-visual {
-  0%, entry 50% { opacity: 0; transform: translate(8vw, 0); }
-  contain 20%, exit 0% { opacity: 1; transform: translate(0, 0); }
-  exit 70%, 100% { opacity: 0; transform: translate(0, -8svh); }
+  0%, entry 50% { opacity: 0; transform: translate(10vw, 12svh); }
+  contain 0% { opacity: 1; transform: translate(4vw, 6svh); }
+  exit 0% { opacity: 1; transform: translate(0, -6svh); }
+  exit 70%, 100% { opacity: 0; transform: translate(0, -14svh); }
 }

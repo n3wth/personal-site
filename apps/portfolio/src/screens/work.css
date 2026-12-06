@@ -17,11 +17,13 @@
 
 /* Scroll holds each role in place, brings it in from below and lets it recede. Browsers without
    scroll-driven animation, and reduced motion, get the same pages as plain full-height sections. */
-/* One animation per element, keyed to named ranges of the chapter's own
+/* Something moves at every scroll position: each part keeps drifting at its
+   own rate while the chapter is held, so the page never appears to stall.
+   One animation per element, keyed to named ranges of the chapter's own
    timeline, so the compositor can run it in step with the scroll. */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    .work-chapter { height: 135svh; view-timeline: --work-chapter block; }
+    .work-chapter { height: 140svh; view-timeline: --work-chapter block; }
     .work-chapter-pin { position: sticky; top: 0; height: 100svh; }
     .work-chapter-title, .work-chapter-story, .work-period { animation: work-title linear both; animation-timeline: --work-chapter; will-change: opacity, transform; }
     .work-chapter-story { animation-name: work-story; }
@@ -29,17 +31,20 @@
   }
 }
 @keyframes work-title {
-  0%, entry 25% { opacity: 0; transform: translateY(10svh); }
-  entry 100%, exit 0% { opacity: 1; transform: translateY(0); }
-  exit 70%, 100% { opacity: 0; transform: translateY(-8svh); }
+  0%, entry 25% { opacity: 0; transform: translateY(14svh); }
+  entry 100% { opacity: 1; transform: translateY(5svh); }
+  exit 0% { opacity: 1; transform: translateY(-5svh); }
+  exit 70%, 100% { opacity: 0; transform: translateY(-14svh); }
 }
 @keyframes work-story {
-  0%, entry 55% { opacity: 0; transform: translateY(6svh); }
-  contain 5%, exit 0% { opacity: 1; transform: translateY(0); }
-  exit 55%, 100% { opacity: 0; transform: translateY(-8svh); }
+  0%, entry 55% { opacity: 0; transform: translateY(16svh); }
+  contain 0% { opacity: 1; transform: translateY(9svh); }
+  exit 0% { opacity: 1; transform: translateY(-9svh); }
+  exit 55%, 100% { opacity: 0; transform: translateY(-18svh); }
 }
 @keyframes work-period {
-  0%, entry 40% { opacity: 0; transform: translate(12vw, 0); }
-  contain 15%, exit 0% { opacity: 1; transform: translate(0, 0); }
-  exit 80%, 100% { opacity: 0; transform: translate(0, -8svh); }
+  0%, entry 40% { opacity: 0; transform: translate(14vw, 0); }
+  contain 0% { opacity: 1; transform: translate(7vw, 0); }
+  exit 0% { opacity: 1; transform: translate(-3vw, 0); }
+  exit 80%, 100% { opacity: 0; transform: translate(-8vw, 0); }
 }

@@ -87,7 +87,7 @@
   @supports (animation-timeline: view()) {
     .art-opening,
     .art-work {
-      height: 190svh;
+      height: 175svh;
       view-timeline: --art-scene block;
     }
 
@@ -112,7 +112,7 @@
       z-index: -2;
       animation: art-open linear both;
       animation-timeline: --art-scene;
-      animation-range: entry 35% contain 12%;
+      animation-range: entry 35% contain 25%;
     }
 
     .art-pin .art-opening-image { z-index: 0; }
@@ -171,18 +171,19 @@
 }
 
 @keyframes art-settle {
-  from { transform: scale(1.18); }
+  from { transform: scale(1.28); }
   to { transform: scale(1); }
 }
 
 @keyframes art-scrim {
-  0%, contain 5% { opacity: 0; }
-  contain 35%, exit 10% { opacity: 1; }
+  0%, entry 90% { opacity: 0; }
+  contain 30%, exit 10% { opacity: 1; }
   exit 70%, 100% { opacity: 0; }
 }
 
 @keyframes art-caption {
-  0%, contain 10% { opacity: 0; transform: translateY(6svh); }
-  contain 45%, exit 10% { opacity: 1; transform: translateY(0); }
-  exit 70%, 100% { opacity: 0; transform: translateY(0); }
+  0%, entry 90% { opacity: 0; transform: translateY(14svh); }
+  contain 30% { opacity: 1; transform: translateY(5svh); }
+  exit 10% { opacity: 1; transform: translateY(-2svh); }
+  exit 70%, 100% { opacity: 0; transform: translateY(-8svh); }
 }
