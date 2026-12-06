@@ -87,7 +87,7 @@
   @supports (animation-timeline: view()) {
     .art-opening,
     .art-work {
-      height: 240svh;
+      height: 190svh;
       view-timeline: --art-scene block;
     }
 
@@ -113,7 +113,6 @@
       animation: art-open linear both;
       animation-timeline: --art-scene;
       animation-range: entry 35% contain 12%;
-      will-change: clip-path;
     }
 
     .art-pin .art-opening-image { z-index: 0; }
@@ -136,17 +135,15 @@
       inset: 0;
       z-index: -1;
       background: linear-gradient(to top, rgb(0 0 0 / .78), rgb(0 0 0 / .35) 38%, rgb(0 0 0 / 0) 68%);
-      animation: art-caption-in linear both, art-caption-out linear both;
-      animation-timeline: --art-scene, --art-scene;
-      animation-range: contain 8% contain 34%, exit 10% exit 70%;
+      animation: art-scrim linear both;
+      animation-timeline: --art-scene;
     }
 
     .art-pin > .art-caption {
       width: 100%;
       padding-block: 0 clamp(2rem, 7svh, 5rem);
-      animation: art-caption-in linear both, art-caption-out linear both;
-      animation-timeline: --art-scene, --art-scene;
-      animation-range: contain 14% contain 40%, exit 10% exit 70%;
+      animation: art-caption linear both;
+      animation-timeline: --art-scene;
       will-change: opacity, transform;
     }
 
@@ -178,11 +175,14 @@
   to { transform: scale(1); }
 }
 
-@keyframes art-caption-in {
-  from { opacity: 0; transform: translateY(6svh); }
-  to { opacity: 1; transform: none; }
+@keyframes art-scrim {
+  0%, contain 5% { opacity: 0; }
+  contain 35%, exit 10% { opacity: 1; }
+  exit 70%, 100% { opacity: 0; }
 }
 
-@keyframes art-caption-out {
-  to { opacity: 0; }
+@keyframes art-caption {
+  0%, contain 10% { opacity: 0; transform: translateY(6svh); }
+  contain 45%, exit 10% { opacity: 1; transform: translateY(0); }
+  exit 70%, 100% { opacity: 0; transform: translateY(0); }
 }

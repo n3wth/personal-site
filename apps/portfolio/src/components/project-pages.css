@@ -85,19 +85,31 @@
   @supports (animation-timeline: view()) {
     .project-feature { view-timeline: --project-feature block; }
     .project-feature-heading, .project-feature-copy, .project-feature .project-visual { animation: project-rise linear both; animation-timeline: --project-feature; animation-range: entry 10% entry 90%; }
-    .project-feature-heading { animation-name: project-name-in; transform-origin: 0 60%; }
     .project-feature .project-visual { animation-name: project-visual-in; animation-range: entry 30% cover 45%; }
     .project-other-list article { animation: project-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
     @media (min-width: 1024px) and (min-height: 760px) {
-      .project-feature { height: 170svh; }
+      .project-feature { height: 145svh; }
       .project-feature-pin { position: sticky; top: 0; height: 100svh; }
-      .project-feature-heading, .project-feature-copy, .project-feature .project-visual { animation-name: project-name-in, project-out; animation-timeline: --project-feature, --project-feature; animation-range: entry 25% entry 100%, exit 0% exit 70%; }
-      .project-feature-copy { animation-name: project-rise, project-out; animation-range: entry 60% contain 12%, exit 0% exit 55%; }
-      .project-feature .project-visual { animation-name: project-visual-in, project-out; animation-range: entry 50% contain 30%, exit 0% exit 70%; }
+      .project-feature-heading, .project-feature-copy, .project-feature .project-visual { animation-name: project-name; animation-range: normal; will-change: opacity, transform; }
+      .project-feature-copy { animation-name: project-copy; }
+      .project-feature .project-visual { animation-name: project-visual; }
     }
   }
 }
-@keyframes project-name-in { from { opacity: 0; transform: translateY(10svh) scale(.9); } to { opacity: 1; transform: none; } }
-@keyframes project-rise { from { opacity: 0; transform: translateY(6svh); } to { opacity: 1; transform: none; } }
-@keyframes project-visual-in { from { opacity: 0; transform: translateX(8vw) scale(.94); } to { opacity: 1; transform: none; } }
-@keyframes project-out { to { opacity: 0; transform: translateY(-8svh); } }
+@keyframes project-rise { from { opacity: 0; transform: translateY(6svh); } to { opacity: 1; transform: translateY(0); } }
+@keyframes project-visual-in { from { opacity: 0; transform: translateX(8vw); } to { opacity: 1; transform: translateX(0); } }
+@keyframes project-name {
+  0%, entry 25% { opacity: 0; transform: translateY(10svh); }
+  entry 100%, exit 0% { opacity: 1; transform: translateY(0); }
+  exit 70%, 100% { opacity: 0; transform: translateY(-8svh); }
+}
+@keyframes project-copy {
+  0%, entry 55% { opacity: 0; transform: translateY(6svh); }
+  contain 8%, exit 0% { opacity: 1; transform: translateY(0); }
+  exit 55%, 100% { opacity: 0; transform: translateY(-8svh); }
+}
+@keyframes project-visual {
+  0%, entry 50% { opacity: 0; transform: translate(8vw, 0); }
+  contain 20%, exit 0% { opacity: 1; transform: translate(0, 0); }
+  exit 70%, 100% { opacity: 0; transform: translate(0, -8svh); }
+}
