@@ -1,0 +1,23 @@
+/* shadcn/ui theme tokens, mapped to the site's own palette so Pro blocks
+   render in the project theme without editing their markup. */
+@theme inline {
+  --color-background: var(--color-background-body);
+  --color-foreground: var(--color-text-primary);
+  --color-card: var(--color-background-surface);
+  --color-card-foreground: var(--color-text-primary);
+  --color-muted: var(--color-background-surface);
+  --color-muted-foreground: var(--color-text-secondary);
+  --color-primary: var(--color-text-primary);
+  --color-primary-foreground: var(--color-background-body);
+  --color-secondary: var(--color-background-surface);
+  --color-secondary-foreground: var(--color-text-primary);
+  --color-accent: var(--color-background-surface);
+  --color-accent-foreground: var(--color-text-primary);
+  --color-border: var(--color-border);
+  --color-input: var(--color-border);
+  --color-ring: var(--color-text-secondary);
+}
+
+/* Blocks bring their own centred container; its content keeps the page's
+   gutters so it lines up with the navigation and the page title. */
+.pro-block > section > div { padding-inline: var(--gutter); }

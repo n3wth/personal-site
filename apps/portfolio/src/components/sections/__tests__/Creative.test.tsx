@@ -52,13 +52,13 @@ describe('Creative — /art credit rails', () => {
 
     for (const work of APPROVED) {
       expect(
-        screen.getByRole('heading', { name: work.title, level: 2 })
+        screen.getByRole('heading', { name: work.title, level: 3 })
       ).toBeTruthy()
       expect(paragraphs).toContain(work.tagline)
     }
   })
 
-  it('renders each named institution as an external link in the sentence', () => {
+  it('renders each named institution as an external link under its work', () => {
     render(<Creative />)
 
     for (const { link } of APPROVED) {
@@ -66,8 +66,7 @@ describe('Creative — /art credit rails', () => {
       expect(anchor.getAttribute('href')).toBe(link.href)
       expect(anchor.getAttribute('rel')).toBe('noopener noreferrer')
       expect(anchor.getAttribute('target')).toBe('_blank')
-      // Inline in the credit sentence, not a separate block.
-      expect(anchor.closest('p')).not.toBeNull()
+      expect(anchor.closest('article')).not.toBeNull()
     }
   })
 
@@ -78,7 +77,8 @@ describe('Creative — /art credit rails', () => {
     for (const work of APPROVED) {
       expect(text).toContain(work.location)
     }
-    expect(container.querySelectorAll('.meta').length).toBe(APPROVED.length)
+    for (const work of APPROVED) expect(text).toContain(work.year)
+    expect(container.querySelectorAll('dl').length).toBe(APPROVED.length)
   })
 
   it('keeps retired and unapproved copy off the page', () => {

@@ -465,33 +465,17 @@ test('projects index connects navigation, product pages and documentation', asyn
   await expect(navigation.locator('a').nth(0)).toHaveText('Art')
   await expect(navigation.locator('a').nth(1)).toHaveText('Work')
   await expect(navigation.locator('a').nth(2)).toHaveText('Projects')
-  for (const slug of ['ui', 'r3']) {
-    const feature = page.locator(`.project-feature--${slug}`)
-    const copy = await feature.locator('.project-feature-copy').boundingBox()
-    const visual = await feature.locator('.project-visual').boundingBox()
-    if (page.viewportSize()!.width < 1024) {
-      expect(visual!.y).toBeGreaterThanOrEqual(copy!.y + copy!.height)
-      expect(visual!.y - copy!.y - copy!.height).toBeLessThanOrEqual(40)
-    } else {
-      expect(Math.abs(copy!.y - visual!.y)).toBeLessThanOrEqual(1)
-      expect(visual!.x).toBeGreaterThan(copy!.x + copy!.width)
-    }
-    if (slug === 'r3') {
-      const graph = await feature.locator('svg[role="img"]').boundingBox()
-      expect(graph!.width).toBeLessThanOrEqual(384)
-    }
-    await feature.screenshot({ path: testInfo.outputPath(`project-${slug}.png`) })
-  }
-  const moreProjects = page.getByRole('region', { name: 'More projects' })
-  await expect(moreProjects.getByRole('heading', { level: 3 }).first()).toBeVisible()
-  await moreProjects.screenshot({ path: testInfo.outputPath('more-projects.png') })
-  await page.getByRole('textbox', { name: 'Edit the headline' }).fill('A shared foundation')
-  await expect(page.locator('.project-type-sample')).toHaveText('A shared foundation')
-  await page.getByRole('button', { name: 'Reset', exact: true }).click()
-  await expect(page.locator('.project-type-sample')).toHaveText('Make it yours.')
+  // The index is a numbered list of all six projects beside a heading rail.
+  const list = page.locator('.pro-block ol > li')
+  await expect(list).toHaveCount(6)
+  const rail = await page.locator('.pro-block h2').boundingBox()
+  const first = await list.first().boundingBox()
+  if (page.viewportSize()!.width < 768) expect(first!.y).toBeGreaterThan(rail!.y + rail!.height)
+  else expect(first!.x).toBeGreaterThan(rail!.x + rail!.width - 1)
+  await page.locator('.pro-block').screenshot({ path: testInfo.outputPath('projects-list.png') })
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
   for (const [slug, title] of [['r3', 'r3'], ['ui', '@n3wth/ui']]) {
-    await expect(page.getByRole('heading', { level: 2, name: title, exact: true }).getByRole('link')).toBeVisible()
+    await expect(page.getByRole('heading', { level: 3, name: title, exact: true }).getByRole('link')).toHaveAttribute('href', `/projects/${slug}`)
     // Astro serves the same generated document for direct and browser requests.
     const response = await request.get(`/projects/${slug}/index.html`)
     expect(response.status()).toBe(200)
@@ -679,21 +663,21 @@ test('work uses the shared theme and a usable resume action', async ({ page }, t
     navigationBorder: page.viewportSize()!.width < 1024 ? '0px' : '1px',
   })
   await expect(page.locator('#building')).toHaveCount(0)
-  const chapters = await page.locator('.work-chapters').boundingBox()
   const compact = page.viewportSize()!.width < 1024
-  // Each role is a full-screen chapter: the company name and story share the left edge.
-  for (const chapter of await page.locator('.work-chapter').all()) {
-    const company = await chapter.locator('.work-company').boundingBox()
-    const story = await chapter.locator('.work-chapter-story > p:first-child').boundingBox()
-    expect(Math.abs(story!.x - chapters!.x)).toBeLessThan(2)
-    expect(company!.x + company!.width).toBeLessThanOrEqual(chapters!.x + chapters!.width + 1)
-    expect((await chapter.boundingBox())!.height).toBeGreaterThanOrEqual(page.viewportSize()!.height - 1)
-  }
-  if (compact) {
+  // One milestone per role: a row on wide screens, a left-lined column on phones.
+  const roles = page.locator('.pro-block ol > li')
+  await expect(roles).toHaveCount(4)
+  const [firstRole, secondRole] = [await roles.nth(0).boundingBox(), await roles.nth(1).boundingBox()]
+  if (page.viewportSize()!.width < 768) expect(secondRole!.y).toBeGreaterThan(firstRole!.y + firstRole!.height - 1)
+  else expect(secondRole!.x).toBeGreaterThan(firstRole!.x + firstRole!.width - 1)
+  const heading = await page.locator('.pro-block h2').boundingBox()
+  const title = await page.getByRole('heading', { level: 1 }).boundingBox()
+  if (!compact) expect(Math.abs(heading!.x - title!.x)).toBeLessThan(2)
+  else {
     const brand = await page.locator('.n3wth-site-navigation-brand').boundingBox()
-    expect(brand!.x).toBeCloseTo(chapters!.x, 0)
+    expect(brand!.x).toBeCloseTo(heading!.x, 0)
   }
-  await page.locator('.work-chapter').last().scrollIntoViewIfNeeded()
+  await roles.last().scrollIntoViewIfNeeded()
   await page.screenshot({ path: testInfo.outputPath('work-alignment.png') })
   await expect(page.getByRole('link', { name: 'Open resume', exact: true })).toHaveAttribute('href', 'https://r2.n3wth.com/resume/oliver-newth-resume-2026-12-02.pdf')
 })
@@ -794,6 +778,8 @@ test('keyboard navigation prefetches a section once with reduced motion', async 
   const menu = page.locator('#primary-navigation')
   const projects = menu.getByRole('link', { name: 'Projects', exact: true })
   if (!await projects.isVisible()) {
+    // The menu button only responds once the header island has hydrated.
+    await expect(page.locator('astro-island[ssr]')).toHaveCount(0)
     await page.getByRole('button', { name: 'Open menu', exact: true }).press('Enter')
     await expect(menu.getByRole('link').first()).toBeFocused()
     await page.keyboard.press('Tab')
@@ -1101,7 +1087,7 @@ test('Art preserves its light routes and selects a smaller opening photo on phon
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   await page.goto('/art')
   await expect(page.locator('svg[data-story-ready] [data-art-route]:not(.section-story__transfer)')).toHaveCount(24)
-  const photo = page.locator('.art-opening-image img')
+  const photo = page.locator('#them img')
   await expect(photo).toHaveAttribute('loading', 'lazy')
   await photo.scrollIntoViewIfNeeded()
   await expect.poll(() => photo.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0)
@@ -1118,8 +1104,8 @@ test('Art serves responsive photos for each installation after the opener', asyn
     await photo.scrollIntoViewIfNeeded()
     await expect.poll(() => photo.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0)
     const source = await photo.evaluate((image: HTMLImageElement) => new URL(image.currentSrc).pathname)
-    const variant = page.viewportSize()!.width < 768 ? '-640' : ''
-    expect(source).toBe(`/images/installations/${name}${variant}.webp`)
+    // Photos sit in a half-width column, so every project width takes the smallest file.
+    expect(source).toBe(`/images/installations/${name}-640.webp`)
   }
 })
 
@@ -1135,7 +1121,7 @@ test('compact header is flush and its menu remains usable over photographs', asy
   await page.getByRole('button', { name: 'Open menu', exact: true }).click()
   await expect(bar).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
   await page.keyboard.press('Escape')
-  await page.locator('.art-opening').scrollIntoViewIfNeeded()
+  await page.locator('#them').scrollIntoViewIfNeeded()
   await expect(bar).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
   await expect(bar).not.toBeInViewport()
   await page.evaluate(() => window.scrollTo(0, 0))

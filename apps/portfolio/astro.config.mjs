@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'astro/config'
 import react from '@astrojs/react'
 import docs from './starlight.config.mjs'
@@ -19,6 +20,7 @@ export default defineConfig({
   },
   vite: {
     envPrefix: ['PUBLIC_', 'VITE_'],
+    resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
     server: { proxy: { '/api/search': { target: 'https://n3wth.com', changeOrigin: true } } },
   },
 })
