@@ -79,23 +79,22 @@
   text-underline-offset: .25em;
 }
 
-/* Each installation holds the screen while it is read: the photograph opens
-   from a framed print to the full viewport, then its title and credits rise
-   over it. Without scroll timelines, or with reduced motion, the photographs
-   and captions above stand as an ordinary sequence. */
+/* Each installation fills a screen with its title and credits over the
+   photograph. The page scrolls natively, with nothing pinned: the photograph
+   opens from a framed print as it enters, and the caption rises over it.
+   Without scroll timelines, or with reduced motion, the photographs and
+   captions above stand as an ordinary sequence. */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .art-opening,
     .art-work {
-      height: 175svh;
       view-timeline: --art-scene block;
     }
 
     .art-works { padding-bottom: 0; }
 
     .art-pin {
-      position: sticky;
-      top: 0;
+      position: relative;
       display: grid;
       align-items: end;
       height: 100svh;
@@ -112,7 +111,7 @@
       z-index: -2;
       animation: art-open linear both;
       animation-timeline: --art-scene;
-      animation-range: entry 35% contain 25%;
+      animation-range: entry 20% entry 100%;
     }
 
     .art-pin .art-opening-image { z-index: 0; }
@@ -176,14 +175,11 @@
 }
 
 @keyframes art-scrim {
-  0%, entry 90% { opacity: 0; }
-  contain 30%, exit 10% { opacity: 1; }
-  exit 70%, 100% { opacity: 0; }
+  0%, entry 50% { opacity: 0; }
+  entry 100%, 100% { opacity: 1; }
 }
 
 @keyframes art-caption {
-  0%, entry 90% { opacity: 0; transform: translateY(14svh); }
-  contain 30% { opacity: 1; transform: translateY(5svh); }
-  exit 10% { opacity: 1; transform: translateY(-2svh); }
-  exit 70%, 100% { opacity: 0; transform: translateY(-8svh); }
+  0%, entry 55% { opacity: 0; transform: translateY(6svh); }
+  cover 50%, 100% { opacity: 1; transform: translateY(0); }
 }

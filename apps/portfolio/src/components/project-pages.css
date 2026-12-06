@@ -78,41 +78,16 @@
   .project-detail-title { font-size: var(--font-size-4xl); }
   .project-other-list article { grid-template-columns: 1fr; }
 }
-/* Featured projects each take a screen. On wide, tall viewports the screen
-   holds while its name, statement and specimen arrive; elsewhere, and with
-   reduced motion, the same content reads as an ordinary page. */
+/* Featured projects each take a screen. The page scrolls natively, with
+   nothing pinned; the name, statement and specimen rise in as they enter. */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .project-feature { view-timeline: --project-feature block; }
-    .project-feature-heading, .project-feature-copy, .project-feature .project-visual { animation: project-rise linear both; animation-timeline: --project-feature; animation-range: entry 10% entry 90%; }
-    .project-feature .project-visual { animation-name: project-visual-in; animation-range: entry 30% cover 45%; }
+    .project-feature-heading, .project-feature-copy, .project-feature .project-visual { animation: project-rise linear both; animation-timeline: --project-feature; animation-range: entry 10% entry 75%; }
+    .project-feature-copy { animation-range: entry 30% entry 95%; }
+    .project-feature .project-visual { animation-name: project-visual-in; animation-range: entry 35% cover 45%; }
     .project-other-list article { animation: project-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
-    @media (min-width: 1024px) and (min-height: 760px) {
-      .project-feature { height: 145svh; }
-      .project-feature-pin { position: sticky; top: 0; height: 100svh; }
-      .project-feature-heading, .project-feature-copy, .project-feature .project-visual { animation-name: project-name; animation-range: normal; will-change: opacity, transform; }
-      .project-feature-copy { animation-name: project-copy; }
-      .project-feature .project-visual { animation-name: project-visual; }
-    }
   }
 }
 @keyframes project-rise { from { opacity: 0; transform: translateY(6svh); } to { opacity: 1; transform: translateY(0); } }
 @keyframes project-visual-in { from { opacity: 0; transform: translateX(8vw); } to { opacity: 1; transform: translateX(0); } }
-@keyframes project-name {
-  0%, entry 25% { opacity: 0; transform: translateY(14svh); }
-  entry 100% { opacity: 1; transform: translateY(5svh); }
-  exit 0% { opacity: 1; transform: translateY(-5svh); }
-  exit 70%, 100% { opacity: 0; transform: translateY(-14svh); }
-}
-@keyframes project-copy {
-  0%, entry 55% { opacity: 0; transform: translateY(16svh); }
-  contain 0% { opacity: 1; transform: translateY(9svh); }
-  exit 0% { opacity: 1; transform: translateY(-9svh); }
-  exit 55%, 100% { opacity: 0; transform: translateY(-18svh); }
-}
-@keyframes project-visual {
-  0%, entry 50% { opacity: 0; transform: translate(10vw, 12svh); }
-  contain 0% { opacity: 1; transform: translate(4vw, 6svh); }
-  exit 0% { opacity: 1; transform: translate(0, -6svh); }
-  exit 70%, 100% { opacity: 0; transform: translate(0, -14svh); }
-}
