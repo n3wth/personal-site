@@ -8,19 +8,15 @@ export function Experience() {
         <ol className="work-chapters">
           {experiences.map((exp) => (
             <li key={exp.id} id={exp.id} className="work-chapter">
-              <div className="work-chapter-pin">
-                <div className="work-chapter-title">
-                  <SiteHeading variant="item" level={2}>
-                    <span className="work-company">{exp.company}</span>
-                  </SiteHeading>
-                  <SiteText className="work-detail">{exp.role}</SiteText>
-                </div>
-                <div className="work-chapter-story">
-                  <p>{exp.summary}</p>
-                  {exp.project && <a className="link-underline work-project" href={exp.project.href}>{exp.project.label}</a>}
-                  {exp.metric && <p className="work-recognition">{exp.metric.label}, {exp.metric.value}</p>}
-                </div>
-                <p className="work-period">{exp.period}</p>
+              <div className="work-chapter-title">
+                <SiteHeading variant="item" level={2} className="work-company">{exp.company}</SiteHeading>
+                <SiteText className="work-detail">{exp.role}</SiteText>
+                <SiteText className="work-period">{exp.period}</SiteText>
+              </div>
+              <div className="work-chapter-story">
+                <p>{exp.summary}</p>
+                {exp.project && <a className="link-underline work-project" href={exp.project.href}>{exp.project.label}</a>}
+                {exp.metric && <p className="work-recognition">{exp.metric.label}, {exp.metric.value}</p>}
               </div>
             </li>
           ))}

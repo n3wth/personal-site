@@ -615,8 +615,6 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
           className="command-palette-panel flex w-full flex-col overflow-hidden"
           style={{
             maxHeight: '100%',
-            background: 'var(--bg-raise)',
-            border: '1px solid var(--rail)',
             borderRadius: '16px',
             opacity: entered ? 1 : 0,
             transform: reduceMotion || entered ? 'none' : 'translateY(-8px)',

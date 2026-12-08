@@ -303,7 +303,12 @@ test('section artwork fills the opening before the visible title and actions', a
     const navigation = await page.locator('.n3wth-site-navigation-island').boundingBox()
     expect(stage!.y).toBeGreaterThanOrEqual(navigation!.y + navigation!.height)
     expect(stage!.width).toBeGreaterThanOrEqual(page.viewportSize()!.width - 1)
-    expect(stage!.y + stage!.height).toBeGreaterThanOrEqual(page.viewportSize()!.height - 1)
+    if (route === '/work') {
+      await expect(heading).toBeInViewport({ ratio: 1 })
+      await expect(artwork.locator('[data-story-surface]').first()).toHaveCSS('fill', /^url\(/)
+    } else {
+      expect(stage!.y + stage!.height).toBeGreaterThanOrEqual(page.viewportSize()!.height - 1)
+    }
     expect((await heading.boundingBox())!.y).toBeGreaterThanOrEqual(stage!.y + stage!.height)
     expect(await hero.evaluate(element => element.getAnimations({ subtree: true }).filter(animation => animation.playState === 'running').length)).toBe(0)
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
@@ -681,13 +686,13 @@ test('work uses the shared theme and a usable resume action', async ({ page }, t
   await expect(page.locator('#building')).toHaveCount(0)
   const chapters = await page.locator('.work-chapters').boundingBox()
   const compact = page.viewportSize()!.width < 1024
-  // Each role is a full-screen chapter: the company name and story share the left edge.
+  // Each role reads as one card with aligned heading and body.
   for (const chapter of await page.locator('.work-chapter').all()) {
     const company = await chapter.locator('.work-company').boundingBox()
     const story = await chapter.locator('.work-chapter-story > p:first-child').boundingBox()
-    expect(Math.abs(story!.x - chapters!.x)).toBeLessThan(2)
+    expect(Math.abs(story!.x - company!.x)).toBeLessThan(2)
     expect(company!.x + company!.width).toBeLessThanOrEqual(chapters!.x + chapters!.width + 1)
-    expect((await chapter.boundingBox())!.height).toBeGreaterThanOrEqual(page.viewportSize()!.height - 1)
+    expect((await chapter.boundingBox())!.height).toBeLessThan(page.viewportSize()!.height)
   }
   if (compact) {
     const brand = await page.locator('.n3wth-site-navigation-brand').boundingBox()
@@ -755,7 +760,9 @@ test('the top navigation stays visible and receives pointer input during transit
   })
   expect(navigation.reachable).toBe(true)
   expect(navigation.clip).toBe('none')
-  await expect(page.locator('.n3wth-site-navigation-island')).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
+  await expect(page.locator('.n3wth-site-navigation-island')).toHaveCSS(
+    'backdrop-filter', page.viewportSize()!.width < 1024 ? 'none' : 'blur(16px)',
+  )
   await page.screenshot({ path: testInfo.outputPath('navigation-during-transition.png') })
   if (page.viewportSize()!.width < 1024) {
     await page.getByRole('button', { name: 'Open menu', exact: true }).click()
@@ -1153,6 +1160,7 @@ test('compact header is flush and its menu remains usable over photographs', asy
   const menu = page.locator('#primary-navigation')
   await expect(menu).toBeVisible()
   const menuBounds = (await menu.boundingBox())!
+  await expect(menu).toHaveCSS('backdrop-filter', 'blur(16px)')
   expect(menuBounds.y).toBe(bounds!.height)
   expect(menuBounds.width).toBeLessThan(bounds!.width)
   expect(menuBounds.x + menuBounds.width).toBeLessThanOrEqual(bounds!.width)

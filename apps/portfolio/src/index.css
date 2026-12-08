@@ -17,7 +17,20 @@
 
 /* Fonts are supplied by @n3wth/ui/site.css. */
 
-.portfolio-navigation { --n3wth-site-navigation-background: transparent; }
+.portfolio-navigation {
+  --n3wth-site-navigation-background: transparent;
+  --n3wth-site-navigation-panel: var(--portfolio-glass-panel);
+  --n3wth-site-navigation-border: var(--rail-strong);
+  --n3wth-site-navigation-filter: var(--portfolio-glass-filter);
+  --n3wth-site-navigation-hover: color-mix(in srgb, var(--ink) 8%, transparent);
+  --n3wth-site-navigation-press: color-mix(in srgb, var(--ink) 16%, transparent);
+}
+@media (min-width: 1024px) {
+  .portfolio-navigation {
+    --n3wth-site-navigation-background: var(--portfolio-glass);
+    --n3wth-site-navigation-island-filter: var(--portfolio-glass-filter);
+  }
+}
 @media (scripting: enabled), (min-width: 1024px) {
   .portfolio-navigation { position: absolute; }
 }
@@ -41,7 +54,8 @@
   border-radius: var(--radius-element);
   font-size: var(--font-size-base);
   color: var(--ink);
-  background: var(--bg-raise);
+  background: var(--portfolio-glass-panel);
+  backdrop-filter: var(--portfolio-glass-filter);
 }
 .portfolio-subscribe-dialog::backdrop { background: color-mix(in srgb, var(--bg) 74%, transparent); }
 .portfolio-subscribe-dialog > p { margin-block: var(--spacing-2) var(--spacing-4); }
@@ -98,6 +112,9 @@ body:has(.portfolio-subscribe-dialog[open]) { overflow: hidden; }
   --accent-ink: var(--color-on-accent);
   --rail: var(--color-border);
   --rail-strong: var(--color-border-emphasized);
+  --portfolio-glass: color-mix(in srgb, var(--bg-raise) 76%, transparent);
+  --portfolio-glass-panel: color-mix(in srgb, var(--bg-raise) 92%, transparent);
+  --portfolio-glass-filter: blur(16px);
   --accent-rail: rgba(255, 255, 255, 0.32);
 
   --frame-max: 1152px;
@@ -532,7 +549,12 @@ body {
   padding-block: min(10dvh, 5rem) max(var(--spacing-3), env(safe-area-inset-bottom));
 }
 
-.command-palette-panel { max-width: 54rem; }
+.command-palette-panel {
+  max-width: 54rem;
+  background: var(--portfolio-glass-panel);
+  border: 1px solid var(--rail-strong);
+  backdrop-filter: var(--portfolio-glass-filter);
+}
 .command-palette-input { font-size: var(--font-size-base); }
 .command-palette-clear { min-height: 44px; padding-inline: var(--spacing-2); color: var(--ink-dim); font-size: var(--font-size-sm); }
 .command-palette-clear:is(:hover, :focus-visible) { color: var(--ink); }

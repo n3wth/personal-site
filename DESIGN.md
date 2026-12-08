@@ -44,6 +44,7 @@ Change the lowest appropriate shared layer. Do not copy shared components, CSS o
 
 - Use `SiteNavigation`, `PageHeader`, `SiteContainer`, `SiteSection` and `SiteFooter`.
 - Use one top navbar. The portfolio header scrolls with the page.
+- The portfolio desktop navigation capsule, compact menu, search and subscribe dialogs use neutral, translucent glass surfaces. Navigation links and utility buttons use a quiet tint on hover and press. Keep the existing focus and current-page indicators.
 - Portfolio uses a transparent header with 44px touch targets. It is flush below 1024px and inset on desktop. Other sites opt into the shared compact bar when appropriate.
 - Section artwork spans the first viewport edge to edge. Put the visible title, description and useful actions in the reading column immediately below it.
 - The homepage renders its contour landscape as SVG paths in initial HTML. Ordinary navigation stays available without waiting for hydration or artwork animation; no image or model-loading state is involved.
@@ -84,6 +85,8 @@ Portfolio main section pages open with abstract line-art stories. Work gathers i
 Hero light follows each page's structure: Work carries signals through planes, Art illuminates arches and reflections, Thinking spreads through a connected canopy, Projects passes light through offset layers, and Library traces page edges. Each current gets a fresh travel time and quiet interval rather than replaying a synchronized loop. Keep travel steady and ease the fade separately. Crossings pass light to other strands, with fading, bounded chains of reactions. Contact's two forms stay joined without a center marker. Frame each motif for equal visual weight within its available stage. Every base line uses the same 1px non-scaling stroke with opaque ink mixed at 40% against the canvas, so crossings do not compound. Color currents share a 1.5px non-scaling stroke and reach full opacity during their travel.
 
 Thinking is the vertical-alignment exception: its tree grows from the bottom edge of the first viewport. Anchor the roots to the hero floor while other motifs remain centered between navigation and copy.
+
+Work uses a shorter opening stage with translucent panes in its SVG. Keep the title, introduction, and résumé action together below it. Show experience in compact glass cards with ordinary headings and dates. Use two columns where space permits.
 
 Extend each motif naturally beyond its frame: Work currents and Art ripples reach the sides, Projects' central thread passes through the top and bottom, Library's bundled page edges continue downward, and Contact's two forms connect outward. Clip extensions at the hero boundary and keep text legible with a flat canvas-colored backing directly behind the copy.
 
