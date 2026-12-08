@@ -73,7 +73,7 @@ function resendFake(options: FakeOptions = {}) {
       const member = options.confirmSegments === 'empty-then-member'
         ? segmentReads > 1
         : options.confirmSegments ?? options.alreadyInSegment ?? Boolean(options.createStatus === undefined && !options.existing)
-      const data = member || options.alreadyInSegment ? [{ id: SEGMENT, name: 'Agent infrastructure notes' }] : []
+      const data = member || options.alreadyInSegment ? [{ id: SEGMENT, name: 'n3wth newsletter' }] : []
       if (options.existing && options.alreadyInSegment) {
         return new Response(JSON.stringify({ object: 'list', data: [{ id: SEGMENT }] }), { status: 200 })
       }
