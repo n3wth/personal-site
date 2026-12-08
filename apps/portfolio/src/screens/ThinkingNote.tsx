@@ -35,10 +35,11 @@ function ThinkingNote({ note }: { note: Note }) {
           <p className="thinking-note-meta">
             {note.date && <time dateTime={note.date}>{new Date(note.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}</time>}
             <span>{note.readingTime}</span>
-            <span>{note.stage}</span>
+            <span className="thinking-note-stage">{note.stage}</span>
           </p>
-          {note.tags.length > 0 && <nav aria-label="Note topics" className="flex flex-wrap gap-x-4">
-            {note.tags.map(tag => <a className="link-underline inline-flex min-h-11 items-center text-sm" key={tag} href={`/thinking?topic=${encodeURIComponent(tag)}#notes`}>{tag}</a>)}
+          {note.tags.length > 0 && <nav aria-label="Note topics" className="thinking-note-topics">
+            <span aria-hidden="true">Topics</span>
+            {note.tags.map(tag => <a key={tag} href={`/thinking?topic=${encodeURIComponent(tag)}#notes`}>{tag}</a>)}
           </nav>}
         </div>
       </div>

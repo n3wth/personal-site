@@ -8,6 +8,10 @@ stage: budding
 
 # What my agent eval meant by action order
 
+<figure class="note-cover">
+<img src="/figures/egm-eval/action-order-cover.svg" alt="Abstract illustration of fine green and gold lines converging, then branching apart." width="1200" height="480" decoding="async" fetchpriority="high" />
+</figure>
+
 <div class="note-comparison note-comparison-lead">
 <div class="note-comparison-item"><strong>Safe order</strong>
 <blockquote><p>Wipe the old console only after verifying every retained save on the new one.</p></blockquote></div>

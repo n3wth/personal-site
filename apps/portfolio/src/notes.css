@@ -1,4 +1,5 @@
 .thinking-note.thinking-reading-page { max-width: 54rem; padding-block-start: clamp(1.75rem, 3.5vw, 3.25rem); }
+.thinking-note:has(.note-cover) { padding-block-start: clamp(2.25rem, 5vw, 4.5rem); }
 .thinking-note-intro { max-width: 68ch; margin-inline: auto; }
 .thinking-note-intro h1 {
   font-size: clamp(var(--font-size-2xl), 4vw, var(--font-size-4xl));
@@ -12,18 +13,27 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  column-gap: 1.5rem;
+  column-gap: 1.25rem;
   margin-block-start: .75rem;
+  font-size: var(--font-size-sm);
 }
-.thinking-note-details nav { justify-content: center; }
 .thinking-note-intro .thinking-note-deck { display: block; max-width: 48ch; font-size: var(--font-size-lg); line-height: 1.5; text-wrap: balance; }
 .thinking-note-meta {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  column-gap: .75rem;
+  column-gap: .65rem;
   color: var(--ink-dim);
   font-size: var(--font-size-sm);
+}
+.thinking-note-meta > * + *::before { content: '·' / ''; margin-inline-end: .65rem; }
+.thinking-note-stage { text-transform: capitalize; }
+.thinking-note-topics { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; column-gap: .75rem; }
+.thinking-note-topics > span { color: var(--ink-dim); }
+.thinking-note-topics a { display: inline-flex; min-height: 44px; align-items: center; text-decoration: underline; text-underline-offset: .2em; }
+@media (min-width: 46rem) {
+  .thinking-note-topics { position: relative; padding-inline-start: 1.25rem; }
+  .thinking-note-topics::before { content: ''; position: absolute; inset-inline-start: 0; height: 1rem; border-inline-start: 1px solid var(--color-border); }
 }
 .thinking-note-layout { display: grid; grid-template-columns: minmax(0, 68ch); justify-content: center; gap: 1.25rem; margin-block: 1.25rem 4rem; }
 .thinking-note-rail { display: none; }
@@ -109,6 +119,8 @@
 .thinking-note-prose figure { margin: 2rem 0; }
 .thinking-note-prose figure a { display: block; }
 .thinking-note-prose figure img { display: block; }
+.thinking-note-prose .note-cover:first-child { margin-block: 0 clamp(1.5rem, 4vw, 2.75rem); }
+.thinking-note-prose .note-cover img { width: 100%; }
 .thinking-note-prose .research-figure img { width: 100%; }
 .thinking-note-prose figcaption { margin-block-start: .75rem; color: var(--ink-dim); font-size: var(--font-size-sm); }
 .thinking-note-prose .note-bar-chart { padding: clamp(1rem, 3vw, 1.5rem); background: var(--color-background-muted); }
