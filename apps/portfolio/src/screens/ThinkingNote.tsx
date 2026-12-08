@@ -30,13 +30,13 @@ function ThinkingNote({ note }: { note: Note }) {
   return (
     <article className={`site-content-gutter thinking-note thinking-reading-page${showRail ? ' thinking-note-long' : ''}`}>
       <div className="thinking-note-intro">
-        <PageHeader spacing="compact" title={note.title} description={note.description ? <span className="thinking-note-deck">{note.description}</span> : undefined} />
+        <PageHeader align="center" spacing="compact" title={note.title} description={note.description ? <span className="thinking-note-deck">{note.description}</span> : undefined} />
         <p className="thinking-note-meta">
           {note.date && <time dateTime={note.date}>{new Date(note.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}</time>}
           <span>{note.readingTime}</span>
           <span>{note.stage}</span>
         </p>
-        {note.tags.length > 0 && <nav aria-label="Note topics" className="flex flex-wrap gap-x-5">
+        {note.tags.length > 0 && <nav aria-label="Note topics" className="flex flex-wrap justify-center gap-x-5">
           {note.tags.map(tag => <a className="link-underline inline-flex min-h-11 items-center text-sm" key={tag} href={`/thinking?topic=${encodeURIComponent(tag)}#notes`}>{tag}</a>)}
         </nav>}
       </div>
@@ -49,7 +49,7 @@ function ThinkingNote({ note }: { note: Note }) {
           <p>Contents</p>
           {outline}
         </aside>}
-        <div className="min-w-0">
+        <div className="thinking-note-body min-w-0">
           {/* HTML comes from the repository's trusted Markdown build pipeline. */}
           <div className="n3wth-site-prose thinking-note-prose" dangerouslySetInnerHTML={{ __html: note.html }} />
           {note.outgoing.length > 0 && <section className="mt-16" aria-labelledby="outgoing-heading">

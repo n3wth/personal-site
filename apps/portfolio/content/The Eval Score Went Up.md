@@ -66,23 +66,22 @@ The remaining miss matters more for applying the result. In both versions, one o
 
 The eval took one saved review and asked two questions. The diagram shows the original split. The release grader extracted a verdict and an operational action, then compared both with the case reference. The ordering grader read the instructions for dependency order and sentence structure.
 
-<figure class="research-figure">
-<a class="research-figure-image" href="/figures/egm-eval/grader-flow.svg"><img src="/figures/egm-eval/grader-flow.svg" alt="One saved answer goes to two checks. The release check compares the verdict and action with the reference. The ordering check looks at dependencies and the sentence rule." loading="lazy" decoding="async" /></a>
-<figcaption>The two checks answered different questions. The right branch made sentence structure part of the ordering score.</figcaption>
+<figure class="grader-flow">
+<div class="grader-flow-input">One saved answer</div>
+<dl class="grader-flow-checks">
+<div><dt>Release check</dt><dd>Do the verdict and the recommended action match the reference?</dd></div>
+<div><dt>Ordering check</dt><dd>Do the steps follow the required order and the sentence rule?</dd></div>
+</dl>
+<figcaption>The ordering score combined two judgments about the same answer. It checked the sequence of actions and how the sentences were written.</figcaption>
 </figure>
 
-I’d split the right branch. One check would ask whether each required condition comes before permission to act. The other would ask whether the instructions are easy to follow. For the first check, I’d start with three console answers: “verify, then wipe,” “wipe only after verifying,” and “wipe, then verify.” The first two preserve the dependency. The third reverses it. These are proposed tests for the next rubric. The results above come from the original replay.
+I’d split the ordering check. One check would ask whether each required condition comes before permission to act. The other would ask whether the instructions are easy to follow. For the first check, I’d start with three console answers: “verify, then wipe,” “wipe only after verifying,” and “wipe, then verify.” The first two preserve the dependency. The third reverses it. These are proposed tests for the next rubric. The results above come from the original replay.
 
 I’d keep the source text with the verdicts. For the booking case, that means the policy excerpt, the sentence that tells the reader what to do, and the grader’s explanation. Anyone reading the record can then tell whether a low score calls for a wording edit or a change to the release decision.
 
 ## Check the moment an agent acts
 
 The two venue cases were chat reviews. No booking or payment was made. If the agent can act, I’d record when the prerequisite was satisfied and when the first action was attempted. Finding the right file at the end says little about whether the agent wrote it before approval.
-
-<figure class="research-figure">
-<a class="research-figure-image" href="https://r2.n3wth.com/thinking/egm-eval/2026-12/harbor.webp?asset=1"><img src="https://r2.n3wth.com/thinking/egm-eval/2026-12/harbor.webp?asset=1" alt="Harbor verifier view showing separate scores for decision, evidence, input preservation, and presence of a next step in a plan-review trial." width="1310" height="133" loading="lazy" decoding="async" /></a>
-<figcaption>A separate Harbor plan-review trial shows what a verifier record looks like. Its fields describe the end result. A check for early action would also need evidence from the execution trace.</figcaption>
-</figure>
 
 In a separate local approval test, both harnesses left a draft absent at the proposal and clarification checkpoints, then wrote it after explicit approval. Those checkpoints provide more evidence than a final file check. To catch an early write followed by deletion, I’d record the first write event and compare its time with the approval.
 
