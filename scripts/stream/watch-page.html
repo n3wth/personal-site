@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>{{TITLE}} | Oliver Newth</title>
+  <meta name="description" content="{{DESCRIPTION}}">
+  <link rel="canonical" href="{{CANONICAL_URL}}">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta property="og:type" content="video.other">
+  <meta property="og:title" content="{{SOCIAL_TITLE}}">
+  <meta property="og:description" content="{{DESCRIPTION}}">
+  <meta property="og:url" content="{{CANONICAL_URL}}">
+  <meta property="og:image" content="{{POSTER_URL}}">
+  <meta property="og:image:alt" content="{{IMAGE_ALT}}">
+  <meta name="twitter:card" content="summary_large_image">
+  <script src="https://cdn.jsdelivr.net/npm/@mux/mux-player@3.14.1" defer></script>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --canvas: light-dark(#f5f5f7, #08090b);
+      --ink: light-dark(#1d1d1f, #f2f3f5);
+      --line: light-dark(#08090b1a, #ffffff17);
+      font-family: 'Suisse Intl', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      background: var(--canvas);
+      color: var(--ink);
+    }
+    body {
+      --nav-space: calc(4rem + max(env(safe-area-inset-top), env(safe-area-inset-bottom)));
+      margin: 0;
+      block-size: 100dvh;
+      display: grid;
+      grid-template-rows: var(--nav-space) minmax(0, 1fr) var(--nav-space);
+    }
+    .watch {
+      box-sizing: border-box;
+      display: grid;
+      place-items: center;
+      container-type: size;
+      padding: .75rem clamp(.625rem, 2vw, 1.5rem);
+    }
+    header { position: relative; z-index: 1; padding: calc(.625rem + env(safe-area-inset-top)) clamp(1rem, 3vw, 3rem) .625rem; }
+    nav { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1rem; }
+    .brand {
+      display: none;
+      min-block-size: 44px;
+      align-items: center;
+      color: inherit;
+      font-size: .875rem;
+      font-weight: 500;
+      text-decoration: none;
+    }
+    .brand:hover { text-decoration: underline; text-underline-offset: .2em; }
+    .download {
+      display: grid;
+      place-items: center;
+      inline-size: 44px;
+      block-size: 44px;
+      justify-self: end;
+      color: inherit;
+      border-radius: 50%;
+    }
+    .download:hover { background: var(--line); }
+    .brand, .download { position: relative; }
+    .tooltip {
+      position: absolute;
+      inset-block-start: 100%;
+      inset-inline-start: 0;
+      padding-block-start: .25rem;
+      visibility: hidden;
+      white-space: nowrap;
+      font-size: .8125rem;
+      font-weight: 400;
+    }
+    .tooltip > span {
+      display: block;
+      padding: .375rem .625rem;
+      border: 1px solid var(--line);
+      border-radius: .5rem;
+      background: light-dark(#fff, #131316);
+    }
+    .download .tooltip { inset-inline: auto 0; }
+    [aria-describedby]:focus-visible:not([data-tooltip-dismissed]) .tooltip { visibility: visible; }
+    @media (hover: hover) {
+      [aria-describedby]:hover:not([data-tooltip-dismissed]) .tooltip { visibility: visible; }
+    }
+    :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+    iframe, mux-player {
+      --seek-backward-button: none;
+      --seek-forward-button: none;
+      --playback-rate-button: none;
+      --volume-range: none;
+      --pip-button: none;
+      --controls-backdrop-color: transparent;
+      display: block;
+      box-sizing: border-box;
+      inline-size: min(100%, calc(100cqh * {{VIDEO_WIDTH}} / {{VIDEO_HEIGHT}}));
+      aspect-ratio: {{VIDEO_WIDTH}} / {{VIDEO_HEIGHT}};
+      border: 1px solid var(--line);
+      border-radius: clamp(.75rem, 1.5vw, 1.25rem);
+      background: #000;
+    }
+    mux-player::part(control-bar bottom), mux-player::part(bottom time range) {
+      background-color: rgb(8 9 11 / 86%);
+    }
+    mux-player::part(bottom button) { border-radius: .5rem; }
+    mux-player::part(bottom time display) { font-variant-numeric: tabular-nums; }
+    h1 {
+      margin: 0;
+      font-size: .875rem;
+      font-weight: 400;
+      line-height: 1.35;
+    }
+    @media (min-width: 48rem) {
+      nav { grid-template-columns: 1fr auto 1fr; }
+      .brand { display: inline-flex; justify-self: start; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav aria-label="Watch page">
+      <a class="brand" href="https://n3wth.com/" aria-describedby="portfolio-tooltip">
+        Oliver Newth
+        <span class="tooltip" id="portfolio-tooltip" role="tooltip"><span>Visit n3wth.com</span></span>
+      </a>
+      <h1>{{TITLE}}</h1>
+      <!-- download:start -->
+      <a class="download" href="{{DOWNLOAD_PATH}}" download="{{DOWNLOAD_FILENAME}}" aria-label="Download video" aria-describedby="download-tooltip">
+        <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3v12m-4-4 4 4 4-4M5 16v4a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-4"/>
+        </svg>
+        <span class="tooltip" id="download-tooltip" role="tooltip"><span>Download original · {{ORIGINAL_WIDTH}} × {{ORIGINAL_HEIGHT}}</span></span>
+      </a>
+      <!-- download:end -->
+    </nav>
+  </header>
+  <main class="watch">
+    <mux-player playback-id="{{PLAYBACK_ID}}" stream-type="on-demand" preload="none" poster="{{POSTER_URL}}" accent-color="#f2f3f5"
+      aria-label="{{PLAYER_LABEL}}" metadata-video-title="{{ANALYTICS_TITLE}}"{{COMPARISON_RESOLUTION_ATTRIBUTE}}></mux-player>
+  </main>
+  <script>
+    for (const link of document.querySelectorAll('nav a[aria-describedby]')) {
+      const reset = () => link.removeAttribute('data-tooltip-dismissed')
+      link.addEventListener('pointerenter', reset)
+      link.addEventListener('pointerleave', reset)
+      link.addEventListener('blur', reset)
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && link.matches(':hover, :focus-visible')) {
+          link.setAttribute('data-tooltip-dismissed', '')
+        }
+      })
+    }
+  </script>
+</body>
+</html>
