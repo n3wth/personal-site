@@ -74,7 +74,7 @@ Change the lowest appropriate shared layer. Do not copy shared components, CSS o
 
 Active primary navigation uses the shared bright label and a single text-width underline. Keep the indicator neutral and static, without a colored dot or traveling marker.
 
-In the portfolio, hovering a navigation link draws a short underline. The selected search result uses a vertical line beside its existing highlight. Keyboard navigation keeps its focus outline, and reduced motion shows both lines immediately.
+The portfolio groups desktop destinations in their own glass capsule, with the brand and search outside it. A filled glass pill marks the current page. The selected search result uses an inset highlight and a vertical marker. Keyboard navigation keeps its focus outline. Search opens in a compact panel and expands when an answer needs a second column.
 
 Thinking places a compact reading map between the canopy and the archive. Each path offers a pair of entry points and a link to browse the corresponding topic. The archive uses one reading column with search, compact format and topic filters, and a continuously loaded list of articles and notes. Keep search, filters, sort and loaded batches in the URL so returning from a piece preserves the list. Provide a keyboard-accessible load-more control. Place format and reading time together beneath each description, leaving the right margin clear. Descriptions use body size in supporting ink. Keep the format line at the smaller supporting size. Avoid tag clouds, sidebars and repeated counts. Groves keep clear ground around landmarks; show writing details on interaction rather than covering the scene with labels.
 

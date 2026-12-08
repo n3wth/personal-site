@@ -51,7 +51,9 @@ export function Nav({ onOpenSearch, searchOpen = false, pathname = '/' }: NavPro
             optics={{ rim: 0.55, inner: 0.45, cursorLight: false }} />
         </span>
         {topNavigation.map((item) => (
-          <a key={item.href} className="portfolio-nav-link" href={item.href} aria-current={item === currentSection ? 'page' : undefined} onClick={sameRouteClick(item.href)}>
+          <a key={item.href} className="portfolio-nav-link" href={item.href} aria-current={item === currentSection ? 'page' : undefined}
+            data-glass-host={item === currentSection ? '' : undefined} onClick={sameRouteClick(item.href)}>
+            {item === currentSection && <GlassLayer material="tinted" swell={false} optics={{ cursorLight: false }} />}
             <span>{item.name}</span>
           </a>
         ))}
@@ -60,6 +62,7 @@ export function Nav({ onOpenSearch, searchOpen = false, pathname = '/' }: NavPro
         {onOpenSearch && (
           <button
             type="button"
+            className="portfolio-search-control"
             disabled={!ready}
             onClick={onOpenSearch}
             aria-label="Search"

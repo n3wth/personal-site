@@ -172,7 +172,6 @@ html[data-astryx-theme='n3wth'] {
   border: 1px solid var(--n3wth-site-navigation-border, var(--color-border));
   border-radius: 28px;
   background: var(--n3wth-site-navigation-background, var(--n3wth-site-ground, var(--color-background-body)));
-  backdrop-filter: var(--n3wth-site-navigation-island-filter, none);
   color: var(--color-text-primary);
   pointer-events: auto;
 }
@@ -213,7 +212,7 @@ html[data-astryx-theme='n3wth'] {
   align-items: center;
   min-height: 44px;
   padding-inline: 12px;
-  border-radius: 8px;
+  border-radius: var(--n3wth-site-navigation-link-radius, 8px);
   color: var(--color-text-secondary);
   font-size: 14px;
   font-weight: 400;
@@ -223,7 +222,7 @@ html[data-astryx-theme='n3wth'] {
 }
 .n3wth-site-navigation-links a[aria-current='page'] {
   color: var(--color-text-primary);
-  text-decoration: underline;
+  text-decoration: var(--n3wth-site-navigation-current-decoration, underline);
   text-underline-offset: 6px;
 }
 .n3wth-site-navigation-actions { display: flex; align-items: center; gap: 0; margin-left: auto; }
@@ -287,20 +286,22 @@ html[data-astryx-theme='n3wth'] {
   .n3wth-site-navigation-island { width: max-content; max-width: 100%; }
   .n3wth-site-navigation-links {
     display: flex;
-    position: static;
+    position: var(--n3wth-site-navigation-desktop-link-position, static);
+    inset: auto;
+    isolation: var(--n3wth-site-navigation-desktop-link-isolation, auto);
     flex-direction: row;
     align-items: center;
     gap: 0;
     max-height: none;
     overflow: visible;
-    margin-left: 16px;
-    padding: 0;
+    margin-left: var(--n3wth-site-navigation-desktop-link-margin, 16px);
+    padding: var(--n3wth-site-navigation-desktop-link-padding, 0);
     border: 0;
-    border-radius: 0;
-    background: transparent;
+    border-radius: var(--n3wth-site-navigation-desktop-link-radius, 0);
+    background: var(--n3wth-site-navigation-desktop-link-background, transparent);
   }
   .n3wth-site-navigation-toggle { display: none; }
-  .n3wth-site-navigation-actions { margin-left: 4px; }
+  .n3wth-site-navigation-actions { margin-left: var(--n3wth-site-navigation-desktop-action-margin, 4px); }
   .n3wth-site-navigation-inline { display: contents; }
   .n3wth-site-navigation-menu { display: none; }
 }

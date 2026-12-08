@@ -611,13 +611,13 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
           ref={panelRef}
           id="command-palette"
           data-glass-host=""
+          data-split={split ? '' : undefined}
           role="dialog"
           aria-modal="true"
           aria-label="Search n3wth.com"
           onKeyDown={onPanelKeyDown}
           className="command-palette-panel flex w-full flex-col overflow-hidden"
           style={{
-            maxHeight: '100%',
             borderRadius: '24px',
             opacity: entered ? 1 : 0,
             transform: reduceMotion || entered ? 'none' : 'translateY(-8px)',

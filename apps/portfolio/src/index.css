@@ -23,23 +23,26 @@
   --n3wth-site-navigation-border: var(--rail-strong);
   --n3wth-site-navigation-filter: var(--portfolio-glass-filter);
   --n3wth-site-navigation-link-inset: var(--spacing-3);
+  --n3wth-site-navigation-current-decoration: none;
+  --n3wth-site-navigation-link-radius: 999px;
   --n3wth-site-navigation-hover: color-mix(in srgb, var(--ink) 8%, transparent);
   --n3wth-site-navigation-press: color-mix(in srgb, var(--ink) 16%, transparent);
 }
 @media (min-width: 1024px) {
   .portfolio-navigation {
-    --n3wth-site-navigation-background: var(--portfolio-glass);
-    --n3wth-site-navigation-island-filter: var(--portfolio-glass-filter);
+    --n3wth-site-navigation-border: transparent;
+    --n3wth-site-navigation-desktop-link-margin: var(--spacing-5);
+    --n3wth-site-navigation-desktop-action-margin: var(--spacing-3);
+    --n3wth-site-navigation-desktop-link-padding: var(--spacing-1);
+    --n3wth-site-navigation-desktop-link-background: var(--portfolio-glass);
+    --n3wth-site-navigation-desktop-link-position: relative;
+    --n3wth-site-navigation-desktop-link-isolation: isolate;
+    --n3wth-site-navigation-desktop-link-radius: 999px;
   }
-  .portfolio-nav-link:first-of-type { margin-inline-start: var(--spacing-1); }
-  .portfolio-nav-link:first-of-type::before {
-    position: absolute;
-    content: '';
-    inset-inline-start: -.4rem;
-    block-size: 1rem;
-    border-inline-start: 1px solid var(--rail-strong);
+  .portfolio-search-control {
+    outline: 1px solid var(--rail-strong);
   }
-  .portfolio-nav-link:first-of-type { position: relative; }
+  .portfolio-menu-glass[data-glass-host] { display: block; }
 }
 .portfolio-nav-glass, .portfolio-menu-glass {
   display: none;
@@ -53,17 +56,17 @@
   background: var(--portfolio-glass);
   pointer-events: none;
 }
-@media (min-width: 1024px), (scripting: enabled) {
-  .portfolio-nav-glass { display: block; }
-}
 @media (width < 1024px) and (scripting: enabled) {
   .portfolio-navigation { isolation: isolate; }
   .portfolio-nav-glass[data-glass-host] {
+    display: block;
     inset: var(--spacing-1) var(--spacing-3);
     border-radius: 999px;
   }
   .portfolio-menu-glass { display: block; }
-  .portfolio-nav-link span::after { display: none; }
+}
+.portfolio-nav-link[aria-current='page'] {
+  background-color: color-mix(in srgb, var(--bg-raise), var(--ink) 12%);
 }
 @media (width < 1024px) and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
   .portfolio-navigation { --n3wth-site-navigation-menu-enter: portfolio-menu-enter 180ms var(--ease); }
@@ -591,31 +594,17 @@ body {
 }
 
 .command-palette-panel {
-  max-width: 54rem;
+  max-width: 38rem;
+  max-height: min(65dvh, 36rem);
   background: var(--portfolio-glass-panel);
   border: 1px solid var(--rail-strong);
   backdrop-filter: var(--portfolio-glass-filter);
 }
+.command-palette-panel[data-split] { max-width: 54rem; max-height: 100%; }
 .command-palette-input { font-size: var(--font-size-base); }
 .command-palette-clear { min-height: 44px; padding-inline: var(--spacing-2); color: var(--ink-dim); font-size: var(--font-size-sm); }
 .command-palette-clear:is(:hover, :focus-visible) { color: var(--ink); }
-.portfolio-nav-link:not([aria-current]) span { position: relative; }
-.portfolio-nav-link:not([aria-current]) span::after {
-  content: '';
-  position: absolute;
-  inset-inline: 0;
-  inset-block-end: -.25em;
-  border-bottom: 1px solid currentColor;
-  transform: scaleX(0);
-  transform-origin: left;
-  transition-property: none;
-}
-.portfolio-nav-link:not([aria-current]):focus-visible span::after { transform: scaleX(1); }
-@media (hover: hover) and (pointer: fine) {
-  .portfolio-nav-link:not([aria-current]):hover span::after { transform: scaleX(1); }
-}
-
-.command-palette-results { padding-inline: var(--spacing-2); }
+.command-palette-results { padding-inline: var(--spacing-4); }
 .command-palette-option {
   position: relative;
   border-radius: var(--radius-element);
@@ -635,7 +624,6 @@ body {
 }
 .command-palette-option[aria-selected='true']::before { transform: scaleY(1); }
 @media (prefers-reduced-motion: no-preference) {
-  .portfolio-nav-link:not([aria-current]):not(:focus-visible) span::after,
   .command-palette-option[aria-selected='true']::before {
     transition: transform 160ms var(--ease);
   }

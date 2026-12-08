@@ -1,6 +1,6 @@
 import { expect, type Page } from '@playwright/test'
 
-export async function expectSiteFoundation(page: Page, options: { sectionTopPadding?: string; headerPadding?: string; navigationBorder?: string; navigationBackdrop?: string; artworkHero?: boolean } = {}) {
+export async function expectSiteFoundation(page: Page, options: { sectionTopPadding?: string; headerPadding?: string; navigationBorder?: string; artworkHero?: boolean } = {}) {
   await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1)
   await expect(page.locator('html')).toHaveAttribute('data-astryx-theme', 'n3wth')
   const heading = page.locator('.n3wth-site-heading--page').first()
@@ -31,7 +31,7 @@ export async function expectSiteFoundation(page: Page, options: { sectionTopPadd
   await expect(island).toHaveAttribute('data-nosnippet', 'true')
   await expect(island).toHaveCSS('height', '56px')
   await expect(island).toHaveCSS('border-top-width', options.navigationBorder ?? '1px')
-  await expect(island).toHaveCSS('backdrop-filter', options.navigationBackdrop ?? 'none')
+  await expect(island).toHaveCSS('backdrop-filter', 'none')
   await expect(page.locator('.n3wth-site-footer')).toHaveCount(1)
   const toggle = page.locator('.n3wth-site-navigation-toggle')
   if (await toggle.isVisible()) {

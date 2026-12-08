@@ -14,6 +14,9 @@ test('search loads on demand and keeps keyboard focus across reopening', async (
   const input = page.getByRole('combobox')
   await expect(input).toBeFocused()
   expect(chunks).toHaveLength(1)
+  const searchPanel = await page.getByRole('dialog', { name: 'Search n3wth.com' }).boundingBox()
+  expect(searchPanel!.width).toBeLessThanOrEqual(608)
+  expect(searchPanel!.height).toBeLessThanOrEqual(Math.min(576, page.viewportSize()!.height * .65))
   await input.fill('5 Whys')
   await expect(page.getByRole('option', { name: '5 Whys', exact: true })).toBeVisible()
   await page.keyboard.press('Escape')
@@ -685,7 +688,6 @@ test('work uses the shared theme and a usable resume action', async ({ page }, t
     artworkHero: true,
     sectionTopPadding: '0px',
     navigationBorder: page.viewportSize()!.width < 1024 ? '0px' : '1px',
-    navigationBackdrop: page.viewportSize()!.width < 1024 ? 'none' : 'blur(16px)',
   })
   await expect(page.locator('#building')).toHaveCount(0)
   const chapters = await page.locator('.work-chapters').boundingBox()
@@ -764,15 +766,16 @@ test('the top navigation stays visible and receives pointer input during transit
   })
   expect(navigation.reachable).toBe(true)
   expect(navigation.clip).toBe('none')
-  await expect(page.locator('.n3wth-site-navigation-island')).toHaveCSS(
-    'backdrop-filter', page.viewportSize()!.width < 1024 ? 'none' : 'blur(16px)',
-  )
+  await expect(page.locator('.n3wth-site-navigation-island')).toHaveCSS('backdrop-filter', 'none')
   await page.screenshot({ path: testInfo.outputPath('navigation-during-transition.png') })
   if (page.viewportSize()!.width < 1024) {
     await page.getByRole('button', { name: 'Open menu', exact: true }).click()
     await expect(page.locator('#primary-navigation')).toBeVisible()
     await expect(page.locator('html')).toHaveAttribute('data-transition-interrupted', '')
   } else {
+    const destinations = await page.locator('#primary-navigation').boundingBox()
+    const identity = await brand.boundingBox()
+    expect(Math.abs(destinations!.y + destinations!.height / 2 - identity!.y - identity!.height / 2)).toBeLessThan(2)
     await page.locator('#hold-route-transition').evaluate(style => style.remove())
   }
 })
