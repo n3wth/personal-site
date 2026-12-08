@@ -1,7 +1,7 @@
 {
   "id": "G24",
   "contentPath": "apps/portfolio/content/Keep your notes in the repo.md",
-  "contentSha256": "d91d1cf8121082536dc0d691ff68ee39d86efd5cfa7bdd602318c7aa621d4ef8",
+  "contentSha256": "4c23bddf4300ef7d71dd50ce9ea7875b0e3dc5b54384e762534a407934e5f2e7",
   "reviewedAt": "2026-09-18",
   "reviewer": "Author's editorial pass, 2026-09-18: research subagents fetched and quoted each source; every quoted passage was re-fetched independently and matched verbatim before scoring. First-person incident notes; external sources ground the mechanisms named, not the incidents themselves.",
   "decision": "pass",
