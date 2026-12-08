@@ -26,6 +26,10 @@
   text-wrap: balance;
 }
 
+.portfolio-story-hero[data-story='thinking'] .portfolio-story-description {
+  max-inline-size: 64ch;
+}
+
 .portfolio-story-hero > .section-story {
   position: relative;
   inset: auto;

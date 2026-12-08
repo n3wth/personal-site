@@ -153,12 +153,9 @@ test('search preserves Home and End text editing while navigating results', asyn
   await expect(page.getByRole('option').nth(1)).toBeVisible()
   await input.press('ArrowDown')
   await expect(input).toHaveAttribute('aria-activedescendant', 'command-palette-option-1')
-  const selectedStroke = await page.getByRole('option', { selected: true }).evaluate(element => {
-    const style = getComputedStyle(element, '::before')
-    return { width: style.inlineSize, scale: new DOMMatrixReadOnly(style.transform).d, seconds: Number.parseFloat(style.transitionDuration) }
-  })
-  expect(selectedStroke).toMatchObject({ width: '2px', scale: 1 })
-  expect(selectedStroke.seconds).toBeLessThan(0.001)
+  const selected = page.getByRole('option', { selected: true })
+  await expect(selected).not.toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
+  expect(await selected.evaluate(element => getComputedStyle(element, '::before').content)).toBe('none')
   await input.evaluate(el => (el as HTMLInputElement).setSelectionRange(3, 3))
 
   await input.press('Home')
@@ -437,7 +434,7 @@ test('Thinking loads more writing on scroll and restores its collection and filt
 
 test('Thinking garden paths lead to notes, their connections, and filtered writing', async ({ page }, testInfo) => {
   await page.goto('/thinking')
-  const garden = page.getByRole('navigation', { name: 'Explore the knowledge garden' })
+  const garden = page.getByRole('navigation', { name: 'Browse by topic' })
   await garden.scrollIntoViewIfNeeded()
   await page.screenshot({ path: testInfo.outputPath('thinking-garden.png') })
 

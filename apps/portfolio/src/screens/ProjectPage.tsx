@@ -1,8 +1,10 @@
 import { withTheme } from '../components/withTheme'
+import { ArrowRight } from 'lucide-react'
 import { CodeBlock } from '@n3wth/ui'
 import { SiteSection, SiteHeading } from '@n3wth/ui/site'
 import { projects } from '../data/content'
 import { ProjectVisual } from '../components/ProjectVisual'
+import { GlassButton } from '../components/liquid-glass/glass-button'
 
 const details = {
   r3: {
@@ -51,7 +53,9 @@ function ProjectPage({ slug }: { slug: string }) {
           <p className="project-detail-purpose">{detail.question}</p>
           <p className="project-detail-description">{detail.description}</p>
           <div className="project-actions">
-            <a href={detail.docs}>Documentation</a>
+            <GlassButton asChild size="lg" material="tinted" pull={false} icon={<ArrowRight aria-hidden="true" />}>
+              <a href={detail.docs}>Documentation</a>
+            </GlassButton>
             <a href={detail.source} target="_blank" rel="noopener noreferrer">Source</a>
           </div>
         </div>

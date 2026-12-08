@@ -9,7 +9,7 @@ export function Experience() {
       <div className="work-body">
         <ol className="work-chapters">
           {experiences.map((exp) => (
-            <li key={exp.id} id={exp.id} className="work-chapter">
+            <li key={exp.id} id={exp.id} className="work-chapter portfolio-info-card">
               <div className="work-chapter-title">
                 <div>
                   <SiteHeading variant="item" level={2} className="work-company">{exp.company}</SiteHeading>

@@ -43,11 +43,7 @@ export default function Support() {
         </GlassButton>
         <ul className="contact-support-list">
           {projects.map((project) => (
-            <li
-              key={project.name}
-              className="border-t pt-5"
-              style={{ borderColor: 'var(--rail-strong)' }}
-            >
+            <li key={project.name} className="portfolio-info-card">
               <SiteHeading variant="item" level={3}>
                 <a href={project.href} className="link-underline">
                   {project.name}
