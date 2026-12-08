@@ -16,7 +16,8 @@ export default defineConfig({
   expect: { timeout: 10_000 },
   forbidOnly: Boolean(process.env.CI),
   retries: 0,
-  workers: 2,
+  fullyParallel: Boolean(process.env.CI),
+  workers: process.env.CI ? 3 : 2,
   reporter: process.env.CI ? [['list'], ['html', { open: 'never' }]] : 'list',
   use: { browserName: 'chromium', contextOptions: { reducedMotion: 'reduce' }, trace: 'retain-on-failure', screenshot: 'only-on-failure' },
   projects: apps.flatMap(app => [390, 852, 1440].map(width => ({
