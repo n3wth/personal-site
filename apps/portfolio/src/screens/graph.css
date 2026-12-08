@@ -1,9 +1,70 @@
-.site-graph-frame {
-  height: min(72vh, 45rem);
-  border: 1px solid var(--color-border);
+/* The graph fills the first viewport edge to edge, under the transparent header. */
+.site-graph-stage {
+  position: relative;
+  isolation: isolate;
+  width: 100vw;
+  height: 100svh;
+  min-height: 30rem;
+  margin-inline: calc(50% - 50vw);
+  margin-block-start: -96px;
+  background-color: var(--bg);
+}
+.site-graph-canvas {
+  position: absolute;
+  inset: 0;
+}
+/* The graph library styles itself inline. The stage is square and flat, and the page supplies the controls. */
+.site-graph-canvas > div {
+  border-radius: 0 !important;
+}
+.site-graph-canvas * {
+  box-shadow: none !important;
+}
+.site-graph-canvas [role='region'] > div[style*='z-index: 20'] {
+  display: none !important;
 }
 
-/* The graph library sets shadows inline on its controls. The site is flat. */
-.site-graph-frame * {
-  box-shadow: none !important;
+.site-graph-overlay {
+  --site-graph-gutter: max(var(--gutter), calc((100vw - var(--frame-max)) / 2 + var(--gutter)));
+  position: absolute;
+  inset-inline: var(--site-graph-gutter);
+  inset-block-end: clamp(var(--spacing-4), 5svh, var(--spacing-10));
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap-reverse;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--spacing-4);
+  pointer-events: none;
+}
+.site-graph-overlay > * {
+  pointer-events: auto;
+}
+.site-graph-intro {
+  position: relative;
+  max-inline-size: min(100%, 26rem);
+  padding: var(--spacing-5) var(--spacing-6);
+  border-radius: 24px;
+  background: var(--portfolio-glass-panel);
+  outline: 1px solid var(--rail);
+  outline-offset: -1px;
+}
+.site-graph-intro > :not(canvas) {
+  position: relative;
+}
+.site-graph-intro h1 {
+  font-size: var(--font-size-2xl);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -.03em;
+}
+.site-graph-intro p {
+  margin-block-start: var(--spacing-2);
+  color: var(--ink-dim);
+  font-size: var(--font-size-sm);
+  text-wrap: balance;
+}
+.site-graph-controls {
+  display: flex;
+  gap: var(--spacing-2);
 }

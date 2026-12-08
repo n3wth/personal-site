@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { MemoryGraph, graphPageToDocuments, type GraphApiDocument, type GraphPage, type GraphThemeColors } from '@supermemory/memory-graph'
-import { PageHeader, SiteContainer } from '@n3wth/ui/site'
+import { Minus, Plus } from 'lucide-react'
+import { GlassButton } from '../components/liquid-glass/glass-button'
+import { GlassLayer } from '../components/liquid-glass/glass-layer'
 import { withTheme } from '../components/withTheme'
 import './graph.css'
 
@@ -82,13 +84,12 @@ function SiteGraph() {
       .catch(setError)
   }, [])
 
+  // The library's own controls are hidden. These buttons send the keys it listens for.
+  const press = (key: string) => () => window.dispatchEvent(new KeyboardEvent('keydown', { key }))
+
   return (
-    <SiteContainer>
-      <PageHeader
-        title="Site graph"
-        description="A map of pages on this site and the facts each one states. Select a page to open it."
-      />
-      <div className="site-graph-frame">
+    <section className="site-graph-stage" aria-labelledby="site-graph-title">
+      <div className="site-graph-canvas">
         {(graph || error) && (
           <MemoryGraph
             documents={graph?.documents}
@@ -104,7 +105,20 @@ function SiteGraph() {
           />
         )}
       </div>
-    </SiteContainer>
+      <div className="site-graph-overlay">
+        <div className="site-graph-intro" data-glass-host="">
+          <GlassLayer material="clear" tint={0.3} blur={10} swell={false}
+            optics={{ rimShine: 0, rim: 0, inner: 0, bendMode: 'bezel', cursorLight: false }} />
+          <h1 id="site-graph-title">Site graph</h1>
+          <p>A map of pages on this site and the facts each one states. Select a page to open it.</p>
+        </div>
+        <div className="site-graph-controls">
+          <GlassButton material="tinted" pull={false} onClick={press('z')}>Fit</GlassButton>
+          <GlassButton material="tinted" pull={false} aria-label="Zoom out" onClick={press('-')} icon={<Minus aria-hidden="true" />} />
+          <GlassButton material="tinted" pull={false} aria-label="Zoom in" onClick={press('+')} icon={<Plus aria-hidden="true" />} />
+        </div>
+      </div>
+    </section>
   )
 }
 
