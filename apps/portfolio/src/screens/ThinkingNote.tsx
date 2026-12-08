@@ -32,7 +32,7 @@ function ThinkingNote({ note }: { note: Note }) {
     <article className={`site-content-gutter thinking-note thinking-reading-page${showRail ? ' thinking-note-long' : ''}`}>
       <div className="thinking-note-intro">
         <header>
-          {note.cover && <img className="note-cover" src={note.cover.src} alt={note.cover.alt} width={note.cover.width} height={note.cover.height} decoding="async" fetchPriority="high" />}
+          {note.cover && <img className="note-cover bleed" src={note.cover.src} alt={note.cover.alt} width={note.cover.width} height={note.cover.height} decoding="async" fetchPriority="high" />}
           <SiteHeading variant="page" level={1}>{note.title}</SiteHeading>
           {note.description && <SiteText className="thinking-note-deck">{note.description}</SiteText>}
         </header>
@@ -43,8 +43,7 @@ function ThinkingNote({ note }: { note: Note }) {
             <span className="thinking-note-stage">{note.stage}</span>
           </p>
           {note.tags.length > 0 && <nav aria-label="Note topics" className="thinking-note-topics">
-            <span aria-hidden="true">Topics</span>
-            {note.tags.map(tag => <a key={tag} href={`/thinking?topic=${encodeURIComponent(tag)}#notes`}>{tag}</a>)}
+            {note.tags.map(tag => <a key={tag} href={`/thinking?topic=${encodeURIComponent(tag)}#notes`}>#{tag.replace(/\s+/g, '-')}</a>)}
           </nav>}
         </div>
       </div>

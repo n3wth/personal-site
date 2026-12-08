@@ -1,7 +1,7 @@
 .thinking-note.thinking-reading-page { max-width: 54rem; padding-block-start: clamp(1.75rem, 3.5vw, 3.25rem); }
 .thinking-note:has(.note-cover) { padding-block-start: clamp(1rem, 2.5vw, 2.25rem); }
 .thinking-note-intro { max-width: 62rem; margin-inline: auto; text-align: center; }
-.thinking-note-intro .note-cover { display: block; width: 100%; height: auto; margin-block-end: clamp(.75rem, 2vw, 1.5rem); }
+.thinking-note-intro .note-cover { display: block; max-width: none; height: clamp(8rem, 28vw, 26rem); object-fit: cover; margin-block-end: clamp(.75rem, 2vw, 1.5rem); }
 .thinking-note-intro h1 {
   font-size: clamp(var(--font-size-2xl), 4vw, var(--font-size-4xl));
   line-height: 1.12;
@@ -30,8 +30,8 @@
 .thinking-note-meta > * + *::before { content: '·' / ''; margin-inline-end: .65rem; }
 .thinking-note-stage { text-transform: capitalize; }
 .thinking-note-topics { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; column-gap: .75rem; }
-.thinking-note-topics > span { color: var(--ink-dim); }
-.thinking-note-topics a { display: inline-flex; min-height: 44px; align-items: center; text-decoration: underline; text-underline-offset: .2em; }
+.thinking-note-topics a { display: inline-flex; min-height: 44px; align-items: center; color: var(--ink-dim); font: inherit; text-decoration: none; }
+.thinking-note-topics a:is(:hover, :focus-visible) { color: var(--ink); }
 @media (min-width: 46rem) {
   .thinking-note-topics { position: relative; padding-inline-start: 1.25rem; }
   .thinking-note-topics::before { content: ''; position: absolute; inset-inline-start: 0; height: 1rem; border-inline-start: 1px solid var(--color-border); }
@@ -123,9 +123,9 @@
 .thinking-note-prose figure { margin: 2rem 0; }
 .thinking-note-prose figure a { display: block; }
 .thinking-note-prose figure img { display: block; }
-.thinking-note-prose .research-figure img { width: 100%; }
+.thinking-note-prose .research-figure img { width: 100%; border-radius: var(--radius-element); }
 .thinking-note-prose figcaption { margin-block-start: .75rem; color: var(--ink-dim); font-size: var(--font-size-sm); }
-.thinking-note-prose .note-bar-chart { padding: clamp(1rem, 3vw, 1.5rem); background: var(--color-background-muted); }
+.thinking-note-prose .note-bar-chart { padding: clamp(1rem, 3vw, 1.5rem); background: var(--color-background-muted); border-radius: var(--radius-element); }
 .note-bar-chart figcaption:first-child { margin-block: 0 1.25rem; }
 .note-bar-chart dl { display: grid; gap: 1rem; margin: 0; }
 .note-bar-chart dt { margin-block-end: .25rem; font-weight: 600; }
@@ -154,6 +154,7 @@
 .grader-flow-checks > div {
   background: var(--color-background-muted);
   padding: 1rem 1.25rem;
+  border-radius: var(--radius-element);
 }
 .grader-flow-input { text-align: center; font-weight: 600; }
 .grader-flow-checks {
