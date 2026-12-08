@@ -306,12 +306,8 @@ test('section artwork fills the opening before the visible title and actions', a
     const navigation = await page.locator('.n3wth-site-navigation-island').boundingBox()
     expect(stage!.y).toBeGreaterThanOrEqual(navigation!.y + navigation!.height)
     expect(stage!.width).toBeGreaterThanOrEqual(page.viewportSize()!.width - 1)
-    if (route === '/work') {
-      await expect(heading).toBeInViewport({ ratio: 1 })
-      await expect(artwork.locator('[data-story-surface]').first()).not.toHaveCSS('fill', 'none')
-    } else {
-      expect(stage!.y + stage!.height).toBeGreaterThanOrEqual(page.viewportSize()!.height - 1)
-    }
+    expect(stage!.y + stage!.height).toBeGreaterThanOrEqual(page.viewportSize()!.height - 1)
+    if (route === '/work') await expect(artwork.locator('[data-story-surface]').first()).not.toHaveCSS('fill', 'none')
     expect((await heading.boundingBox())!.y).toBeGreaterThanOrEqual(stage!.y + stage!.height)
     expect(await hero.evaluate(element => element.getAnimations({ subtree: true }).filter(animation => animation.playState === 'running').length)).toBe(0)
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
