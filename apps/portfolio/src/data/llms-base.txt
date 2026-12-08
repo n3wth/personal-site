@@ -9,10 +9,11 @@
 - [Projects](https://n3wth.com/projects): Independent agent tools, prototypes, and shared UI foundations, with project explanations and documentation.
 - [After dark](https://n3wth.com/art): Light installations. THEM — Lighting and Circle of Light ring. Design: Simón Malvaez. Fabrication: Brenden Blaine Darby. Fractured Atlas. Black Rock City, Nevada, 2022. Pink Triangle — Project coordination as part of Illuminate on Patrick Carney’s Pride memorial. Twin Peaks, San Francisco, 2022. Circle of Light — World AIDS Day memorial for the National AIDS Memorial. AIDS Memorial Grove, San Francisco, 2021.
 - [Thinking](https://n3wth.com/thinking): Positions on production AI and agents as an org-design problem, with interactive AI-safety trade-off walkthroughs.
+- [Digest](https://n3wth.com/digest): A weekly roundup of posts on X.
 - [Library](https://n3wth.com/library): The installable pieces — the essay kit, the @n3wth/ui component library, and the garden's structure, each with getting-started instructions.
 - [Contact](https://n3wth.com/contact): hey@n3wth.com — product, AI safety, LED art, or coffee in San Francisco.
 - [Support](https://n3wth.com/support): support@n3wth.com — one inbox for every n3wth project.
-- [RSS feed](https://n3wth.com/feed.xml): New thinking pieces.
+- [RSS feed](https://n3wth.com/feed.xml): New thinking pieces and weekly digests.
 
 ## Projects and tools
 

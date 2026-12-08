@@ -72,6 +72,9 @@ Positions on production AI and agents as an org-design problem, with interactive
 - **Working notes: 2026** (/thinking/2026-goals): Four generic goal categories, one review cadence each.
 - **The PDF gotcha that cost an afternoon** (/thinking/pdf-charspace): A hairline rule in a table looked wrong by 10 to 25 points.
 
+#### Digest (https://n3wth.com/digest)
+A weekly roundup of posts on X. Each issue is one week, listed newest first.
+
 #### Library (https://n3wth.com/library)
 Installable pieces from across the n3wth properties:
 - The essay kit behind the Thinking pieces

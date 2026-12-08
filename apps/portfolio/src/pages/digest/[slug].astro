@@ -1,0 +1,25 @@
+---
+import { readFile } from 'node:fs/promises'
+import Layout from '../../layouts/SiteLayout.astro'
+import Issue from '../../screens/DigestIssue'
+import digestIndex from '../../data/digest-index.json'
+import type { DigestIssue as DigestIssueData, DigestMeta } from '../../lib/digest'
+
+export async function getStaticPaths() {
+  const issues = digestIndex as DigestMeta[]
+  return Promise.all(issues.map(async issue => ({
+    params: { slug: issue.slug },
+    props: { issue: JSON.parse(await readFile(`public/digest/${issue.slug}.json`, 'utf8')) as DigestIssueData },
+  })))
+}
+
+const { issue } = Astro.props
+---
+<Layout
+  path={`digest/${issue.slug}`}
+  title={`${issue.title} — Oliver Newth`}
+  description={issue.excerpt}
+  publishedTime={issue.date}
+>
+  <Issue issue={issue} />
+</Layout>

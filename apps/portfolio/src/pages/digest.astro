@@ -1,0 +1,13 @@
+---
+import Layout from '../layouts/SiteLayout.astro'
+import Index from '../screens/DigestIndex'
+import routes from '../data/routes.json'
+import digestIndex from '../data/digest-index.json'
+import type { DigestMeta } from '../lib/digest'
+
+const meta = routes.find(route => route.path === 'digest')!
+const issues = digestIndex as DigestMeta[]
+---
+<Layout {...meta}>
+  <Index issues={issues} />
+</Layout>

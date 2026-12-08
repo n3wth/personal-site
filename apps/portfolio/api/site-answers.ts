@@ -1,5 +1,7 @@
 import writing from '../src/data/writing-index.json'
 import articleMeta from '../src/data/article-index.json'
+import digestIndex from '../src/data/digest-index.json'
+import type { DigestMeta } from '../src/lib/digest'
 import pieceSummaries from '../src/data/piece-summaries.json'
 import { experiences, installations, navigation, projects, siteConfig } from '../src/data/content'
 import type { ShipReviewEnv } from './ship-review'
@@ -18,6 +20,8 @@ const terms = (text: string) => (text.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? 
 const sourceText = new Map<string, Source>([
   ...navigation.map(page => [page.href, { title: page.name, href: page.href, text: page.description }] as const),
   ...writing.map(note => [note.href, { title: note.title, href: note.href, text: [note.description, ...note.tags].join(' '), note: note.slug }] as const),
+  ['/digest', { title: 'Digest', href: '/digest', text: 'A weekly roundup of posts on X.' }],
+  ...(digestIndex as DigestMeta[]).map(issue => [issue.href, { title: issue.title, href: issue.href, text: [issue.excerpt, ...issue.tags].join(' ') }] as const),
   ...articleMeta.map(article => {
     const href = `/thinking/${article.id}`
     const summary = (pieceSummaries as Record<string, string>)[article.id] ?? ''

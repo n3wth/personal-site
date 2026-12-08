@@ -7,6 +7,7 @@ import { answerLinkHref } from '../lib/answerLinks'
 import { track } from '../lib/analytics'
 import type { HighlightRange, ResultGroup, SearchItem } from '../lib/search'
 import articleMeta from '../data/article-index.json'
+import digestMeta from '../data/digest-index.json'
 import gardenSearch from '../data/garden-search.json'
 import { ecosystem, kitPrimitives, uiTiers, uiHooks } from '../data/library'
 import { navigation, projects } from '../data/content'
@@ -62,7 +63,23 @@ const PAGES: SearchItem[] = [
     href: '/support',
     group: 'Pages',
   },
+  {
+    id: 'page-digest',
+    title: 'Digest',
+    subtitle: 'A weekly roundup of posts on X',
+    href: '/digest',
+    group: 'Pages',
+  },
 ]
+
+const DIGESTS: SearchItem[] = (digestMeta as Array<{ slug: string; title: string; excerpt: string; tags: string[] }>).map(issue => ({
+  id: `digest-${issue.slug}`,
+  title: issue.title,
+  subtitle: issue.excerpt,
+  tags: issue.tags,
+  href: `/digest/${issue.slug}`,
+  group: 'Pages' as const,
+}))
 
 const THINKING: SearchItem[] = articleMeta.map(meta => ({
   id: `thinking-${meta.id}`,
@@ -158,7 +175,7 @@ const ELSEWHERE: SearchItem[] = [
 ]
 
 const STATIC_ITEMS: SearchItem[] = [
-  ...PAGES, ...PROJECTS,
+  ...PAGES, ...DIGESTS, ...PROJECTS,
   ...THINKING, ...KIT, ...UI, ...HOOKS, ...GARDEN, ...ELSEWHERE,
 ]
 
