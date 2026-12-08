@@ -82,11 +82,22 @@ function WorkCredit({ inst }: { inst: Installation }) {
 export function Creative() {
   return (
     <section aria-label="Art" className="art-exhibition">
-      <SectionHeader as="h1" story="art" title={sections.art.name} lede={sections.art.description} />
+      <SectionHeader story="art" title={sections.art.name} description={sections.art.description}>
+        <a className="art-exhibition-link link-underline" href={`#${opener.id}`}>See {opener.title}</a>
+      </SectionHeader>
       <figure id={opener.id} className="art-opening m-0">
         <div className="art-opening-scene">
           <div className="art-opening-image">
-            <img src={opener.image} alt={opener.imageAlt} loading="eager" fetchPriority="high" decoding="async" />
+            <img
+              src={opener.image}
+              srcSet={`${opener.image.replace('.webp', '-800.webp')} 800w, ${opener.image.replace('.webp', '-1200.webp')} 1200w, ${opener.image} 2000w`}
+              sizes="(max-width: 767px) max(100vw, 91svh), max(100vw, 114svh)"
+              width={2000}
+              height={1500}
+              alt={opener.imageAlt}
+              loading="lazy"
+              decoding="async"
+            />
           </div>
         </div>
         <figcaption className={railClass}>
@@ -99,6 +110,10 @@ export function Creative() {
             <div className="art-work-image">
               <img
                 src={inst.image}
+                srcSet={[640, 960, 1280].map(width => (
+                  `${inst.image.replace('.webp', `-${width}.webp`)} ${width}w`
+                )).concat(`${inst.image} 2000w`).join(', ')}
+                sizes="(max-width: 767px) 100vw, max(100vw, 854px, 152svh)"
                 alt={inst.imageAlt}
                 loading="lazy"
                 decoding="async"

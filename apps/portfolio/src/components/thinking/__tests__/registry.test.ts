@@ -9,7 +9,12 @@ import articleMeta from '../../../data/article-index.json'
    here so it fails before the prerendered HTML ships. */
 describe('thinking piece metadata', () => {
   it('keeps the lightweight index identical to the published article metadata', () => {
-    expect(articleMeta).toEqual(registeredPieces.map(({ meta: { id, title, dek, date } }) => ({ id, title, dek, date })))
+    expect(articleMeta).toEqual(registeredPieces.map(({ meta }) => meta))
+    for (const { Body, meta } of registeredPieces) {
+      expect(Body, `${meta.id} body`).toBeDefined()
+      expect(['position', 'system']).toContain(meta.group)
+      if (meta.tier !== undefined) expect(meta.tier).toBe('note')
+    }
   })
 
   it('registers at least one piece', () => {

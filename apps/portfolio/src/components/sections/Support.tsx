@@ -60,7 +60,7 @@ export default function Support() {
               </p>
               <a
                 href={`mailto:${project.contact}`}
-                className="mono link-underline mt-4 inline-block py-3"
+                className="link-underline mt-2 inline-block py-3 text-sm"
                 style={{ color: 'var(--ink-dim)' }}
                 onClick={() => track('support_contact_clicked', { project: project.name, channel: 'email' })}
               >

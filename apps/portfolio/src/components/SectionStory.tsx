@@ -8,14 +8,15 @@ const PulseTuner = import.meta.env.DEV ? lazy(() => import('./PulseTuner')) : nu
 
 export type SectionStoryKind = 'work' | 'art' | 'thinking' | 'projects' | 'library' | 'contact'
 
+const STORY_COLORS = ['cyan', 'green', 'yellow', 'red'] as const
+
 function StoryPulse({ d, seed }: { d: string; seed: number }) {
   const id = useId()
-  const colors = ['cyan', 'green', 'yellow', 'red']
   return <>
     <defs>
       <linearGradient id={id} x1="0" y1="1" x2="1" y2="0">
-        <stop offset="0" stopColor={`var(--story-color-${colors[seed % 4]})`} />
-        <stop offset="1" stopColor={`var(--story-color-${colors[(seed + 1) % 4]})`} />
+        <stop offset="0" stopColor={`var(--story-color-${STORY_COLORS[seed % 4]})`} />
+        <stop offset="1" stopColor={`var(--story-color-${STORY_COLORS[(seed + 1) % 4]})`} />
       </linearGradient>
     </defs>
     <path className="section-story__pulse" d={d} pathLength="1" stroke={`url(#${id})`} style={{
@@ -32,7 +33,11 @@ function WorkStory() {
   return <>
     {Array.from({ length: 7 }, (_, i) => <LitStoryLine key={i} seed={i + 10}
       d={`M -2400 ${170 + i * 28} H -100 C 280 ${170 + i * 28}, 480 ${475 + i * 20}, 790 ${370 + i * 20} S 1150 ${180 + i * 28}, 1500 ${220 + i * 28} S 2500 ${300 + i * 28}, 3600 ${220 + i * 28}`} />)}
-    {Array.from({ length: 5 }, (_, i) => <g key={i} data-story-light={i * 2} className="section-story__plane" style={phase(i)}>
+    {Array.from({ length: 5 }, (_, i) => <g key={i} data-story-light={i * 2} className="section-story__plane" style={{
+      ...phase(i),
+      '--story-surface': `color-mix(in srgb, color-mix(in srgb, var(--story-cool), var(--story-warm) ${i * 11}%), transparent 72%)`,
+      '--story-surface-opacity': 1,
+    } as CSSProperties}>
       <LitStoryLine seed={i + 3} surface d={`M ${690 + i * 40} ${580 - i * 10} V ${190 + i * 24} L ${950 + i * 32} ${105 + i * 26} V ${480 + i * 8} Z`} />
     </g>)}
   </>
@@ -47,6 +52,7 @@ function artFrame(i: number) {
 }
 
 function ArtStory() {
+  const opening = useId()
   return <>
     <g stroke="none" fillRule="evenodd">
       {Array.from({ length: 8 }, (_, i) => <path key={i} data-story-wall={i} d={`${artFrame(i).loop} ${artFrame(i + 1).loop}`} style={{ opacity: 0 }} />)}
@@ -69,6 +75,17 @@ function ArtStory() {
         </g>
       })}
     </g>
+    <defs>
+      <linearGradient id={`${opening}-fade`}>
+        <stop offset="0" stopColor="white" stopOpacity="0" />
+        <stop offset=".6" stopColor="white" />
+        <stop offset="1" stopColor="white" stopOpacity="0" />
+      </linearGradient>
+      <mask id={opening} maskUnits="userSpaceOnUse" x={560} y={0} width={480} height={575}>
+        <rect className="section-story__art-opening-mask" x={410} width={165} height={575} stroke="none" fill={`url(#${opening}-fade)`} />
+      </mask>
+    </defs>
+    <path data-story-decoration="" className="section-story__art-opening" d={artFrame(0).arch} mask={`url(#${opening})`} />
   </>
 }
 
@@ -138,12 +155,11 @@ function LibraryStory() {
 
 function ContactStory() {
   const spectrum = useId()
-  const colors = ['cyan', 'green', 'yellow', 'red']
   return <>
     <defs>
-      {colors.map((color, i) => <linearGradient key={color} id={`${spectrum}-${i}`} gradientUnits="userSpaceOnUse" x1="924" y1="350" x2="660" y2="100">
+      {STORY_COLORS.map((color, i) => <linearGradient key={color} id={`${spectrum}-${i}`} gradientUnits="userSpaceOnUse" x1="924" y1="350" x2="660" y2="100">
         <stop offset="0" stopColor={`var(--story-color-${color})`} />
-        <stop offset="1" stopColor={`var(--story-color-${colors[(i + 1) % colors.length]})`} />
+        <stop offset="1" stopColor={`var(--story-color-${STORY_COLORS[(i + 1) % STORY_COLORS.length]})`} />
       </linearGradient>)}
     </defs>
     {[0, 180].map((rotation, side) => <g key={rotation} data-story-side={side} transform={`rotate(${rotation} 924 350)`}>
@@ -153,7 +169,7 @@ function ContactStory() {
             : `M 924 350 C ${730 + i * 12} ${410 - i * 10}, ${540 + i * 15} ${210 + i * 6}, ${660 + i * 12} ${100 + i * 15} C ${780 + i * 8} ${-10 + i * 21}, ${1010 - i * 7} ${120 + i * 10}, 924 350`
           return <g key={i} data-story-light={Math.round(i / 10 * 8)}>
             <path d={d} />
-              <path className="section-story__contact-spectrum" d={d} pathLength="1" stroke={`url(#${spectrum}-${(i * 3 + side) % colors.length})`} style={{
+              <path className="section-story__contact-spectrum" d={d} pathLength="1" stroke={`url(#${spectrum}-${(i * 3 + side) % STORY_COLORS.length})`} style={{
                 '--pulse-length': .06 + (i % 5) * .018,
               } as CSSProperties} />
           </g>

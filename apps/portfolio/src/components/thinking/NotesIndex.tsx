@@ -1,4 +1,6 @@
 import { useEffect, useRef, useSyncExternalStore } from 'react'
+import { withTheme } from '../withTheme'
+import { shipReviewPath } from '../../lib/shipReview'
 import { useHydrated, useQueryString } from '../../lib/navigation'
 import { Icon, Selector, TextInput } from '@n3wth/ui/primitives'
 import articleMeta from '../../data/article-index.json'
@@ -36,6 +38,7 @@ function WritingDate({ value, label }: { value?: string; label: string }) {
 export function NotesIndex() {
   const ready = useHydrated()
   const [params, navigate] = useQueryString()
+  const searchRef = useRef<HTMLDivElement>(null)
   const loadMoreRef = useRef<HTMLDivElement>(null)
   const query = params.get('q') ?? ''
   const topic = params.get('topic') ?? ''
@@ -75,6 +78,7 @@ export function NotesIndex() {
     return `/thinking${next.size ? `?${next}` : ''}#notes`
   }
   const update = (changes: Record<string, string>, replace = false) => navigate(href(changes), { replace })
+  const clearFilters = <a href={href({ q: '', kind: '', topic: '' })} data-clear-filters>Clear filters</a>
 
   return (
     <section id="notes" aria-label="Writing collection" onClick={event => {
@@ -84,8 +88,13 @@ export function NotesIndex() {
       if (url.origin !== window.location.origin || url.pathname !== '/thinking') return
       event.preventDefault()
       navigate(link.href)
+      if (link.hasAttribute('data-clear-filters')) searchRef.current?.querySelector('input')?.focus({ preventScroll: true })
     }} className="site-content-gutter writing-index">
-      <div className="writing-search">
+      <p className="writing-tool">
+        <a href={shipReviewPath}>Before You Ship</a>
+        <span>Get an acceptance test for an AI feature.</span>
+      </p>
+      <div className="writing-search" ref={searchRef}>
         <TextInput className="writing-control" label="Search writing" isDisabled={!ready} isLabelHidden placeholder="Search writing" size="lg" width="100%" startIcon={<Icon icon="search" size="sm" color="secondary" />} value={query} onChange={value => update({ q: value }, true)} />
       </div>
       <div className="writing-toolbar" id="writing-results">
@@ -102,9 +111,9 @@ export function NotesIndex() {
         <p role="status">{visible.length} {visible.length === 1 ? 'result' : 'results'}</p>
         <div className="writing-sort"><Selector className="writing-control" label="Sort writing" isDisabled={!ready} isLabelHidden size="lg" width="100%" options={[{ value: 'newest', label: 'Newest first' }, { value: 'title', label: 'Title A–Z' }]} value={sort} onChange={value => update({ sort: value === 'newest' ? '' : value })} /></div>
       </div>
-      {isFiltered && <div className="writing-filter-summary">
+      {isFiltered && visible.length > 0 && <div className="writing-filter-summary">
         <span>{[kind === 'articles' ? 'Articles' : kind === 'notes' ? 'Notes' : '', topic && topic !== 'articles' ? topicLabel(topic) : '', query ? `“${query}”` : ''].filter(Boolean).join(' / ')}</span>
-        <a href="/thinking#notes">Clear filters</a>
+        {clearFilters}
       </div>}
       <ul className="writing-results">
         {visible.slice(0, shown).map(entry => <li key={entry.href}>
@@ -115,10 +124,21 @@ export function NotesIndex() {
           </div>
         </li>)}
       </ul>
-      {visible.length === 0 && <div className="writing-empty"><p>No writing matches these filters.</p><p>Try a broader search, choose another topic, or <a href="/thinking#notes">browse all writing</a>.</p></div>}
+      {visible.length === 0 && <div className="writing-empty">
+        <h2>No matching writing</h2>
+        <p>Try a shorter search or a different topic.</p>
+        {clearFilters}
+      </div>}
       {page < pageCount && <div ref={loadMoreRef} className="writing-load-more">
         <a href={href({ page: String(page + 1) }).replace('#notes', '')}>Load more</a>
       </div>}
     </section>
   )
+}
+
+const ThemedIndex = withTheme(NotesIndex)
+
+export default function WritingIndex() {
+  // Astro observes the island's direct children, and the theme provider uses display: contents.
+  return <div><ThemedIndex /></div>
 }

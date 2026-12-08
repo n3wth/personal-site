@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { KeyboardEvent as ReactKeyboardEvent, MouseEvent as ReactMouseEvent, ReactElement } from 'react'
-import { Search, X, RotateCcw } from 'lucide-react'
+import { ArrowUpRight, Search, X, RotateCcw } from 'lucide-react'
 import { highlightRanges, searchItems } from '../lib/search'
+import { shipReviewPath } from '../lib/shipReview'
 import { answerLinkHref } from '../lib/answerLinks'
 import { track } from '../lib/analytics'
 import type { HighlightRange, ResultGroup, SearchItem } from '../lib/search'
@@ -9,6 +10,7 @@ import articleMeta from '../data/article-index.json'
 import gardenSearch from '../data/garden-search.json'
 import { ecosystem, kitPrimitives, uiTiers, uiHooks } from '../data/library'
 import { navigation, projects } from '../data/content'
+import { GlassLayer } from './liquid-glass/glass-layer'
 
 /** Minimum query length for automatic AI search. */
 const AI_MIN_CHARS = 2
@@ -30,7 +32,7 @@ const AI_MIN_CHARS = 2
  */
 
 /** How many results are drawn at once. The true match count is still shown. */
-const MAX_RESULTS = 40
+const MAX_RESULTS = 20
 
 /* Mirrors the route table in src/main.tsx minus the utility routes
    (/error, /login, /logout, 404), which nobody searches for.
@@ -46,6 +48,13 @@ const PAGES: SearchItem[] = [
   ...navigation.map(({ name, href, description }) => ({
     id: `page-${href.slice(1)}`, title: name, subtitle: description, href, group: 'Pages' as const,
   })),
+  {
+    id: 'page-before-you-ship',
+    title: 'Before You Ship',
+    subtitle: 'Review an AI feature and generate an acceptance test',
+    href: shipReviewPath,
+    group: 'Pages',
+  },
   {
     id: 'page-support',
     title: 'Support',
@@ -156,12 +165,8 @@ const STATIC_ITEMS: SearchItem[] = [
 /** The answer service says this, exactly, when retrieval has nothing to add. */
 const NO_ANSWER = 'No relevant information found.'
 
-/**
- * A local hit is already on screen. Hide the abstain sentence, including the
- * tokens streamed before it finishes, so the two never contradict.
- */
-function answerContradicts(text: string, hasMatches: boolean): boolean {
-  if (!hasMatches) return false
+/** Keep an abstention out of the answer pane, including partial streamed text. */
+function answerAbstains(text: string): boolean {
   const value = text.trim()
   if (value.length === 0) return false
   return NO_ANSWER.startsWith(value) || value.startsWith(NO_ANSWER)
@@ -531,7 +536,21 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
       return
     }
 
-    if (event.target !== inputRef.current || flat.length === 0) return
+    const input = inputRef.current
+    if (!input || event.target !== input) return
+
+    // Keep macOS Home and End in the field when the page underneath can scroll.
+    if ((event.key === 'Home' || event.key === 'End') && !event.metaKey && !event.ctrlKey && !event.altKey) {
+      event.preventDefault()
+      const edge = event.key === 'Home' ? 0 : input.value.length
+      const anchor = event.shiftKey
+        ? (input.selectionDirection === 'backward' ? input.selectionEnd : input.selectionStart) ?? edge
+        : edge
+      input.setSelectionRange(Math.min(anchor, edge), Math.max(anchor, edge), edge < anchor ? 'backward' : 'forward')
+      return
+    }
+
+    if (flat.length === 0) return
 
     if (event.key === 'ArrowDown') {
       event.preventDefault()
@@ -539,12 +558,6 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
     } else if (event.key === 'ArrowUp') {
       event.preventDefault()
       setActiveIndex((index) => (index - 1 + flat.length) % flat.length)
-    } else if (event.key === 'Home') {
-      event.preventDefault()
-      setActiveIndex(0)
-    } else if (event.key === 'End') {
-      event.preventDefault()
-      setActiveIndex(flat.length - 1)
     } else if (event.key === 'Enter') {
       event.preventDefault()
       const item = flat[safeIndex]
@@ -561,16 +574,23 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
   }
 
   if (!open) return null
+  const showAnswer = trimmed.length >= AI_MIN_CHARS && (
+    askState === 'loading' || askState === 'error' ||
+    (askState === 'answered' && answerText.length > 0 && !answerAbstains(answerText))
+  )
+  const split = showAnswer && flat.length > 0
+  const searchingWithoutMatches = flat.length === 0 && showAnswer && askState !== 'error'
 
   return (
     <div className="fixed inset-0 z-[80]">
       <div
         aria-hidden="true"
+        data-glass-skip
         onClick={onClose}
         className="absolute inset-0"
         style={{
           background: 'var(--bg)',
-          opacity: entered ? 0.82 : 0,
+          opacity: entered ? 0.58 : 0,
           transition: 'opacity 180ms var(--ease)',
         }}
       />
@@ -580,8 +600,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
            to the full column height, so a single result would sit at the top
            of an otherwise empty 700px box. It hugs its content and caps at
            maxHeight instead. */
-        className="absolute inset-0 flex items-start justify-center overflow-hidden px-3 sm:px-4"
-        style={{ paddingTop: '14vh', paddingBottom: '6vh' }}
+        className="command-palette-position absolute inset-0 flex items-start justify-center overflow-hidden px-3 sm:px-4"
         /* This wrapper sits above the backdrop, so clicks in the space
            around the panel land here — treat them as clicks off. */
         onClick={(event) => {
@@ -591,17 +610,15 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
         <div
           ref={panelRef}
           id="command-palette"
+          data-glass-host=""
+          data-split={split ? '' : undefined}
           role="dialog"
           aria-modal="true"
           aria-label="Search n3wth.com"
           onKeyDown={onPanelKeyDown}
-          className="flex w-full flex-col overflow-hidden"
+          className="command-palette-panel flex w-full flex-col overflow-hidden"
           style={{
-            maxWidth: '640px',
-            maxHeight: '100%',
-            background: 'var(--bg-raise)',
-            border: '1px solid var(--rail)',
-            borderRadius: '16px',
+            borderRadius: '24px',
             opacity: entered ? 1 : 0,
             transform: reduceMotion || entered ? 'none' : 'translateY(-8px)',
             transition: reduceMotion
@@ -609,6 +626,8 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
               : 'opacity 180ms var(--ease), transform 180ms var(--ease)',
           }}
         >
+          <GlassLayer material="clear" tint={0.56} blur={14} swell={false}
+            optics={{ rimShine: 0.2, rim: 0.55, inner: 0.45, bendMode: 'bezel', cursorLight: false }} />
           {/* Input row */}
           <div
             className="flex shrink-0 items-center gap-3 px-4"
@@ -629,10 +648,19 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
               autoComplete="off"
               autoCorrect="off"
               spellCheck={false}
-              placeholder="Search"
-              className="command-palette-input min-w-0 flex-1 bg-transparent font-sans text-sm outline-none placeholder:text-[color:var(--ink-dim)]"
+              placeholder="Search pages, projects and writing"
+              className="command-palette-input min-w-0 flex-1 bg-transparent font-sans outline-none placeholder:text-[color:var(--ink-dim)]"
               style={{ color: 'var(--ink)', height: '52px' }}
             />
+            {query && <button
+              type="button"
+              className="command-palette-clear"
+              onClick={() => {
+                setQuery('')
+                inputRef.current?.focus()
+              }}
+              aria-label="Clear search"
+            >Clear</button>}
             <button
               type="button"
               onClick={onClose}
@@ -646,23 +674,26 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
 
           <p role="status" aria-live="polite" className="sr-only">
             {flat.length === 0
-              ? (askState === 'loading' || askState === 'answered' ? '' : 'No results')
+              ? (searchingWithoutMatches ? '' : 'No results')
               : `${matches.length} result${matches.length === 1 ? '' : 's'}`}
           </p>
 
-          {/* Local results paint with the keystroke. The answer below never gates them. */}
+          <div className={`command-palette-body${split ? ' command-palette-body--split' : ''}`}>
+          {/* Local results paint with the keystroke. */}
+          {flat.length === 0 && !searchingWithoutMatches && (
+            <div className="command-palette-empty">
+              <p>No results found</p>
+              <p>Try a name, topic, or shorter phrase.</p>
+            </div>
+          )}
           <div
             ref={listRef}
             id={LIST_ID}
             role="listbox"
             aria-label="Search results"
-            className={`min-h-0 flex-1 overflow-y-auto overscroll-contain${flat.length === 0 && (askState === 'loading' || askState === 'answered') ? '' : ' py-2'}`}
+            className={`command-palette-results min-h-0 overflow-y-auto overscroll-contain${flat.length ? ' py-2' : ''}`}
           >
-            {flat.length === 0 ? (askState === 'loading' || askState === 'answered' ? null : (
-              <p className="px-4 py-6 font-sans text-sm leading-relaxed" style={{ color: 'var(--ink-dim)' }}>
-                {`Nothing matches “${trimmed}”. Try one word instead of a phrase.`}
-              </p>
-            )) : (
+            {flat.length > 0 && (
               rendered.map((group) => {
                 const labelId = `command-palette-group-${group.group.toLowerCase()}`
                 return (
@@ -690,7 +721,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
                           rel={item.external ? 'noreferrer' : undefined}
                           onClick={onResultClick(item)}
                           onMouseMove={() => setActiveIndex(index)}
-                          className="flex items-center px-4 py-2"
+                          className="command-palette-option flex items-center gap-3 px-4 py-2"
                           style={{
                             minHeight: '44px',
                             background: isActive
@@ -700,17 +731,17 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
                           }}
                         >
                           <span
-                            className="min-w-0 truncate font-sans text-sm"
+                            className="min-w-0 flex-1 font-sans text-sm"
                             style={{ color: 'var(--ink)', fontWeight: 400 }}
                           >
                             <Marked text={item.title} query={trimmed} />
                             {hint ? (
-                              <span style={{ color: 'var(--ink-dim)', fontWeight: 400 }}>
-                                {' · '}
+                              <span className="command-palette-hint">
                                 <Marked text={hint} query={trimmed} />
                               </span>
                             ) : null}
                           </span>
+                          {item.external && <ArrowUpRight size={14} className="shrink-0" aria-hidden="true" />}
                         </a>
                       )
                     })}
@@ -720,14 +751,14 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
             )}
           </div>
 
-          {trimmed.length >= AI_MIN_CHARS && (askState === 'loading' || askState === 'error' || (askState === 'answered' && answerText.length > 0 && !answerContradicts(answerText, flat.length > 0))) && (
+          {showAnswer && (
             <div
-              className="max-h-[40vh] shrink-0 overflow-y-auto overscroll-contain px-4 py-3"
+              className="command-palette-answer overflow-y-auto overscroll-contain px-4 py-3"
               role="region"
               aria-label="Search answer"
               tabIndex={askState === 'answered' ? 0 : undefined}
-              style={flat.length > 0 ? { borderTop: '1px solid var(--rail)' } : undefined}
             >
+              {askState !== 'error' && <p className="command-palette-answer-label">From the site</p>}
               {askState === 'loading' && (
                 <div className="command-palette-loading" role="status" aria-label="Searching">
                   <span /><span /><span />
@@ -748,7 +779,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
                   </button>
                 </p>
               )}
-              {askState === 'answered' && !answerContradicts(answerText, flat.length > 0) && (
+              {askState === 'answered' && (
                 <div>
                 <p
                   className="font-sans text-sm leading-relaxed"
@@ -793,7 +824,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
               )}
             </div>
           )}
-
+          </div>
         </div>
       </div>
     </div>

@@ -1,6 +1,5 @@
-import { groundLag, harmonyColor, harmonySeconds, paintHarmonyPhase, type HarmonyRole } from './harmony'
+import { groundLag, harmonyColor, harmonySeconds, type HarmonyRole } from './harmony'
 
-const storageKey = 'n3wth-story-journey'
 const paletteSpace = typeof CSS !== 'undefined' && CSS.supports?.('color', 'color-mix(in oklab, red, blue)') ? 'oklab' : 'srgb'
 export type StoryAccent = 'return' | 'depth' | 'suspend' | null
 export const storyEnergy = (time: number) => .12 + .88 * (.5 + .28 * Math.cos(time * .09) + .22 * Math.cos(time * .047 + 1)) ** 2
@@ -21,30 +20,6 @@ const profiles: Record<string, { speed: number; gap: number; chorus: number }> =
   contact: { speed: 1.1, gap: 1.8, chorus: .18 },
 }
 
-/** A tab-local clock and palette connect the scenes without changing navigation. */
-let documentJourney: { epoch: number; color: number } | undefined
-export function readStoryJourney() {
-  if (documentJourney) return documentJourney
-  // The layout paints the ground before hydration from the same journey.
-  const painted = (globalThis as { __storyJourney?: { epoch: number; color: number } }).__storyJourney
-  if (painted && Number.isFinite(painted.epoch) && Number.isFinite(painted.color)) return documentJourney = painted
-  const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined
-  try {
-    const value = JSON.parse(sessionStorage.getItem(storageKey) || 'null')
-    if (navigation?.type !== 'reload' && Number.isFinite(value?.epoch) && Number.isFinite(value?.color)) {
-      documentJourney = value as { epoch: number; color: number }
-      return documentJourney
-    }
-  } catch { /* Storage is optional. */ }
-  documentJourney = { epoch: Date.now() - Math.random() * 600000, color: Math.floor(Math.random() * 4) }
-  return documentJourney
-}
-
-export function saveStoryJourney(journey: { epoch: number; color: number }) {
-  documentJourney = journey
-  try { sessionStorage.setItem(storageKey, JSON.stringify(journey)) } catch { /* Private browsing remains usable. */ }
-}
-
 /** Fixed geometry; light travels through the stack and shades each solid face. */
 export function createStorySpace(svg: SVGSVGElement, kind: string, amount: number, smoothing: number) {
   const faces = [...svg.querySelectorAll<SVGPathElement>('[data-story-face]')]
@@ -53,8 +28,6 @@ export function createStorySpace(svg: SVGSVGElement, kind: string, amount: numbe
   const walls = [...svg.querySelectorAll<SVGPathElement>('[data-story-wall]')]
   let haloStart: number | undefined
   let nextHalo: number | undefined
-  const backdrop = svg.closest<HTMLElement>('.portfolio-story-hero')
-  let crescendo: { start: number; duration: number; color: string } | null = null
   const palette = ['cyan', 'green', 'yellow', 'red']
   const ink = (index: number) => `var(--story-color-${palette[index]})`
   type Light = { start: number; duration: number; color: string; coordinated: boolean; expansion?: boolean; accent?: StoryAccent }
@@ -69,7 +42,6 @@ export function createStorySpace(svg: SVGSVGElement, kind: string, amount: numbe
   const trace = Array<number>(9).fill(0)
   const phase = Math.random() * Math.PI * 2
   let lastAttentionTime: number | undefined
-  let groundPainted = -Infinity
   const strength = (light: Light, time: number) => {
     const age = (time - light.start) / light.duration
     return age > 0 && age < 1 ? (light.coordinated ? pulseEnvelope(age, smoothing) : Math.sin(age * Math.PI) ** 2) : 0
@@ -78,10 +50,6 @@ export function createStorySpace(svg: SVGSVGElement, kind: string, amount: numbe
   let orderedUntil = 0
   const reset = () => {
     svg.style.filter = ''
-    svg.style.color = ''
-    if (backdrop) backdrop.style.backgroundColor = ''
-    crescendo = null
-    groundPainted = -Infinity
     outlines.forEach(({ path, stroke, fill, fillOpacity }) => { path.style.stroke = stroke; path.style.fill = fill; path.style.fillOpacity = fillOpacity })
     lastAttentionTime = undefined
     faces.forEach(face => { face.style.fill = ''; face.style.fillOpacity = ''; face.style.stroke = 'none' })
@@ -95,7 +63,6 @@ export function createStorySpace(svg: SVGSVGElement, kind: string, amount: numbe
     profile: profiles[kind] ?? profiles.art,
     affinity(layer: number) { return kind === 'projects' ? attention[layer] * .65 + trace[layer] * .35 : .45 },
     startPattern(time: number, duration: number, color: string, stagger: number, blocks: Set<number>, chaos: number, expansion = false, accent: StoryAccent = null, origin = 0) {
-      if (accent === 'return') crescendo = { start: time + stagger + duration * 3.3, duration: Math.max(5, duration * 1.6), color }
       lights.forEach((light, index) => {
         if (!blocks.has(index)) return
         const independent = ink(index * 3 % palette.length)
@@ -118,7 +85,7 @@ export function createStorySpace(svg: SVGSVGElement, kind: string, amount: numbe
       active.sort((a, b) => strength(b, time) - strength(a, time))
       return active[0]?.color ?? null
     },
-    update(time: number) {
+    update(time: number, scale = 1) {
       const energy = storyEnergy(time)
       if (halos.length) {
         nextHalo ??= time + 10 + Math.random() * 8
@@ -148,14 +115,6 @@ export function createStorySpace(svg: SVGSVGElement, kind: string, amount: numbe
         trace[layer] += (attention[layer] - trace[layer]) * (1 - Math.exp(-delta / 12))
       })
       const ambientColor = storyColor(time - groundLag)
-      const bloom = crescendo ? pulseEnvelope((time - crescendo.start) / crescendo.duration, .8) : 0
-      // The page ground drifts too slowly to see a step; once a second spares the cascade.
-      if (Math.abs(time - groundPainted) >= 1) {
-        groundPainted = time
-        paintHarmonyPhase((time - groundLag) / harmonySeconds)
-      }
-      if (backdrop) backdrop.style.backgroundColor = bloom > 0 ? `color-mix(in srgb, ${crescendo!.color} ${bloom * 65}%, var(--bg))` : ''
-      svg.style.color = bloom > 0 ? `color-mix(in srgb, var(--bg) ${bloom * 100}%, color-mix(in srgb, var(--color-text-primary) 40%, var(--bg)))` : ''
       if (!initialized) {
         lights.forEach(light => { light.next = time + Math.random() * 5 })
         initialized = true
@@ -193,7 +152,11 @@ export function createStorySpace(svg: SVGSVGElement, kind: string, amount: numbe
         const wave = (.5 + .5 * Math.sin(time * .7 - layer * .65 * direction - (reflected ? .6 : 0))) ** 3
         const spectral = tunnel * wave * (reflected ? .4 : .85)
         path.style.stroke = spectral > .001 ? `color-mix(in ${paletteSpace}, ${storyColor(time, layer * .32)} ${spectral * 100}%, ${neutral})` : neutral
-        if ((kind === 'work' || kind === 'library') && /Z\s*$/i.test(path.getAttribute('d') ?? '')) {
+        if (kind === 'work' && path.hasAttribute('data-story-surface')) {
+          const glint = illumination[layer] * amount
+          path.style.stroke = `color-mix(in srgb, ${storyColor(time, layer * .32)} ${Math.min(70, glint * 65)}%, ${neutral})`
+          path.style.fillOpacity = String(Math.min(1, .76 + dimension * amount * .09 + glint * .22))
+        } else if (kind === 'library' && /Z\s*$/i.test(path.getAttribute('d') ?? '')) {
           path.style.fill = storyColor(time - layer * 2)
           path.style.fillOpacity = String(.09 + dimension * amount * (.07 + near * .16) + illumination[layer] * amount * .2)
         }
@@ -214,7 +177,6 @@ export function createStorySpace(svg: SVGSVGElement, kind: string, amount: numbe
         face.style.fill = sideDepth > .001 ? `color-mix(in srgb, var(--bg) ${sideDepth * 100}%, ${color})` : color
         face.style.fillOpacity = String(Math.min(1, total) * amount * (shade + (1.5 - 2 * shade) * depth))
       })
-      const scale = borders.length ? Math.abs(svg.getScreenCTM()?.a || 1) : 1
       borders.forEach(border => {
         const side = Number(border.dataset.borderSide)
         const distance = Math.abs(side)

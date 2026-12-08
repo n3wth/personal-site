@@ -1,57 +1,52 @@
-.portfolio-section-title { display: block; font-size: clamp(3.5rem, 7vw, 6rem); line-height: 1; letter-spacing: -.04em; font-weight: 500; }
-
 .portfolio-story-hero {
+  --story-gutter: max(var(--gutter), calc((100vw - var(--frame-max)) / 2 + var(--gutter)));
+  --story-top-space: calc(var(--spacing-12) + var(--spacing-2) + env(safe-area-inset-top));
   position: relative;
   isolation: isolate;
   width: 100vw;
   margin-inline: calc(50% - 50vw);
-  /* Reserve navigation space before centering the artwork. */
   margin-block-start: -96px;
-  padding-block-start: calc(var(--spacing-12) + var(--spacing-2) + env(safe-area-inset-top));
-  height: 100svh;
-  min-height: 100svh;
-  display: grid;
-  grid-template-rows: minmax(0, 1fr);
-  overflow: hidden;
+  padding-block-start: var(--story-top-space);
+  background-color: var(--bg);
+}
+
+.portfolio-story-copy {
+  min-inline-size: 0;
+  padding: var(--spacing-5) var(--story-gutter) var(--spacing-8);
+}
+
+.portfolio-story-copy .portfolio-story-title {
+  font-size: clamp(var(--font-size-3xl), 4vw, var(--font-size-5xl));
+  letter-spacing: -.04em;
+}
+
+.portfolio-story-description {
+  margin-block-start: var(--spacing-3);
+  max-inline-size: 43ch;
 }
 
 .portfolio-story-hero > .section-story {
   position: relative;
   inset: auto;
-  min-height: 0;
+  block-size: calc(100svh - var(--story-top-space));
   container-type: size;
-  overflow: visible;
 }
 
 .portfolio-story-hero > .section-story svg {
   --story-size: min(135vw, 100cqh);
-  top: 50%;
-  bottom: auto;
-  transform: translate(-50%, -50%);
 }
 
-.portfolio-story-hero > .section-story--thinking {
-  position: absolute;
-  inset: 0;
-  container-type: normal;
+.portfolio-story-hero > .section-story--thinking svg {
+  --story-size: min(150vw, 108cqh);
+  bottom: calc(var(--story-size) * -.1104651163);
 }
 
 @media (min-width: 1024px) {
-  .portfolio-story-hero { min-height: max(640px, 100svh); padding-block-start: 96px; }
-  .portfolio-story-hero > .section-story svg { --story-size: min(78vw, 110cqh); }
-}
-
-/* Keep the floor-rooted tree's scale after the shared desktop artwork rule. */
-.portfolio-story-hero > .section-story--thinking svg {
-  --story-size: min(150vw, 108svh);
-  top: auto;
-  bottom: calc(var(--story-size) * -.1104651163);
-  transform: translateX(-50%);
-}
-
-.portfolio-story-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-  padding-block: 2rem 3rem;
+  .portfolio-story-hero { --story-top-space: calc(96px + env(safe-area-inset-top)); }
+  .portfolio-story-hero > .section-story--thinking svg {
+    --story-size: min(112vw, 123cqh);
+  }
+  .portfolio-story-hero > .section-story:not(.section-story--thinking, .section-story--art) svg {
+    --story-size: min(78vw, 110cqh);
+  }
 }

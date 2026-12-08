@@ -34,6 +34,45 @@ for (const [slug, title] of [
   })
 }
 
+test('policy content is static while navigation and newsletter keep their islands', () => {
+  for (const [route, title] of [['privacy', 'Privacy Policy'], ['terms', 'Terms of Service'], ['consent', 'SMS Messaging Consent']]) {
+    const dom = new JSDOM(read(`../dist/${route}/index.html`))
+    try {
+      const { document } = dom.window
+      assert.equal(document.querySelector('main h1')?.textContent, title)
+      assert.equal(document.querySelectorAll('main astro-island').length, 0)
+      assert.ok(document.querySelector('main a[href="mailto:hey@n3wth.com"]'))
+      if (route !== 'consent') assert.ok(document.querySelector('main a[href="/consent"]'))
+      assert.ok(document.querySelector('astro-island[component-url*="SiteHeader"]'))
+      assert.ok(document.querySelector('astro-island[component-url*="Footer"] input[type="email"]'))
+    } finally { dom.window.close() }
+  }
+})
+
+test('article pages and discovery outputs use the authored metadata', () => {
+  const articles = JSON.parse(read('../src/data/article-index.json'))
+  const sitemap = new JSDOM(read('../dist/sitemap.xml'), { contentType: 'application/xml' })
+  const feed = new JSDOM(read('../dist/feed.xml'), { contentType: 'application/xml' })
+  try {
+    const urls = new Map([...sitemap.window.document.querySelectorAll('url')].map(node => [node.querySelector('loc').textContent, node.querySelector('lastmod')?.textContent]))
+    const entries = new Map([...feed.window.document.querySelectorAll('entry')].map(node => [node.querySelector('id').textContent, node]))
+    for (const article of articles) {
+      const url = `https://n3wth.com/thinking/${article.id}`
+      const dom = new JSDOM(read(`../dist/thinking/${article.id}/index.html`))
+      try {
+        assert.equal(dom.window.document.title, `${article.title} — Oliver Newth`)
+        assert.equal(dom.window.document.querySelector('meta[name="description"]').content, article.dek)
+        assert.equal(urls.get(url), article.date)
+        assert.equal(entries.get(url)?.querySelector('title')?.textContent, article.title)
+        assert.equal(entries.get(url)?.querySelector('published')?.textContent, new Date(article.date).toISOString())
+      } finally { dom.window.close() }
+    }
+  } finally {
+    sitemap.window.close()
+    feed.window.close()
+  }
+})
+
 test('final article HTML preserves authored chapters and links without JavaScript', () => {
   const dom = new JSDOM(read('../dist/thinking/field-guide/index.html'))
   try {
@@ -41,7 +80,7 @@ test('final article HTML preserves authored chapters and links without JavaScrip
     assert.equal(main.querySelectorAll('h1').length, 1)
     assert.ok([...main.querySelectorAll('h2')].some(h => h.textContent === 'Figure out the story'))
     assert.ok(main.querySelector('a[href="/thinking/night-field"]'))
-    for (const path of ['/support', '/privacy', '/terms', '/consent']) {
+    for (const path of ['/contact', '/support', '/privacy', '/terms']) {
       assert.ok(dom.window.document.querySelector(`a[href="${path}"]`), `Missing crawlable ${path}`)
     }
   } finally { dom.window.close() }
@@ -72,4 +111,25 @@ test('final note schema, sitemap and feed preserve source publication and revisi
     sitemap.window.close()
     feed.window.close()
   }
+})
+
+test('final docs canonical and Open Graph URLs match the sitemap', () => {
+  const sitemap = new JSDOM(read('../dist/sitemap.xml'), { contentType: 'application/xml' })
+  try {
+    const docs = [...sitemap.window.document.querySelectorAll('loc')]
+      .map(node => new URL(node.textContent))
+      .filter(({ pathname }) => pathname === '/docs' || pathname.startsWith('/docs/'))
+    assert.ok(docs.length, 'Missing docs URLs in the sitemap')
+    for (const url of docs) {
+      assert.ok(!url.pathname.endsWith('/'), `${url}: sitemap URL must be slashless`)
+      const dom = new JSDOM(read(`../dist${url.pathname}/index.html`))
+      try {
+        const { document } = dom.window
+        const canonical = [...document.querySelectorAll('link[rel="canonical"]')].map(tag => tag.href)
+        const openGraph = [...document.querySelectorAll('meta[property="og:url"]')].map(tag => tag.content)
+        assert.deepEqual(canonical, [url.href], `${url}: canonical`)
+        assert.deepEqual(openGraph, [url.href], `${url}: Open Graph URL`)
+      } finally { dom.window.close() }
+    }
+  } finally { sitemap.window.close() }
 })

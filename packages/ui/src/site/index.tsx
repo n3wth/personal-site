@@ -113,15 +113,18 @@ export interface SiteNavigationProps extends Omit<HTMLAttributes<HTMLElement>, '
   navigationId?: string
   menuLabel?: string
   menuContent?: ReactNode
+  islandDecoration?: ReactNode
   collapseAt?: 'md' | 'lg'
   /** Use a flush header and attached menu on compact screens. */
   compactBar?: boolean
+  /** Keep compact primary links in flow when scripting is disabled. */
+  staticCompactFallback?: boolean
   /** Disable scripted controls until the consuming island has hydrated. */
   controlsReady?: boolean
 }
 
 /** Router links remain app-owned; layout and disclosure behavior live here. */
-export function SiteNavigation({ brand, links, actions, navigationLabel = 'Primary', navigationId, menuLabel = 'Open menu', menuContent, collapseAt = 'md', compactBar = false, controlsReady = true, className, ...props }: SiteNavigationProps) {
+export function SiteNavigation({ brand, links, actions, navigationLabel = 'Primary', navigationId, menuLabel = 'Open menu', menuContent, islandDecoration, collapseAt = 'md', compactBar = false, staticCompactFallback = false, controlsReady = true, className, ...props }: SiteNavigationProps) {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const generatedId = useId()
@@ -164,8 +167,9 @@ export function SiteNavigation({ brand, links, actions, navigationLabel = 'Prima
   }, [open, collapseAt, hasMenuContent])
 
   return (
-    <header {...props} ref={header} data-scrolled={scrolled} data-open={open} className={cn('n3wth-site-navigation', `n3wth-site-navigation--${collapseAt}`, compactBar && 'n3wth-site-navigation--compact-bar', className)}>
+    <header {...props} ref={header} data-scrolled={scrolled} data-open={open} className={cn('n3wth-site-navigation', `n3wth-site-navigation--${collapseAt}`, compactBar && 'n3wth-site-navigation--compact-bar', compactBar && staticCompactFallback && 'n3wth-site-navigation--static-fallback', className)}>
       <div className="n3wth-site-navigation-island" data-nosnippet>
+        {islandDecoration}
         <div className="n3wth-site-navigation-brand" onClick={() => setOpen(false)}>{brand}</div>
         <nav id={menuId} aria-label={navigationLabel} className="n3wth-site-navigation-links" data-open={open} onClick={(event) => {
           if ((event.target as Element).closest('a')) setOpen(false)

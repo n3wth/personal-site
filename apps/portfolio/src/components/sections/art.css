@@ -34,11 +34,11 @@
 .art-caption {
   max-width: var(--frame-max);
   margin-inline: auto;
-  padding-block: 2.5rem clamp(4rem, 10svh, 8rem);
+  padding-block: clamp(1.5rem, 4svh, 2.5rem) clamp(3rem, 8svh, 6rem);
 }
 
 .art-caption h2 {
-  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-size: clamp(1.65rem, 3vw, 2.5rem);
   line-height: 1.1;
 }
 
@@ -56,4 +56,12 @@
 @media (max-width: 767px) {
   .art-opening-scene { min-height: 68svh; }
   .art-work-image img { height: auto; aspect-ratio: 4 / 3; }
+}
+.art-exhibition-link {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  margin-block-start: var(--spacing-2);
+  text-decoration: underline;
+  text-underline-offset: .25em;
 }

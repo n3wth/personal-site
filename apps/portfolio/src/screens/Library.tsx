@@ -22,10 +22,9 @@ function Library() {
   return (
     <>
       <SectionHeader
-        as="h1"
         story="library"
         title={sections.library.name}
-        lede={sections.library.description}
+        description="Components and live demos from this site’s essays, with source and examples to build from."
       />
 
       <KitShelf />

@@ -36,6 +36,7 @@ export interface Experience {
   /** One confident line — the ship log reads like an index, not a résumé. */
   summary: string
   metric?: Metric
+  project?: { href: string; label: string }
 }
 
 export const experiences: Experience[] = [
@@ -45,7 +46,8 @@ export const experiences: Experience[] = [
     role: 'AI Product Lead',
     period: '2025 to present',
     summary:
-      'Product development for AI platforms that integrate DeepMind models into production software. Part of the team behind EGM, Google’s open-source plugin for designing and reviewing software with agents.',
+      'I helped build EGM, Google’s open-source plugin for designing and reviewing software with coding agents.',
+    project: { href: '/projects#elephant-goldfish', label: 'See the EGM project' },
   },
   {
     id: 'covariant',

@@ -1,5 +1,5 @@
 import { withTheme } from '../components/withTheme'
-import { PageHeader, ReadingOutline } from '@n3wth/ui/site'
+import { PageHeader } from '@n3wth/ui/site'
 import '../notes.css'
 
 export interface Note {
@@ -14,6 +14,7 @@ export interface Note {
   updated?: string
   html: string
   headings: { id: string; text: string; level: number }[]
+  outgoing: { title: string; href: string }[]
   backlinks: { slug: string; title: string; href: string; context: { before: string; mention: string; after: string } | null }[]
 }
 
@@ -22,19 +23,32 @@ function ThinkingNote({ note }: { note: Note }) {
 
   return (
     <article className="site-content-gutter thinking-note thinking-reading-page">
-      <PageHeader title={note.title} description={note.description} />
-      <p className="text-sm mt-6" style={{ color: 'var(--ink-dim)' }}>
+      <PageHeader spacing="compact" title={note.title} description={note.description} />
+      <p className="text-sm mt-4" style={{ color: 'var(--ink-dim)' }}>
         {note.date && <><time dateTime={note.date}>{new Date(note.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}</time>{' · '}</>}
         {note.readingTime} · {note.stage}
       </p>
-      <nav aria-label="Note topics" className="flex flex-wrap gap-x-5 mt-2">
+      {note.tags.length > 0 && <nav aria-label="Note topics" className="flex flex-wrap gap-x-5 mt-2">
         {note.tags.map(tag => <a className="link-underline inline-flex min-h-11 items-center text-sm" key={tag} href={`/thinking?topic=${encodeURIComponent(tag)}#notes`}>{tag}</a>)}
-      </nav>
+      </nav>}
       <div className="thinking-note-layout">
-        {headings.length > 0 && <aside className="thinking-note-outline"><ReadingOutline label="Contents" collapsible items={headings.map(heading => ({ id: heading.id, label: heading.text, level: heading.level }))} /></aside>}
+        {headings.length > 0 && <details className="thinking-note-outline n3wth-site-reading-outline">
+          <summary className="n3wth-site-reading-outline-label">Contents</summary>
+          <nav aria-label="Contents" className="n3wth-site-reading-outline-content">
+            {headings.map(({ id, text, level }) => <a key={id} className={level === 3 ? 'ms-3' : undefined} href={`#${id}`}>{text}</a>)}
+          </nav>
+        </details>}
         <div className="min-w-0">
           {/* HTML comes from the repository's trusted Markdown build pipeline. */}
           <div className="n3wth-site-prose thinking-note-prose" dangerouslySetInnerHTML={{ __html: note.html }} />
+          {note.outgoing.length > 0 && <section className="mt-16" aria-labelledby="outgoing-heading">
+            <h2 id="outgoing-heading" className="text-lg">Links to</h2>
+            <ul className="mt-4 text-sm">
+              {note.outgoing.map(link => <li key={link.href}>
+                <a href={link.href} className="link-underline inline-flex min-h-11 items-center">{link.title}</a>
+              </li>)}
+            </ul>
+          </section>}
           {note.backlinks.length > 0 && <section className="mt-16" aria-labelledby="backlinks-heading">
             <h2 id="backlinks-heading" className="text-lg">Linked from</h2>
             <ul className="mt-6 space-y-6">
