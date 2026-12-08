@@ -9,7 +9,7 @@ stage: budding
 # What my agent eval meant by action order
 
 <figure class="note-cover">
-<img src="/figures/egm-eval/action-order-cover.svg" alt="Abstract illustration of fine green and gold lines converging, then branching apart." width="1200" height="480" decoding="async" fetchpriority="high" />
+<img src="/figures/egm-eval/action-order-cover.svg" alt="Fine parallel lines form a folded ribbon, with one sweep passing in front of another." width="1450" height="700" decoding="async" fetchpriority="high" />
 </figure>
 
 <div class="note-comparison note-comparison-lead">
