@@ -113,6 +113,7 @@ test('prefix search lists elephant-goldfish without an empty answer', async ({ p
   await expect(dialog.getByRole('option', { name: 'Work', exact: true })).toBeVisible()
   await expect(dialog.getByRole('option', { name: 'elephant-goldfish', exact: true })).toBeVisible()
   const input = dialog.getByRole('combobox')
+  const response = page.waitForResponse('**/api/search')
   const elapsed = await input.evaluate(async (element) => {
     const started = performance.now()
     const proto = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value')
@@ -132,7 +133,7 @@ test('prefix search lists elephant-goldfish without an empty answer', async ({ p
   await expect(option.locator('.command-palette-mark')).toHaveCSS('font-style', 'normal')
   expect(Number(await option.locator('.command-palette-mark').evaluate(el => getComputedStyle(el).fontWeight))).toBeGreaterThanOrEqual(600)
   await expect(page.getByText('No relevant information found. Try another search.')).toHaveCount(0)
-  await page.waitForResponse('**/api/search')
+  await response
   await expect(page.getByText(/No relevant information found/)).toHaveCount(0)
   await expect(option).toBeVisible()
   await dialog.screenshot({ path: testInfo.outputPath('search-elepha.png') })
@@ -154,7 +155,7 @@ test('search preserves Home and End text editing while navigating results', asyn
   await expect(input).toHaveAttribute('aria-activedescendant', 'command-palette-option-1')
   const selectedStroke = await page.getByRole('option', { selected: true }).evaluate(element => {
     const style = getComputedStyle(element, '::before')
-    return { width: style.borderInlineStartWidth, scale: new DOMMatrixReadOnly(style.transform).d, seconds: Number.parseFloat(style.transitionDuration) }
+    return { width: style.inlineSize, scale: new DOMMatrixReadOnly(style.transform).d, seconds: Number.parseFloat(style.transitionDuration) }
   })
   expect(selectedStroke).toMatchObject({ width: '2px', scale: 1 })
   expect(selectedStroke.seconds).toBeLessThan(0.001)
@@ -998,8 +999,10 @@ test('search leaves composition keys to the input method', async ({ page }) => {
 
 test('AI answers start automatically after typing pauses', async ({ page }, testInfo) => {
   let requests = 0
+  const response = Promise.withResolvers<void>()
   await page.route('**/api/search', async route => {
     requests += 1
+    await response.promise
     await route.fulfill({ json: { answer: 'An answer from the site. Sources: [UI](https://ui.n3wth.com/), [Agent Skills](https://n3wth.com/projects/skills).' } })
   })
   await page.goto('/work')
@@ -1008,8 +1011,12 @@ test('AI answers start automatically after typing pauses', async ({ page }, test
   await expect(page.getByRole('dialog', { name: 'Search n3wth.com' })).toHaveCSS('opacity', '1')
   await page.screenshot({ path: testInfo.outputPath('search.png') })
   await page.getByRole('combobox').fill('garden')
-  await expect(page.getByRole('option').first()).toBeVisible()
-  await expect(page.getByRole('status', { name: 'Searching', exact: true })).toBeVisible()
+  try {
+    await expect(page.getByRole('option').first()).toBeVisible()
+    await expect(page.getByRole('status', { name: 'Searching', exact: true })).toBeVisible()
+  } finally {
+    response.resolve()
+  }
   await expect(page.getByText('An answer from the site.')).toBeVisible()
   await expect(page.getByText('AI answer from this site and garden notes')).toHaveCount(0)
   await expect(page.getByRole('navigation', { name: 'Answer sources' }).getByRole('link')).toHaveCount(2)
@@ -1128,9 +1135,21 @@ test('Art shows its opening sweep before the scene JavaScript loads', async ({ p
   })
   expect(clearance).toBeGreaterThan(1)
   await expect(scene).not.toHaveAttribute('data-story-ready', '')
-  const transform = () => mask.evaluate(el => getComputedStyle(el).transform)
-  const opening = await transform()
-  await expect.poll(transform).not.toBe(opening)
+  const motion = await mask.evaluate(el => {
+    const svgMask = el as SVGElement
+    svgMask.style.animationName = 'none'
+    getComputedStyle(svgMask).animationName
+    svgMask.style.removeProperty('animation-name')
+    const animation = svgMask.getAnimations()[0]
+    if (!animation) return null
+    animation.pause()
+    animation.currentTime = 0
+    const opening = getComputedStyle(svgMask).transform
+    animation.currentTime = 800
+    return { opening, later: getComputedStyle(svgMask).transform }
+  })
+  expect(motion).not.toBeNull()
+  expect(motion?.later).not.toBe(motion?.opening)
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await expect(mask).toHaveCSS('animation-name', 'none')
   await expect(scene.locator('.section-story__art-opening')).toHaveCSS('opacity', '0')
