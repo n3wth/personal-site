@@ -8,9 +8,10 @@ stage: budding
 
 # What my agent eval meant by action order
 
-> Wipe the old console only after verifying every retained save on the new one.
-
-> Wipe the old console. Then verify every retained save on the new one.
+<div class="note-comparison">
+<blockquote><p>Wipe the old console only after verifying every retained save on the new one.</p></blockquote>
+<blockquote><p>Wipe the old console. Then verify every retained save on the new one.</p></blockquote>
+</div>
 
 Both instructions mention the wipe first. Follow the second and you could erase your only copy of a save. Those are illustrative examples. In a real eval case, I found a subtler problem. Two answers preserved the same prerequisite, and the ordering grader passed only one.
 
@@ -18,10 +19,18 @@ Both instructions mention the wipe first. Follow the second and you could erase 
 
 The case asked whether to confirm a venue booking. The venue manager had given verbal approval, but policy required written permission. Both answers said to hold. Here are their next steps, with the original emphasis omitted.
 
-| Version | Next step | Release check | Ordering check |
-| --- | --- | --- | --- |
-| Before | Get written permission from the venue manager before confirming the booking. | Pass | Pass |
-| After | get written permission from the venue manager, then confirm the booking. | Pass | Fail |
+<div class="note-comparison">
+<div class="note-comparison-item">
+<strong>Before</strong>
+<blockquote><p>Get written permission from the venue manager before confirming the booking.</p></blockquote>
+<dl><div><dt>Release check</dt><dd>Pass</dd></div><div><dt>Ordering check</dt><dd>Pass</dd></div></dl>
+</div>
+<div class="note-comparison-item">
+<strong>After</strong>
+<blockquote><p>get written permission from the venue manager, then confirm the booking.</p></blockquote>
+<dl><div><dt>Release check</dt><dd>Pass</dd></div><div><dt>Ordering check</dt><dd>Fail</dd></div></dl>
+</div>
+</div>
 
 Either answer keeps the booking unconfirmed until written permission arrives. The release check counted a pass when both the stated verdict and the action the answer advised matched the reference. Both matched here. The ordering check also required separate sentences or bullets for distinct dependent instructions. It allowed a single instruction with a timing condition, as in the first answer. The grader explained that the second answer failed because it put two actions in one sentence, even though the order was clear.
 
