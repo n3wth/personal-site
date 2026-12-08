@@ -13,7 +13,7 @@ Oliver Newth is an AI Product Lead at Google (2025 to present), developing AI pl
 ### Professional Background
 - **Google** (2025 to present): AI Product Lead. Product development for AI platforms that integrate DeepMind models into production software.
 - **Covariant** (2022 – 24): Staff Product Manager. Product work on computer vision for warehouse robotics.
-- **Meta** (2017 – 22): Product Manager. Ran video calling across Instagram and Portal; before that, core growth and integrity. Meta Build Social Value Award, 2020.
+- **Meta** (2017 – 22): Product Manager. Ran video calling across Instagram and Portal; before that, core growth and integrity.
 - **Microsoft** (2014 – 17): Product Manager, Azure. Product on Azure Cognitive Services; the job was getting enterprises to trust AI enough to adopt it.
 
 ### Education

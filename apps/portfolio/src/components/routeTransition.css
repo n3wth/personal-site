@@ -1,8 +1,7 @@
 /* Only the artwork animates on page changes. Navigation and content render immediately. */
 
 :root {
-  --route-ease-out: cubic-bezier(0.4, 0, 1, 1);
-  --route-ease-in: cubic-bezier(0.16, 1, 0.3, 1);
+  --route-ease: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 ::view-transition {
@@ -19,11 +18,11 @@
   ::view-transition-group(route-artwork) { animation-duration: 0s; }
   ::view-transition-image-pair(route-artwork) { isolation: auto; }
   ::view-transition-old(route-artwork) {
-    animation: route-recede 280ms var(--route-ease-out) both;
+    animation: route-recede 300ms var(--route-ease) both;
     mix-blend-mode: normal;
   }
   ::view-transition-new(route-artwork) {
-    animation: route-fade-in 360ms var(--route-ease-in) 80ms both;
+    animation: route-fade-in 300ms var(--route-ease) both;
     mix-blend-mode: normal;
   }
 }
@@ -40,5 +39,5 @@
   from { opacity: 0; }
 }
 @keyframes route-recede {
-  to { opacity: 0; scale: .94; }
+  to { opacity: 0; scale: .98; }
 }

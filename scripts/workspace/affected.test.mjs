@@ -104,6 +104,13 @@ test('CI still treats a lockfile-only change as rebuild-all', () => {
 })
 test('deleted manifest checks all even when no longer in current graph', () => assert.equal(select(['packages/removed/package.json']).length, 4))
 test('root documentation alone needs no app checks', () => assert.deepEqual(select(['docs/pilot.md', 'README.md']), []))
+test('Stream watch pages are checked and published independently of app workspaces', () => {
+  const files = ['scripts/stream/videos.json', 'scripts/stream/watch-page.html', 'scripts/stream/publish.mjs']
+  assert.deepEqual(select(files), [])
+  assert.deepEqual(affectedWorkspaces(graph, files, false, undefined, true), [])
+  assert.equal(affectsUiPackage(files), false)
+  assert.deepEqual(select([...files, 'apps/portfolio/src/App.tsx']), ['@n3wth/site-config', '@n3wth/portfolio'])
+})
 test('unknown configuration changes conservatively check all', () => assert.equal(select(['.github/workflows/site-check.yml']).length, 4))
 test('unchanged comparison needs no checks', () => assert.deepEqual(select([]), []))
 test('browser-only changes validate only their app and prerequisites', () => {

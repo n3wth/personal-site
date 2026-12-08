@@ -58,6 +58,8 @@ export function affectedWorkspaces(workspaces, files, all = false, lockfile, dep
   const dependencies = workspaceDependencies(workspaces, lockfile)
   const selected = new Set()
   for (const file of files) {
+    // The Stream catalog has its own CI checks and shared Worker publisher.
+    if (file.startsWith('scripts/stream/')) continue
     // Root validation assets do not change deployed output. Unknown configuration
     // remains conservative; application files (including public docs) still build.
     if (deployment && /^(\.github\/|tests\/|playwright[^/]*\.config\.|scripts\/.*\.test\.mjs$)/.test(file)) continue
@@ -96,6 +98,7 @@ export function affectedWorkspaces(workspaces, files, all = false, lockfile, dep
 // Unknown root/configuration inputs remain conservative.
 export function affectsUiPackage(files, all = false) {
   return all || files.some(file => {
+    if (file.startsWith('scripts/stream/')) return false
     if (file.endsWith('/package.json') || file === 'package.json' || file === 'package-lock.json') return true
     if (/^(packages\/|scripts\/|\.github\/)/.test(file)) return true
     return !/^(apps\/|docs\/|tests\/browser\/)/.test(file) && !/\.(md|mdx)$/.test(file)
