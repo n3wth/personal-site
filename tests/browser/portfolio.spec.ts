@@ -685,6 +685,7 @@ test('work uses the shared theme and a usable resume action', async ({ page }, t
     artworkHero: true,
     sectionTopPadding: '0px',
     navigationBorder: page.viewportSize()!.width < 1024 ? '0px' : '1px',
+    navigationBackdrop: page.viewportSize()!.width < 1024 ? 'none' : 'blur(16px)',
   })
   await expect(page.locator('#building')).toHaveCount(0)
   const chapters = await page.locator('.work-chapters').boundingBox()
