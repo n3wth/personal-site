@@ -30,15 +30,20 @@ function ThinkingNote({ note }: { note: Note }) {
   return (
     <article className={`site-content-gutter thinking-note thinking-reading-page${showRail ? ' thinking-note-long' : ''}`}>
       <div className="thinking-note-intro">
-        <PageHeader align="center" spacing="compact" title={note.title} description={note.description ? <span className="thinking-note-deck">{note.description}</span> : undefined} />
-        <p className="thinking-note-meta">
-          {note.date && <time dateTime={note.date}>{new Date(note.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}</time>}
-          <span>{note.readingTime}</span>
-          <span>{note.stage}</span>
-        </p>
-        {note.tags.length > 0 && <nav aria-label="Note topics" className="flex flex-wrap justify-center gap-x-5">
-          {note.tags.map(tag => <a className="link-underline inline-flex min-h-11 items-center text-sm" key={tag} href={`/thinking?topic=${encodeURIComponent(tag)}#notes`}>{tag}</a>)}
-        </nav>}
+        <PageHeader align="center" spacing="compact" title={note.title} />
+        <div className={`thinking-note-summary${note.description ? ' thinking-note-summary-with-deck' : ''}`}>
+          {note.description && <p className="thinking-note-deck">{note.description}</p>}
+          <div className="thinking-note-details">
+            <p className="thinking-note-meta">
+              {note.date && <time dateTime={note.date}>{new Date(note.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}</time>}
+              <span>{note.readingTime}</span>
+              <span>{note.stage}</span>
+            </p>
+            {note.tags.length > 0 && <nav aria-label="Note topics" className="flex flex-wrap gap-x-4">
+              {note.tags.map(tag => <a className="link-underline inline-flex min-h-11 items-center text-sm" key={tag} href={`/thinking?topic=${encodeURIComponent(tag)}#notes`}>{tag}</a>)}
+            </nav>}
+          </div>
+        </div>
       </div>
       <div className="thinking-note-layout">
         {headings.length > 0 && <details className="thinking-note-outline n3wth-site-reading-outline">
