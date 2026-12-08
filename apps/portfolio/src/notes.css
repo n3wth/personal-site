@@ -96,6 +96,31 @@
 .thinking-note-prose figure img { display: block; }
 .thinking-note-prose .research-figure img { width: 100%; }
 .thinking-note-prose figcaption { margin-block-start: .75rem; color: var(--ink-dim); font-size: var(--font-size-sm); }
+.thinking-note-prose .note-bar-chart { padding: clamp(1rem, 3vw, 1.5rem); background: var(--color-background-muted); }
+.note-bar-chart figcaption:first-child { margin-block: 0 1.25rem; }
+.note-bar-chart dl { display: grid; gap: 1rem; margin: 0; }
+.note-bar-chart dt { margin-block-end: .25rem; font-weight: 600; }
+.note-bar-chart dd {
+  display: grid;
+  grid-template-columns: 3.75rem minmax(0, 1fr) max-content;
+  align-items: center;
+  gap: .75rem;
+  margin: 0;
+  font-size: var(--font-size-sm);
+}
+.note-bar-chart dd span { color: var(--ink-dim); }
+.note-bar-chart dd strong { min-width: 2ch; text-align: end; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.note-bar-chart meter {
+  --bar-fill: var(--ink-dim);
+  appearance: none;
+  width: 100%;
+  height: .5rem;
+  background: var(--color-border);
+}
+.note-bar-chart dd:last-child meter { --bar-fill: var(--color-accent); }
+.note-bar-chart meter::-webkit-meter-bar { height: 100%; border: 0; border-radius: 0; background: var(--color-border); }
+.note-bar-chart meter::-webkit-meter-optimum-value { border-radius: 0; background: var(--bar-fill); }
+.note-bar-chart meter::-moz-meter-bar { background: var(--bar-fill); }
 .grader-flow-input,
 .grader-flow-checks > div {
   background: var(--color-background-muted);

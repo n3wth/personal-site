@@ -42,9 +42,22 @@ I was comparing two versions of [Elephant Goldfish Model](https://github.com/goo
 
 The revised answers were usually shorter. The median dropped from 142.5 to 126.5 words, and five more answers passed the check for giving the reason once. The verdict-and-action check rose from 24 to 25 passes. Correct evidence held at 25. The ordering and formatting check dropped from 20 to 15.
 
-<figure class="research-figure">
-<a class="research-figure-image" href="/figures/egm-eval/readability-scores.svg"><img src="/figures/egm-eval/readability-scores.svg" alt="Across 26 matched answers, verdict and action rose from 24 to 25 passes, ordered steps and format fell from 20 to 15, reason stated once rose from 16 to 21, and evidence stayed at 25." width="648" height="263" loading="lazy" decoding="async" /></a>
-<figcaption>Pass counts from the saved readability replay. Each bar uses the same 26 prompts.</figcaption>
+<figure class="note-bar-chart">
+<figcaption>Answers that passed, out of 26 matched prompts</figcaption>
+<dl>
+<div><dt>Verdict and action</dt>
+<dd><span>Earlier</span><meter value="24" max="26" aria-hidden="true"></meter><strong>24</strong></dd>
+<dd><span>Revised</span><meter value="25" max="26" aria-hidden="true"></meter><strong>25</strong></dd></div>
+<div><dt>Ordered steps and format</dt>
+<dd><span>Earlier</span><meter value="20" max="26" aria-hidden="true"></meter><strong>20</strong></dd>
+<dd><span>Revised</span><meter value="15" max="26" aria-hidden="true"></meter><strong>15</strong></dd></div>
+<div><dt>Reason stated once</dt>
+<dd><span>Earlier</span><meter value="16" max="26" aria-hidden="true"></meter><strong>16</strong></dd>
+<dd><span>Revised</span><meter value="21" max="26" aria-hidden="true"></meter><strong>21</strong></dd></div>
+<div><dt>Evidence was correct</dt>
+<dd><span>Earlier</span><meter value="25" max="26" aria-hidden="true"></meter><strong>25</strong></dd>
+<dd><span>Revised</span><meter value="25" max="26" aria-hidden="true"></meter><strong>25</strong></dd></div>
+</dl>
 </figure>
 
 Looking at totals alone hides which cases moved. Six answers lost the ordering point and one gained it. Five of those six kept their release pass. Across the whole suite, the number that passed release while failing ordering went from six to ten. That left me with individual cases to read and two different reasons they might have changed.
