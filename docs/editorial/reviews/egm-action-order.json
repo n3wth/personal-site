@@ -1,7 +1,7 @@
 {
   "id": "egm-action-order",
   "contentPath": "apps/portfolio/content/The Eval Score Went Up.md",
-  "contentSha256": "f7a6f238bebc55fe35f7f8ba5341a8e8b64d8960187c10547148ef67f985d049",
+  "contentSha256": "a81193cc72da3c296b0356a15643d4b650ce03e023d22dfd4c5fb5ec519ad3d8",
   "reviewedAt": "2026-12-07",
   "reviewer": "Codex editorial pass against saved replay artifacts and public implementation references",
   "decision": "pass",

@@ -13,6 +13,8 @@ heroArt:
 
 # What my agent eval meant by action order
 
+I shortened the instructions for an agent that reviews plans, then ran the two versions on the same 26 cases. More revised answers passed the check for giving a reason once. Fewer passed the check for ordered steps. Before treating that drop as a regression, I wanted to know whether the agent had changed what it told people to do or simply changed how it wrote the instructions.
+
 <div class="note-comparison note-comparison-lead">
 <div class="note-comparison-item"><strong>Safe order</strong>
 <blockquote><p>Wipe the old console only after verifying every retained save on the new one.</p></blockquote></div>
@@ -20,7 +22,7 @@ heroArt:
 <blockquote><p>Wipe the old console. Then verify every retained save on the new one.</p></blockquote></div>
 </div>
 
-Both instructions mention the wipe first. Follow the second and you could erase your only copy of a save. Those are illustrative examples. In a real eval case, I found a subtler problem. Two answers preserved the same prerequisite, and the ordering grader passed only one.
+Both hypothetical instructions mention the wipe first. Follow the second and you could erase your only copy of a save. In the replay, I found a subtler case. Two answers put the same prerequisite first, and the ordering grader passed only one.
 
 ## Wait for written permission
 
