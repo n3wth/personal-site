@@ -1,5 +1,4 @@
 .thinking-note.thinking-reading-page { max-width: 54rem; padding-block-start: clamp(2rem, 4vw, 3.75rem); }
-.thinking-note-intro .n3wth-site-page-header-copy { max-width: none; }
 .thinking-note-intro h1 {
   max-width: 25ch;
   font-size: clamp(var(--font-size-2xl), 4vw, var(--font-size-4xl));
@@ -8,7 +7,7 @@
   text-wrap: pretty;
   overflow-wrap: anywhere;
 }
-.thinking-note-intro .n3wth-site-description { max-width: 54ch; margin-block-start: .75rem; font-size: var(--font-size-lg); text-wrap: pretty; }
+.thinking-note-intro .thinking-note-deck { display: block; max-width: 54ch; font-size: var(--font-size-lg); text-wrap: pretty; }
 .thinking-note-meta {
   display: flex;
   flex-wrap: wrap;

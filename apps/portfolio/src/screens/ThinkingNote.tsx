@@ -24,7 +24,7 @@ function ThinkingNote({ note }: { note: Note }) {
   return (
     <article className="site-content-gutter thinking-note thinking-reading-page">
       <div className="thinking-note-intro">
-        <PageHeader spacing="compact" title={note.title} description={note.description || undefined} />
+        <PageHeader spacing="compact" title={note.title} description={note.description ? <span className="thinking-note-deck">{note.description}</span> : undefined} />
         <p className="thinking-note-meta">
           {note.date && <time dateTime={note.date}>{new Date(note.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}</time>}
           <span>{note.readingTime}</span>
