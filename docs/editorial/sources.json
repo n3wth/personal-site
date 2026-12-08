@@ -254,5 +254,37 @@
     "quality": "Next.js documentation of static export output. Supports one HTML file per route and hosting on any static file server; framework-specific.",
     "discoveredOn": "2026-09-18",
     "readVia": "Page fetched and read by a research subagent; quoted passage independently re-fetched and matched verbatim before review"
+  },
+  "egm-project": {
+    "title": "Elephant Goldfish Model",
+    "url": "https://github.com/google/elephant-goldfish-model",
+    "kind": "implementation",
+    "quality": "Public project repository describes the review workflow. It does not supply the private replay results.",
+    "discoveredOn": "2026-12-07",
+    "readVia": "Maintainer documentation read directly"
+  },
+  "agent-eval-guide": {
+    "title": "Demystifying evals for AI agents",
+    "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+    "kind": "guidance",
+    "quality": "Engineering guide illustrates multiple grader types in a single conversational-agent task.",
+    "discoveredOn": "2026-12-07",
+    "readVia": "Maintainer documentation read directly"
+  },
+  "harbor-record-replay": {
+    "title": "Harbor Record & Replay",
+    "url": "https://docs.harborframework.com/jobs/record-and-replay",
+    "kind": "implementation",
+    "quality": "Reference for recording workspace changes and the limits of observing rapid file writes.",
+    "discoveredOn": "2026-12-07",
+    "readVia": "Maintainer documentation read directly"
+  },
+  "egm-replay-score-image": {
+    "title": "Readability replay score excerpt",
+    "url": "https://r2.n3wth.com/thinking/egm-eval/2026-12/braintrust.webp?asset=1",
+    "kind": "dataset",
+    "quality": "Author-owned screenshot. Visible rows and aggregates only.",
+    "discoveredOn": "2026-12-07",
+    "readVia": "Original comparison inspected in the signed-in dashboard and published crop verified"
   }
 }

@@ -1,11 +1,72 @@
-.thinking-note { padding-block-start: 3rem; }
-.thinking-note-layout { display: grid; gap: 1.5rem; max-width: 72ch; margin: 1.5rem auto 3rem; }
+.thinking-note.thinking-reading-page { max-width: 54rem; padding-block-start: clamp(1.75rem, 3.5vw, 3.25rem); }
+.thinking-note:has(.note-cover) { padding-block-start: clamp(1rem, 2.5vw, 2.25rem); }
+.thinking-note-intro { max-width: 62rem; margin-inline: auto; text-align: center; }
+.thinking-note-intro .note-cover { display: block; max-width: none; height: clamp(8rem, 28vw, 26rem); object-fit: cover; margin-block-end: clamp(.75rem, 2vw, 1.5rem); }
+.thinking-note-intro h1 {
+  font-size: clamp(var(--font-size-2xl), 4vw, var(--font-size-4xl));
+  line-height: 1.12;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.thinking-note-details {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  column-gap: 1.25rem;
+  margin-block-start: .75rem;
+  font-size: var(--font-size-sm);
+}
+.thinking-note-intro .thinking-note-deck { max-width: 72ch; margin: .75rem auto 0; color: var(--ink-dim); font-size: var(--font-size-lg); line-height: 1.5; text-wrap: balance; }
+.thinking-note-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: .65rem;
+  color: var(--ink-dim);
+  font-size: var(--font-size-sm);
+}
+.thinking-note-meta > * + *::before { content: '·' / ''; margin-inline-end: .65rem; }
+.thinking-note-stage { text-transform: capitalize; }
+.thinking-note-topics { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; column-gap: .75rem; }
+.thinking-note-topics a { display: inline-flex; min-height: 44px; align-items: center; color: var(--ink-dim); font: inherit; text-decoration: none; }
+.thinking-note-topics a:is(:hover, :focus-visible) { color: var(--ink); }
+@media (min-width: 46rem) {
+  .thinking-note-topics { position: relative; padding-inline-start: 1.25rem; }
+  .thinking-note-topics::before { content: ''; position: absolute; inset-inline-start: 0; height: 1rem; border-inline-start: 1px solid var(--color-border); }
+}
+.thinking-note-layout { display: grid; grid-template-columns: minmax(0, 68ch); justify-content: center; gap: 1.25rem; margin-block: 1.25rem 4rem; }
+.thinking-note-rail { display: none; }
+@media (min-width: 70rem) {
+  .thinking-note.thinking-note-long { max-width: 75rem; }
+  .thinking-note-long .thinking-note-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 68ch) minmax(0, 1fr); column-gap: clamp(2.25rem, 3.5vw, 3rem); }
+  .thinking-note-long .thinking-note-body { grid-column: 2; grid-row: 1; }
+  .thinking-note-long .thinking-note-outline { display: none; }
+  .thinking-note-long .thinking-note-rail {
+    display: block;
+    grid-column: 3;
+    grid-row: 1;
+    align-self: start;
+    position: sticky;
+    top: 2rem;
+    max-height: calc(100vh - 4rem);
+    overflow-y: auto;
+    color: var(--ink-dim);
+    font-size: var(--font-size-sm);
+  }
+  .thinking-note-rail p { margin-block-end: .75rem; font-weight: 600; }
+  .thinking-note-rail a { display: block; padding-block: .35rem; }
+  .thinking-note-rail a:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: .2em; }
+}
+.thinking-note-outline { border-block-start: 1px solid var(--color-border); }
 .thinking-note-outline summary { min-height: 44px; cursor: pointer; }
 .thinking-note-outline summary::after { content: '+' / ''; }
 .thinking-note-outline[open] summary::after { content: '−' / ''; }
 .thinking-note-outline summary::-webkit-details-marker { display: none; }
 .thinking-note-outline nav a { display: block; width: fit-content; }
-.thinking-note-prose { max-width: 72ch; line-height: 1.75; overflow-wrap: anywhere; }
+.thinking-note-prose { line-height: 1.75; overflow-wrap: anywhere; }
+.thinking-note-prose > :first-child { margin-block-start: 0; }
 .thinking-note-prose :is(h2, h3, h4) { scroll-margin-top: 7rem; margin-block: 2em 0.75em; font-weight: 600; }
 .thinking-note-prose h2 { font-size: var(--font-size-xl); }
 .thinking-note-prose h3 { font-size: var(--font-size-lg); }
@@ -19,12 +80,115 @@
 .thinking-note-prose a { text-decoration: underline; text-underline-offset: 0.2em; }
 .thinking-note-prose :is(h2, h3, h4) a { text-decoration: none; }
 .thinking-note-prose :is(h2, h3, h4) a:is(:hover, :focus-visible) { text-decoration: underline; }
-.thinking-note-prose :is(pre, table) { max-width: 100%; overflow-x: auto; }
+.thinking-note-prose :is(pre, .table-scroll) { max-width: 100%; overflow-x: auto; }
 .thinking-note-prose pre { padding: 1rem; background: var(--color-background-muted); }
-.thinking-note-prose table { display: block; }
-.thinking-note-prose :is(th, td) { padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--color-border); }
+.thinking-note-prose table { width: 100%; border-collapse: collapse; overflow-wrap: normal; }
+.thinking-note-prose :is(th, td) { padding: .75rem; border-bottom: 1px solid var(--color-border); text-align: start; vertical-align: top; }
+.thinking-note-prose th { background: var(--color-background-muted); font-weight: 600; }
+.thinking-note-prose .table-scroll > table { margin-block: 0; }
+.thinking-note-prose .table-scroll { margin-block: 1.5rem; }
+.thinking-note-prose blockquote { padding: 1rem 1.25rem; background: var(--color-background-muted); }
+.thinking-note-prose blockquote > :first-child { margin-block-start: 0; }
+.thinking-note-prose blockquote > :last-child { margin-block-end: 0; }
+.thinking-note-prose .note-comparison {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: .75rem;
+  margin-block: 1.5rem;
+}
+.thinking-note-prose > .note-comparison:first-child { margin-block-start: 0; }
+.thinking-note-prose .note-comparison blockquote { margin: 0; font-size: var(--font-size-lg); line-height: 1.5; }
+.thinking-note-prose .note-comparison-item {
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+  padding: 1rem 1.25rem;
+  background: var(--color-background-muted);
+  border-radius: var(--radius-element);
+}
+.thinking-note-prose .note-comparison-item blockquote { flex: 1; padding: 0; background: none; }
+.thinking-note-prose .note-comparison-item dl { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin: 0; font-size: var(--font-size-sm); }
+.thinking-note-prose .note-comparison-item dt { color: var(--ink-dim); }
+.thinking-note-prose .note-comparison-item dd { margin: 0; font-weight: 600; }
+.thinking-note-prose .note-comparison-lead {
+  gap: 1px;
+  border: 1px solid var(--color-border);
+  background: var(--color-border);
+  border-radius: var(--radius-element);
+  overflow: hidden;
+}
+.note-comparison-lead .note-comparison-item { gap: .5rem; padding: clamp(1rem, 3vw, 1.5rem); border-radius: 0; }
+.note-comparison-lead .note-comparison-item > strong { color: var(--ink-dim); font-size: var(--font-size-sm); }
 .thinking-note-prose img { max-width: 100%; height: auto; }
-.thinking-note-prose .callout { padding: 1rem; margin-block: 1.5rem; background: var(--color-background-muted); }
+.thinking-note-prose figure { margin: 2rem 0; }
+.thinking-note-prose figure a { display: block; }
+.thinking-note-prose figure img { display: block; }
+.thinking-note-prose .research-figure img { width: 100%; border-radius: var(--radius-element); }
+.thinking-note-prose figcaption { margin-block-start: .75rem; color: var(--ink-dim); font-size: var(--font-size-sm); }
+.thinking-note-prose .note-bar-chart { padding: clamp(1rem, 3vw, 1.5rem); background: var(--color-background-muted); border-radius: var(--radius-element); }
+.note-bar-chart figcaption:first-child { margin-block: 0 1.25rem; }
+.note-bar-chart dl { display: grid; gap: 1rem; margin: 0; }
+.note-bar-chart dt { margin-block-end: .25rem; font-weight: 600; }
+.note-bar-chart dd {
+  display: grid;
+  grid-template-columns: 3.75rem minmax(0, 1fr) max-content;
+  align-items: center;
+  gap: .75rem;
+  margin: 0;
+  font-size: var(--font-size-sm);
+}
+.note-bar-chart dd span { color: var(--ink-dim); }
+.note-bar-chart dd strong { min-width: 2ch; text-align: end; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.note-bar-chart meter {
+  --bar-fill: var(--ink-dim);
+  appearance: none;
+  width: 100%;
+  height: .5rem;
+  background: var(--color-border);
+}
+.note-bar-chart dd:last-child meter { --bar-fill: var(--color-accent); }
+.note-bar-chart meter::-webkit-meter-bar { height: 100%; border: 0; border-radius: 0; background: var(--color-border); }
+.note-bar-chart meter::-webkit-meter-optimum-value { border-radius: 0; background: var(--bar-fill); }
+.note-bar-chart meter::-moz-meter-bar { background: var(--bar-fill); }
+.grader-flow-input,
+.grader-flow-checks > div {
+  background: var(--color-background-muted);
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-element);
+}
+.grader-flow-input { text-align: center; font-weight: 600; }
+.grader-flow-checks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  position: relative;
+  margin: 0;
+  padding-block-start: 2rem;
+}
+.grader-flow-checks::before {
+  content: '';
+  position: absolute;
+  inset: 0 50% auto auto;
+  height: 1rem;
+  border-inline-start: 1px solid var(--ink-dim);
+}
+.grader-flow-checks::after {
+  content: '';
+  position: absolute;
+  inset: 1rem calc(25% - .25rem) auto;
+  height: 1rem;
+  border: 1px solid var(--ink-dim);
+  border-block-end: 0;
+}
+.grader-flow-checks dt { font-size: var(--font-size-lg); font-weight: 600; }
+.grader-flow-checks dd { margin: .25rem 0 0; color: var(--ink-dim); line-height: 1.5; }
+@media (max-width: 34rem) {
+  .grader-flow-checks { grid-template-columns: 1fr; padding-block-start: 1rem; }
+  .grader-flow-checks::after { display: none; }
+}
+.thinking-note-prose :is(.callout, details) { padding: 1rem 1.25rem; margin-block: 1.5rem; background: var(--color-background-muted); }
+.thinking-note-prose summary { cursor: pointer; }
+.thinking-note-prose .callout-content > :last-child { margin-block-end: 0; }
 .thinking-note-prose .callout-title { font-weight: 600; }
 .thinking-note-prose .contains-task-list { list-style: none; padding-inline-start: 0; }
 .thinking-reading-page { max-width: 48rem; margin-inline: auto; }

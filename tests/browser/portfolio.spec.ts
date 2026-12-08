@@ -378,7 +378,7 @@ test('Thinking notes keep local links, topics, anchors and browser Back', async 
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://n3wth.com/thinking/frameworks/5-whys')
   await expect(page.locator('.thinking-note-prose img').first()).toBeVisible()
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
-  await page.getByRole('navigation', { name: 'Note topics' }).getByRole('link', { name: 'strategy', exact: true }).click()
+  await page.getByRole('navigation', { name: 'Note topics' }).getByRole('link', { name: '#strategy', exact: true }).click()
   await expect(page).toHaveURL(/\/thinking\?topic=strategy#notes$/)
   await expect(page.getByLabel('Search writing', { exact: true })).toBeVisible()
   await page.getByLabel('Search writing', { exact: true }).fill('5 Whys')

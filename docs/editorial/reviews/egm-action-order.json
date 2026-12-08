@@ -1,0 +1,59 @@
+{
+  "id": "egm-action-order",
+  "contentPath": "apps/portfolio/content/The Eval Score Went Up.md",
+  "contentSha256": "a81193cc72da3c296b0356a15643d4b650ce03e023d22dfd4c5fb5ec519ad3d8",
+  "reviewedAt": "2026-12-07",
+  "reviewer": "Codex editorial pass against saved replay artifacts and public implementation references",
+  "decision": "pass",
+  "scores": {
+    "originality": 5,
+    "usefulness": 4,
+    "evidence": 4,
+    "clarity": 5,
+    "limitations": 4
+  },
+  "publicSafe": true,
+  "brandsChecked": true,
+  "internalLinksChecked": true,
+  "claimsComplete": true,
+  "reviewNotes": "The private readability-final replay report and saved permit-hold and venue-proceed answer pairs underpin the original examples and metrics. The approval harness records are separate. Public sources support the mechanisms and design options only. The replay reused cases and compares two local candidates. It provides no estimate of production risk.",
+  "claims": [
+    {
+      "text": "which reviews drafts and decisions",
+      "kind": "sourced",
+      "sourceId": "egm-project",
+      "sourcePassage": "Design with an elephant. Review with a goldfish.",
+      "limitation": "The public repository describes the tool, not the two local candidates.",
+      "verdict": "supported"
+    },
+    {
+      "text": "shows how to grade communication, final state, and tool calls separately",
+      "kind": "sourced",
+      "sourceId": "agent-eval-guide",
+      "sourcePassage": "The conversational-agent example grades empathy and clarity with an LLM rubric, refund state with a state check, and verify_identity and process_refund with tool-call assertions.",
+      "limitation": "An illustrative grading configuration, not a replication of this replay.",
+      "verdict": "supported"
+    },
+    {
+      "text": "Its recorder can group rapid writes",
+      "kind": "sourced",
+      "sourceId": "harbor-record-replay",
+      "sourcePassage": "Rapid writes to one file can be observed together.",
+      "limitation": "This is a recorder limit, not a claim about the local approval harness implementation.",
+      "verdict": "supported"
+    },
+    {
+      "text": "These are proposed tests for the next rubric.",
+      "kind": "recommendation",
+      "rationale": "Two formulations preserve the dependency and one reverses it. All three are illustrative and were not scored in the saved replay."
+    },
+    {
+      "text": "The upper value in each cell is the revised run.",
+      "kind": "sourced",
+      "sourceId": "egm-replay-score-image",
+      "sourcePassage": "The crop shows ordering averages of 57.69% above 76.92% and release averages of 96.15% above 92.31%. The saved replay independently identifies the revised counts as 15/26 and 25/26.",
+      "limitation": "The screenshot is a partial grid and does not establish how the grader interprets an answer.",
+      "verdict": "supported"
+    }
+  ]
+}

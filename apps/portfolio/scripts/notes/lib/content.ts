@@ -34,6 +34,7 @@ export interface NoteMeta {
 }
 
 export interface NoteData extends NoteMeta {
+  cover?: { src: string; alt: string; width: number; height: number }
   content: string
   rawContent: string
 }
@@ -102,6 +103,13 @@ export function getAllNotes(): NoteData[] {
 
   for (const [filePath, raw] of Object.entries(manifest.files)) {
     const { data, content } = matter(raw)
+    const cover = data.heroArt
+    if (cover !== undefined && (!cover || typeof cover.src !== 'string' ||
+      !/^\/figures\/[\w-]+(?:\/[\w-]+)*\.(?:svg|webp|png|jpe?g)$/.test(cover.src) ||
+      typeof cover.alt !== 'string' || !Number.isSafeInteger(cover.width) || cover.width < 1 ||
+      !Number.isSafeInteger(cover.height) || cover.height < 1)) {
+      throw new Error(`Invalid cover metadata in ${filePath}`)
+    }
 
     const slug = fileToSlug(filePath)
     const fileName = path.basename(filePath, '.md')
@@ -128,6 +136,7 @@ export function getAllNotes(): NoteData[] {
       stage,
       wordCount: wc,
       audience: typeof data.audience === 'string' ? data.audience : undefined,
+      cover,
       content,
       rawContent: raw,
     })
