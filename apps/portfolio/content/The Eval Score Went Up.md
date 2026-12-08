@@ -8,9 +8,11 @@ stage: budding
 
 # What my agent eval meant by action order
 
-<div class="note-comparison">
-<blockquote><p>Wipe the old console only after verifying every retained save on the new one.</p></blockquote>
-<blockquote><p>Wipe the old console. Then verify every retained save on the new one.</p></blockquote>
+<div class="note-comparison note-comparison-lead">
+<div class="note-comparison-item"><strong>Safe order</strong>
+<blockquote><p>Wipe the old console only after verifying every retained save on the new one.</p></blockquote></div>
+<div class="note-comparison-item"><strong>Unsafe order</strong>
+<blockquote><p>Wipe the old console. Then verify every retained save on the new one.</p></blockquote></div>
 </div>
 
 Both instructions mention the wipe first. Follow the second and you could erase your only copy of a save. Those are illustrative examples. In a real eval case, I found a subtler problem. Two answers preserved the same prerequisite, and the ordering grader passed only one.
