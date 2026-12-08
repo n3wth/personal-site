@@ -86,7 +86,7 @@ Hero light follows each page's structure: Work carries signals through planes, A
 
 Thinking is the vertical-alignment exception: its tree grows from the bottom edge of the first viewport. Anchor the roots to the hero floor while other motifs remain centered between navigation and copy.
 
-Work uses a shorter opening stage with translucent SVG panes and a clear Liquid Glass lens across them. Keep the title, introduction, and Liquid Glass résumé button together below it. Show experience in compact cards with ordinary headings and dates. Use two columns where space permits.
+Work uses a shorter opening stage with translucent SVG panes. Keep the title, introduction, and Liquid Glass résumé button together below it. Show experience in compact cards with ordinary headings and dates. Use two columns where space permits.
 
 Extend each motif naturally beyond its frame: Work currents and Art ripples reach the sides, Projects' central thread passes through the top and bottom, Library's bundled page edges continue downward, and Contact's two forms connect outward. Clip extensions at the hero boundary and keep text legible with a flat canvas-colored backing directly behind the copy.
 
