@@ -825,11 +825,6 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
             </div>
           )}
           </div>
-          {flat.length > 0 && <div className="command-palette-keyboard" aria-hidden="true">
-            <span><kbd>↑</kbd><kbd>↓</kbd> Move</span>
-            <span><kbd>↵</kbd> Open</span>
-            <span><kbd>Esc</kbd> Close</span>
-          </div>}
         </div>
       </div>
     </div>

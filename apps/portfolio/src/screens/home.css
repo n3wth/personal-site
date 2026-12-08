@@ -21,12 +21,14 @@
   text-wrap: balance;
 }
 .home-intro .home-summary { margin-block-start: var(--spacing-3); max-inline-size: 40ch; text-wrap: balance; }
-.home-intro-links { display: flex; flex-wrap: wrap; gap: var(--spacing-2); margin-block-start: var(--spacing-3); }
+.home-intro-links { display: flex; flex-wrap: wrap; gap: var(--spacing-3); margin-block-start: var(--spacing-4); }
 .home-intro-links a { background-color: var(--bg-raise); border: 1px solid var(--rail-strong); color: var(--ink); }
 .home-intro-links a:hover { background-color: color-mix(in srgb, var(--bg-raise), var(--ink) 12%); }
 .home-intro-links a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 @media (min-width: 900px) {
   .home-artwork .home-contours { transform: translate(39%, 16svh) scale(1.1); }
+  .home-intro .home-summary { margin-block-start: var(--spacing-4); }
+  .home-intro-links { margin-block-start: var(--spacing-6); }
 }
 @media (max-width: 899px) {
   .home-opening-scene {

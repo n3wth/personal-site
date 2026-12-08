@@ -31,8 +31,6 @@
 @media (min-width: 1024px) {
   .portfolio-navigation {
     --n3wth-site-navigation-border: transparent;
-    --n3wth-site-navigation-desktop-link-margin: var(--spacing-5);
-    --n3wth-site-navigation-desktop-action-margin: var(--spacing-3);
     --n3wth-site-navigation-desktop-link-padding: var(--spacing-1);
     --n3wth-site-navigation-desktop-link-background: var(--portfolio-glass);
     --n3wth-site-navigation-desktop-link-position: relative;
@@ -75,8 +73,15 @@
   from { opacity: 0; translate: 0 -4px; scale: .985; }
   to { opacity: 1; translate: 0; scale: 1; }
 }
-@media (scripting: enabled), (min-width: 1024px) {
+@media (width < 1024px) and (scripting: enabled) {
   .portfolio-navigation { position: absolute; }
+}
+@media (min-width: 1024px) {
+  .portfolio-navigation[data-scrolled='true'] {
+    border-radius: 28px;
+    background: var(--portfolio-glass-panel);
+    backdrop-filter: var(--portfolio-glass-filter);
+  }
 }
 .portfolio-footer { --n3wth-site-footer-link-gap: var(--spacing-2); }
 .portfolio-subscribe-trigger {
@@ -631,27 +636,6 @@ body {
 .command-palette-hint { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; color: var(--ink-dim); }
 .command-palette-empty { padding: var(--spacing-6) var(--spacing-4); }
 .command-palette-empty p + p { margin-top: var(--spacing-2); font-size: var(--font-size-sm); }
-.command-palette-keyboard { display: none; }
-
-@media (hover: hover) and (pointer: fine) and (min-height: 480px) {
-  .command-palette-keyboard {
-    display: flex;
-    flex-shrink: 0;
-    justify-content: flex-end;
-    gap: var(--spacing-4);
-    padding: var(--spacing-2) var(--spacing-4);
-    border-top: 1px solid var(--rail);
-    color: var(--ink-dim);
-    font-size: var(--font-size-sm);
-  }
-  .command-palette-keyboard kbd {
-    margin-inline-end: var(--spacing-1);
-    padding-inline: var(--spacing-1);
-    border: 1px solid var(--rail);
-    border-radius: var(--radius-inner);
-  }
-}
-
 .command-palette-body {
   display: flex;
   flex-direction: column;

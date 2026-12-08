@@ -775,6 +775,8 @@ test('the top navigation stays visible and receives pointer input during transit
   } else {
     const destinations = await page.locator('#primary-navigation').boundingBox()
     const identity = await brand.boundingBox()
+    const header = await page.locator('.n3wth-site-navigation-island').boundingBox()
+    expect(Math.abs(destinations!.x + destinations!.width / 2 - header!.x - header!.width / 2)).toBeLessThan(2)
     expect(Math.abs(destinations!.y + destinations!.height / 2 - identity!.y - identity!.height / 2)).toBeLessThan(2)
     await page.locator('#hold-route-transition').evaluate(style => style.remove())
   }

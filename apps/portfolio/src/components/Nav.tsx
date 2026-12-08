@@ -28,6 +28,7 @@ export function Nav({ onOpenSearch, searchOpen = false, pathname = '/' }: NavPro
       id="portfolio-header"
       className="portfolio-navigation"
       data-compact-panel
+      data-split-desktop
       data-glass-controls
       navigationId="primary-navigation"
       controlsReady={ready}
