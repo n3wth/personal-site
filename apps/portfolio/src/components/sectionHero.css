@@ -23,6 +23,11 @@
 .portfolio-story-description {
   margin-block-start: var(--spacing-3);
   max-inline-size: 43ch;
+  text-wrap: balance;
+}
+
+.portfolio-story-hero[data-story='thinking'] .portfolio-story-description {
+  max-inline-size: 64ch;
 }
 
 .portfolio-story-hero > .section-story {
@@ -43,6 +48,9 @@
 
 @media (min-width: 1024px) {
   .portfolio-story-hero { --story-top-space: calc(96px + env(safe-area-inset-top)); }
+  .portfolio-story-hero > .section-story--thinking svg {
+    --story-size: min(112vw, 123cqh);
+  }
   .portfolio-story-hero > .section-story:not(.section-story--thinking, .section-story--art) svg {
     --story-size: min(78vw, 110cqh);
   }

@@ -47,6 +47,11 @@
     "ogImage": "/og/hero-library.png"
   },
   {
+    "path": "graph",
+    "title": "Site graph — Oliver Newth",
+    "description": "A map of pages on n3wth.com and the facts each one states."
+  },
+  {
     "path": "contact",
     "title": "Contact — Oliver Newth",
     "description": "Product, AI safety, or LED art. Coffee if you're in San Francisco.",

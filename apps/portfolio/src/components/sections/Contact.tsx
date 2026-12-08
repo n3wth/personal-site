@@ -1,7 +1,7 @@
 import { ArrowUpRight } from 'lucide-react'
-import { Button } from '@n3wth/ui/primitives'
 import { siteConfig, sections } from '../../data/content'
 import { SectionHeader } from '../Frame'
+import { GlassButton } from '../liquid-glass/glass-button'
 import './contact.css'
 import { track } from '../../lib/analytics'
 
@@ -16,22 +16,23 @@ export function Contact() {
         description="For collaborations and general inquiries, email me or find me on LinkedIn."
       >
         <div className="contact-invitation-actions">
-          <Button
-            label={siteConfig.email}
-            variant="primary"
-            size="md"
-            href={`mailto:${siteConfig.email}`}
-            clickAction={() => track('contact_intent', { ...contactEventProps, method: 'email' })}
-            endContent={<ArrowUpRight size={16} strokeWidth={1.5} aria-hidden="true" />}
-          />
-          <Button
-            label="LinkedIn"
-            variant="secondary"
-            size="md"
-            href={siteConfig.social.linkedin}
-            rel="me noopener"
-            clickAction={() => track('contact_intent', { ...contactEventProps, method: 'linkedin' })}
-          />
+          <GlassButton asChild size="lg" material="tinted" pull={false} icon={<ArrowUpRight aria-hidden="true" />}>
+            <a
+              href={`mailto:${siteConfig.email}`}
+              onClick={() => track('contact_intent', { ...contactEventProps, method: 'email' })}
+            >
+              {siteConfig.email}
+            </a>
+          </GlassButton>
+          <GlassButton asChild size="lg" material="tinted" pull={false} icon={<ArrowUpRight aria-hidden="true" />}>
+            <a
+              href={siteConfig.social.linkedin}
+              rel="me noopener"
+              onClick={() => track('contact_intent', { ...contactEventProps, method: 'linkedin' })}
+            >
+              LinkedIn
+            </a>
+          </GlassButton>
         </div>
       </SectionHeader>
     </section>

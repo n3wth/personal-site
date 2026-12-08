@@ -60,7 +60,8 @@ for (const note of notes) {
     .map(slug => ({ title: notesBySlug.get(slug).title, href: notePath(slug) }))
   edges.push(...outgoing.map(link => ({ source: meta.href, target: link.href })))
   const backlinks = getBacklinksForSlug(note.slug).map(link => ({ ...link, href: notePath(link.slug) }))
-  write(resolve(output, `notes/${note.slug}.json`), { ...meta, html, headings: extractHeadings(html), outgoing, backlinks })
+  if (note.cover && !existsSync(resolve(root, `public${note.cover.src}`))) throw new Error(`Missing cover ${note.cover.src} in ${note.slug}`)
+  write(resolve(output, `notes/${note.slug}.json`), { ...meta, cover: note.cover, html, headings: extractHeadings(html), outgoing, backlinks })
   index.push(meta)
 }
 index.sort((a, b) => a.title.localeCompare(b.title))

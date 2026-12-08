@@ -1,6 +1,11 @@
 ---
 title: "Astryx vs shadcn: which design system for LLM-written UI"
 description: "Compare Astryx, shadcn and Angular Material by component ownership, with a working React outline example and the limits of type-level accessibility checks."
+heroArt:
+  src: /figures/thinking-covers/ownership.svg
+  alt: "Three strands take distinct routes across a shared field."
+  width: 1440
+  height: 410
 tags: [technology, engineering, design, development]
 date: 2026-07-14
 updated: 2026-09-25

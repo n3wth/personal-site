@@ -1,9 +1,10 @@
 import { withTheme } from '../components/withTheme'
-import { Github } from 'lucide-react'
+import { ArrowRight, Github } from 'lucide-react'
 import { SiteHeading } from '@n3wth/ui/site'
 import { projects, sections } from '../data/content'
 import { ProjectVisual } from '../components/ProjectVisual'
 import { SectionHeader } from '../components/Frame'
+import { GlassButton } from '../components/liquid-glass/glass-button'
 
 const featuredIds = ['r3', 'ui']
 
@@ -23,7 +24,11 @@ function Projects() {
             <p className="project-purpose">{project.question}</p>
             <p>{project.description}</p>
             <div className="project-actions">
-              {project.docs && <a href={project.docs}>Documentation</a>}
+              {project.docs && (
+                <GlassButton asChild size="lg" material="tinted" pull={false} icon={<ArrowRight aria-hidden="true" />}>
+                  <a href={project.docs}>Documentation</a>
+                </GlassButton>
+              )}
             </div>
           </div>
           <ProjectVisual slug={slug} />

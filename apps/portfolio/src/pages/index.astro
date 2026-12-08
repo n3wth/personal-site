@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/SiteLayout.astro'
 import Content from '../screens/Home'
+import HomeActions from '../components/HomeActions'
 import { SiteHeading, SiteText } from '@n3wth/ui/site'
 import { installations, projects, sections } from '../data/content'
 import articles from '../data/article-index.json'
@@ -11,7 +12,7 @@ const project = projects.find(item => item.id === 'r3')!
 const essay = articles.find(item => item.id === 'field-guide')!
 ---
 <Layout {...meta}>
-  <Content />
+  <Content><HomeActions client:load /></Content>
   <section class="home-selection site-content-gutter" aria-labelledby="home-selection-title">
     <SiteHeading id="home-selection-title" level={2}>Selected work and writing</SiteHeading>
     <div class="home-selection-grid">
@@ -50,7 +51,7 @@ const essay = articles.find(item => item.id === 'field-guide')!
   .home-selection { padding-block: var(--spacing-8) var(--spacing-12); }
   .home-selection-grid { margin-block-start: var(--spacing-6); }
   .home-installation { display: grid; gap: var(--spacing-3); align-items: center; }
-  .home-installation img { display: block; width: 100%; height: auto; }
+  .home-installation img { display: block; width: 100%; height: auto; border-radius: var(--radius-element); }
   .home-installation-location { margin-block-start: var(--spacing-2); }
   .home-selection a {
     display: inline-flex;

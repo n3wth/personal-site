@@ -33,7 +33,11 @@ function WorkStory() {
   return <>
     {Array.from({ length: 7 }, (_, i) => <LitStoryLine key={i} seed={i + 10}
       d={`M -2400 ${170 + i * 28} H -100 C 280 ${170 + i * 28}, 480 ${475 + i * 20}, 790 ${370 + i * 20} S 1150 ${180 + i * 28}, 1500 ${220 + i * 28} S 2500 ${300 + i * 28}, 3600 ${220 + i * 28}`} />)}
-    {Array.from({ length: 5 }, (_, i) => <g key={i} data-story-light={i * 2} className="section-story__plane" style={phase(i)}>
+    {Array.from({ length: 5 }, (_, i) => <g key={i} data-story-light={i * 2} className="section-story__plane" style={{
+      ...phase(i),
+      '--story-surface': `color-mix(in srgb, color-mix(in srgb, var(--story-cool), var(--story-warm) ${i * 11}%), transparent 72%)`,
+      '--story-surface-opacity': 1,
+    } as CSSProperties}>
       <LitStoryLine seed={i + 3} surface d={`M ${690 + i * 40} ${580 - i * 10} V ${190 + i * 24} L ${950 + i * 32} ${105 + i * 26} V ${480 + i * 8} Z`} />
     </g>)}
   </>
@@ -177,7 +181,7 @@ function ContactStory() {
 const stories = { work: WorkStory, art: ArtStory, thinking: ThinkingStory, projects: ProjectsStory, library: LibraryStory, contact: ContactStory }
 const storyBounds: Record<SectionStoryKind, string> = {
   work: '575 32.5 620 620',
-  art: '458 50 760 760',
+  art: '420 50 760 760',
   thinking: '460 -25 860 860',
   projects: '-20 -55 760 760',
   library: '465 55 690 690',

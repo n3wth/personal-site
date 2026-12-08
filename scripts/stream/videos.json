@@ -1,0 +1,25 @@
+[
+  {
+    "slug": "n3wth",
+    "aliases": ["da8baaf9360d8d17286dc538288766f6"],
+    "title": "n3wth.com walkthrough",
+    "description": "A video walkthrough of n3wth.com.",
+    "socialTitle": "n3wth",
+    "imageAlt": "Frame from the n3wth video",
+    "playerLabel": "n3wth.com walkthrough, 4K upscale",
+    "playbackId": "LxTBpALOI8Z6CyypDglNsYcAr9TdqzCAiQtgk02vjlaY",
+    "width": 3052,
+    "height": 2160,
+    "posterTime": 3,
+    "comparison": {
+      "plusPlaybackId": "57CqXTioZbz5jIB6xn02LIOMKjiFABVo55l4cv02T9twU",
+      "minResolution": "2160p"
+    },
+    "original": {
+      "key": "videos/n3wth.mp4",
+      "filename": "n3wth.mp4",
+      "width": 2370,
+      "height": 1678
+    }
+  }
+]

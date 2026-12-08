@@ -42,11 +42,15 @@ export function Footer() {
       </button>
     </dialog>
   </>} links={<>
-      <a href="/contact">Contact</a>
-      <a href="/support">Support</a>
-      <a href={siteConfig.social.github} onClick={() => trackOutbound(siteConfig.social.github, 'footer')}>GitHub</a>
-      <a href="/privacy">Privacy</a>
-      <a href="/terms">Terms</a>
+      <div className="portfolio-footer-group">
+        <a href="/contact">Contact</a>
+        <a href="/support">Support</a>
+        <a href={siteConfig.social.github} onClick={() => trackOutbound(siteConfig.social.github, 'footer')}>GitHub</a>
+      </div>
+      <div className="portfolio-footer-group">
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+      </div>
   </>} />
 }
 

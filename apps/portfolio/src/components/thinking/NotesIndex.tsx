@@ -1,6 +1,5 @@
 import { useEffect, useRef, useSyncExternalStore } from 'react'
 import { withTheme } from '../withTheme'
-import { shipReviewPath } from '../../lib/shipReview'
 import { useHydrated, useQueryString } from '../../lib/navigation'
 import { Icon, Selector, TextInput } from '@n3wth/ui/primitives'
 import articleMeta from '../../data/article-index.json'
@@ -90,10 +89,6 @@ export function NotesIndex() {
       navigate(link.href)
       if (link.hasAttribute('data-clear-filters')) searchRef.current?.querySelector('input')?.focus({ preventScroll: true })
     }} className="site-content-gutter writing-index">
-      <p className="writing-tool">
-        <a href={shipReviewPath}>Before You Ship</a>
-        <span>Get an acceptance test for an AI feature.</span>
-      </p>
       <div className="writing-search" ref={searchRef}>
         <TextInput className="writing-control" label="Search writing" isDisabled={!ready} isLabelHidden placeholder="Search writing" size="lg" width="100%" startIcon={<Icon icon="search" size="sm" color="secondary" />} value={query} onChange={value => update({ q: value }, true)} />
       </div>

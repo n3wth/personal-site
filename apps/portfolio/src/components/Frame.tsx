@@ -12,7 +12,7 @@ interface SectionHeaderProps {
 
 export function SectionHeader({ title, story, description, children }: SectionHeaderProps) {
   return (
-    <header className="portfolio-story-hero">
+    <header className="portfolio-story-hero" data-story={story}>
       <SectionStory kind={story} />
       <div className="portfolio-story-copy">
         <SiteHeading className="portfolio-story-title" variant="page">{title}</SiteHeading>

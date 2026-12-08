@@ -1,6 +1,11 @@
 ---
 title: "Keep your notes in the repo"
 description: "For a personal digital garden, markdown in git beats a database. The vault is the source of truth, git is the history, and static output is the fastest thing you can serve."
+heroArt:
+  src: /figures/thinking-covers/source-and-projections.svg
+  alt: "A single bundle of lines branches into several outputs."
+  width: 1440
+  height: 410
 tags: [knowledge-management, digital-garden, architecture]
 date: 2026-09-18
 stage: seedling
