@@ -1,5 +1,5 @@
 import { ArrowUpRight } from 'lucide-react'
-import { Button } from '@n3wth/ui/primitives'
+import { GlassButton } from '../liquid-glass/glass-button'
 import { track } from '../../lib/analytics'
 import { SiteSection, SiteHeading } from '@n3wth/ui/site'
 
@@ -36,13 +36,11 @@ export default function Support() {
       <SiteSection className="site-content-gutter">
         <SiteHeading level={2}>Support</SiteHeading>
         <p className="mt-4 mb-6 max-w-2xl">For help with a project, include its name, what you expected, and what happened. Screenshots and steps to reproduce the problem help. Leave out passwords and private data.</p>
-          <Button
-            label="support@n3wth.com"
-            variant="primary"
-            href="mailto:support@n3wth.com"
-            clickAction={() => track('support_contact_clicked', { project: 'all', channel: 'email' })}
-            endContent={<ArrowUpRight size={16} strokeWidth={1.5} aria-hidden="true" />}
-          />
+        <GlassButton asChild size="lg" material="tinted" pull={false} icon={<ArrowUpRight aria-hidden="true" />}>
+          <a href="mailto:support@n3wth.com" onClick={() => track('support_contact_clicked', { project: 'all', channel: 'email' })}>
+            support@n3wth.com
+          </a>
+        </GlassButton>
         <ul className="contact-support-list">
           {projects.map((project) => (
             <li

@@ -1,5 +1,7 @@
 import { Fragment } from 'react'
+import { ArrowDown } from 'lucide-react'
 import { SectionHeader } from '../Frame'
+import { GlassButton } from '../liquid-glass/glass-button'
 import './art.css'
 import {
   installations,
@@ -83,7 +85,9 @@ export function Creative() {
   return (
     <section aria-label="Art" className="art-exhibition">
       <SectionHeader story="art" title={sections.art.name} description={sections.art.description}>
-        <a className="art-exhibition-link link-underline" href={`#${opener.id}`}>See {opener.title}</a>
+        <GlassButton asChild size="lg" material="tinted" pull={false} icon={<ArrowDown aria-hidden="true" />}>
+          <a className="art-exhibition-link" href={`#${opener.id}`}>See {opener.title}</a>
+        </GlassButton>
       </SectionHeader>
       <figure id={opener.id} className="art-opening m-0">
         <div className="art-opening-scene">

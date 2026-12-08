@@ -58,10 +58,6 @@
   .art-work-image img { height: auto; aspect-ratio: 4 / 3; }
 }
 .art-exhibition-link {
-  display: inline-flex;
-  align-items: center;
-  min-block-size: 44px;
+  inline-size: fit-content;
   margin-block-start: var(--spacing-2);
-  text-decoration: underline;
-  text-underline-offset: .25em;
 }

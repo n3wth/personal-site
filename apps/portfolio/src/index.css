@@ -17,6 +17,10 @@
 
 /* Fonts are supplied by @n3wth/ui/site.css. */
 
+.portfolio-glass-action { background-color: var(--bg-raise); border: 1px solid var(--rail-strong); color: var(--ink); }
+.portfolio-glass-action:hover { background-color: color-mix(in srgb, var(--bg-raise), var(--ink) 12%); }
+.portfolio-glass-action:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
 .portfolio-navigation {
   --n3wth-site-navigation-background: transparent;
   --n3wth-site-navigation-panel: var(--portfolio-glass-panel);

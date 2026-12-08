@@ -1,8 +1,4 @@
-.contact-invitation-actions { display: grid; justify-items: start; gap: var(--spacing-2); margin-block-start: var(--spacing-6); }
-.contact-invitation-actions > a { display: inline-flex; align-items: center; min-block-size: 44px; text-decoration: underline; text-underline-offset: .25em; }
-.contact-invitation-actions > a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
-.contact-mail { gap: var(--spacing-2); font-size: clamp(var(--font-size-xl), 4vw, var(--font-size-3xl)); font-weight: 500; letter-spacing: -.02em; overflow-wrap: anywhere; }
-.contact-mail svg { flex: none; color: var(--ink-dim); }
+.contact-invitation-actions { display: flex; flex-wrap: wrap; gap: var(--spacing-3); margin-block-start: var(--spacing-6); }
 .contact-support-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
