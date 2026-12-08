@@ -305,7 +305,7 @@ test('section artwork fills the opening before the visible title and actions', a
     expect(stage!.width).toBeGreaterThanOrEqual(page.viewportSize()!.width - 1)
     if (route === '/work') {
       await expect(heading).toBeInViewport({ ratio: 1 })
-      await expect(artwork.locator('[data-story-surface]').first()).toHaveCSS('fill', /^url\(/)
+      await expect(artwork.locator('[data-story-surface]').first()).not.toHaveCSS('fill', 'none')
     } else {
       expect(stage!.y + stage!.height).toBeGreaterThanOrEqual(page.viewportSize()!.height - 1)
     }

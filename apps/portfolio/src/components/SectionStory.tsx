@@ -30,18 +30,14 @@ function LitStoryLine({ d, seed, surface = false }: { d: string; seed: number; s
 }
 
 function WorkStory() {
-  const glass = useId()
   return <>
-    <defs>
-      <linearGradient id={glass} x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop stopColor="var(--story-cool)" stopOpacity=".48" />
-        <stop offset=".58" stopColor="var(--story-cool)" stopOpacity=".12" />
-        <stop offset="1" stopColor="var(--story-warm)" stopOpacity=".28" />
-      </linearGradient>
-    </defs>
     {Array.from({ length: 7 }, (_, i) => <LitStoryLine key={i} seed={i + 10}
       d={`M -2400 ${170 + i * 28} H -100 C 280 ${170 + i * 28}, 480 ${475 + i * 20}, 790 ${370 + i * 20} S 1150 ${180 + i * 28}, 1500 ${220 + i * 28} S 2500 ${300 + i * 28}, 3600 ${220 + i * 28}`} />)}
-    {Array.from({ length: 5 }, (_, i) => <g key={i} data-story-light={i * 2} className="section-story__plane" style={{ ...phase(i), '--story-surface': `url(#${glass})`, '--story-surface-opacity': 1 } as CSSProperties}>
+    {Array.from({ length: 5 }, (_, i) => <g key={i} data-story-light={i * 2} className="section-story__plane" style={{
+      ...phase(i),
+      '--story-surface': `color-mix(in srgb, color-mix(in srgb, var(--story-cool), var(--story-warm) ${i * 11}%), transparent 72%)`,
+      '--story-surface-opacity': 1,
+    } as CSSProperties}>
       <LitStoryLine seed={i + 3} surface d={`M ${690 + i * 40} ${580 - i * 10} V ${190 + i * 24} L ${950 + i * 32} ${105 + i * 26} V ${480 + i * 8} Z`} />
     </g>)}
   </>

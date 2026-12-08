@@ -31,6 +31,21 @@
     --n3wth-site-navigation-island-filter: var(--portfolio-glass-filter);
   }
 }
+.portfolio-nav-glass {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .portfolio-nav-glass {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border: 1px solid var(--rail-strong);
+    border-radius: inherit;
+    background: var(--portfolio-glass);
+    pointer-events: none;
+  }
+}
 @media (scripting: enabled), (min-width: 1024px) {
   .portfolio-navigation { position: absolute; }
 }

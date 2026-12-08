@@ -3,6 +3,7 @@ import { Search } from 'lucide-react'
 import { SiteNavigation, SiteText } from '@n3wth/ui/site'
 import { navigation, sections } from '../data/content'
 import { useHydrated } from '../lib/navigation'
+import { GlassLayer } from './liquid-glass/glass-layer'
 
 export interface NavProps { onOpenSearch?: () => void; searchOpen?: boolean; pathname?: string }
 
@@ -35,6 +36,11 @@ export function Nav({ onOpenSearch, searchOpen = false, pathname = '/' }: NavPro
       staticCompactFallback
       menuLabel="Open menu"
       data-nosnippet
+      islandDecoration={
+        <span className="portfolio-nav-glass" data-glass-host="" aria-hidden="true">
+          <GlassLayer material="tinted" swell={false} optics={{ rim: 1.3, cursorLight: false }} />
+        </span>
+      }
       brand={<>
         <a href="/" aria-label="Oliver Newth — home" onClick={sameRouteClick('/')}>Oliver Newth</a>
         {currentSection && <SiteText as="span" variant="supporting" className="portfolio-nav-context" aria-hidden="true">{currentSection.name}</SiteText>}

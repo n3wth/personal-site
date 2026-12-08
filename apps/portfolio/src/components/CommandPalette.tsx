@@ -10,6 +10,7 @@ import articleMeta from '../data/article-index.json'
 import gardenSearch from '../data/garden-search.json'
 import { ecosystem, kitPrimitives, uiTiers, uiHooks } from '../data/library'
 import { navigation, projects } from '../data/content'
+import { GlassLayer } from './liquid-glass/glass-layer'
 
 /** Minimum query length for automatic AI search. */
 const AI_MIN_CHARS = 2
@@ -584,11 +585,12 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
     <div className="fixed inset-0 z-[80]">
       <div
         aria-hidden="true"
+        data-glass-skip
         onClick={onClose}
         className="absolute inset-0"
         style={{
           background: 'var(--bg)',
-          opacity: entered ? 0.82 : 0,
+          opacity: entered ? 0.58 : 0,
           transition: 'opacity 180ms var(--ease)',
         }}
       />
@@ -608,6 +610,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
         <div
           ref={panelRef}
           id="command-palette"
+          data-glass-host=""
           role="dialog"
           aria-modal="true"
           aria-label="Search n3wth.com"
@@ -615,7 +618,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
           className="command-palette-panel flex w-full flex-col overflow-hidden"
           style={{
             maxHeight: '100%',
-            borderRadius: '16px',
+            borderRadius: '24px',
             opacity: entered ? 1 : 0,
             transform: reduceMotion || entered ? 'none' : 'translateY(-8px)',
             transition: reduceMotion
@@ -623,6 +626,8 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
               : 'opacity 180ms var(--ease), transform 180ms var(--ease)',
           }}
         >
+          <GlassLayer material="clear" tint={0.56} blur={14} swell={false}
+            optics={{ rimShine: 0.45, bendMode: 'bezel', cursorLight: false }} />
           {/* Input row */}
           <div
             className="flex shrink-0 items-center gap-3 px-4"

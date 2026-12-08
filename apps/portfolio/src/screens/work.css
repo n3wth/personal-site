@@ -15,6 +15,17 @@
   max-inline-size: 54ch;
 }
 
+.work-art-lens {
+  position: absolute;
+  inset-block-start: calc(var(--story-top-space) + clamp(4rem, 19svh, 13rem));
+  inset-inline-start: 50%;
+  inline-size: clamp(8rem, 26vw, 19rem);
+  aspect-ratio: 1.55;
+  border-radius: 999px;
+  transform: translateX(-28%);
+  pointer-events: none;
+}
+
 .work-resume, .work-project {
   display: inline-flex;
   align-items: center;
