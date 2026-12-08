@@ -79,4 +79,5 @@ test('catalog rejects duplicate aliases and unsafe original paths', () => {
   const [video] = videos
   assert.throws(() => validateCatalog([video, { ...video, slug: 'other' }]), /Duplicate watch path/)
   assert.throws(() => validateCatalog([{ ...video, original: { ...video.original, key: 'videos/../a.mp4' } }]), /Invalid original/)
+  assert.doesNotThrow(() => validateCatalog([{ ...video, original: { ...video.original, key: 'legacy.mp4' } }]))
 })

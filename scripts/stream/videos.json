@@ -21,5 +21,21 @@
       "width": 2370,
       "height": 1678
     }
+  },
+  {
+    "slug": "after-yang",
+    "title": "After Yang",
+    "description": "The opening dance sequence from After Yang.",
+    "imageAlt": "Dancers in a still from After Yang",
+    "playbackId": "CDc8Ta01TD00v3wcgtEHg7Vr02eHCs68yFhYAAyfOhX9BU",
+    "width": 3406,
+    "height": 1440,
+    "posterTime": 20,
+    "original": {
+      "key": "afteryang.mp4",
+      "filename": "afteryang.mp4",
+      "width": 3406,
+      "height": 1440
+    }
   }
 ]

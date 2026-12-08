@@ -39,7 +39,7 @@ export function validateCatalog(videos) {
       !['480p', '540p', '720p', '1080p', '1440p', '2160p'].includes(comparison.minResolution))) {
       throw new Error('Invalid comparison settings for ' + slug)
     }
-    if (original && (typeof original.key !== 'string' || !/^videos\/(?:[\w .-]+\/)*[\w .-]+\.mp4$/.test(original.key) ||
+    if (original && (typeof original.key !== 'string' || !/^(?:videos\/(?:[\w .-]+\/)*)?[\w .-]+\.mp4$/.test(original.key) ||
       original.key.split('/').some(part => part === '.' || part === '..') ||
       typeof original.filename !== 'string' || !/^[\w .-]+\.mp4$/.test(original.filename) ||
       !positiveInt(original.width) || !positiveInt(original.height))) {
