@@ -16,6 +16,7 @@ Oliver Newth's personal site, n3wth.com. Follow the root [AGENTS.md](../../AGENT
 - Use `siteConfig.email` for `hey@n3wth.com`. The separate `support@n3wth.com` address on Support is intentional.
 - `content/` owns the migrated Garden Markdown. `scripts/build-notes.mjs` generates pages, search data, and compatibility snapshots; `scripts/verify-content.mjs` validates them offline. Builds must not fetch content.
 - Preserve nested note slugs and existing article URLs under `/thinking/<slug>`. Homepage groves use the same local writing data. Garden is a redirect Worker, not a content source.
+- `/graph` renders `public/memory-graph.json`, a committed snapshot of the `n3wth_public` Supermemory namespace. `npm run graph:sync -w @n3wth/portfolio` sends the live sitemap's pages to that namespace, and `graph:snapshot` rewrites the file. Both are network commands that need `SUPERMEMORY_API_KEY`; keep them out of `build`, `prebuild`, and `check`. The namespace holds published pages only, and no API key reaches the Worker or the browser. The snapshot text is public: read its diff before committing.
 - `npm run content:refresh -w @n3wth/portfolio` refreshes only the UI registry snapshot. A failed refresh exits nonzero and preserves the prior file. Commit successful changes. Keep this network command separate from `build`, `prebuild`, and `check`; sources live in `scripts/lib/content-sources.mjs`.
 
 ## Motion and diagrams

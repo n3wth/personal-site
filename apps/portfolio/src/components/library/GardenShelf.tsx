@@ -54,6 +54,12 @@ export function GardenShelf() {
             Browse notes
           </a>
           <a
+            href="/graph"
+            className="link-underline"
+          >
+            Site graph
+          </a>
+          <a
             href="/feed.xml"
             className="link-underline"
           >

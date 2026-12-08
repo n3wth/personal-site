@@ -1,0 +1,9 @@
+.site-graph-frame {
+  height: min(72vh, 45rem);
+  border: 1px solid var(--color-border);
+}
+
+/* The graph library sets shadows inline on its controls. The site is flat. */
+.site-graph-frame * {
+  box-shadow: none !important;
+}
