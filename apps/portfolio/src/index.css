@@ -589,13 +589,20 @@ body {
   .portfolio-nav-link:not([aria-current]):hover span::after { transform: scaleX(1); }
 }
 
-.command-palette-option { position: relative; overflow-wrap: anywhere; }
+.command-palette-results { padding-inline: var(--spacing-2); }
+.command-palette-option {
+  position: relative;
+  border-radius: var(--radius-element);
+  overflow-wrap: anywhere;
+}
 .command-palette-option::before {
   content: '';
   position: absolute;
-  inset-inline-start: 0;
-  inset-block: var(--spacing-2);
-  border-inline-start: 2px solid var(--ink);
+  inset-inline-start: var(--spacing-1);
+  inset-block: var(--spacing-3);
+  inline-size: 2px;
+  border-radius: 1px;
+  background: var(--ink-dim);
   transform: scaleY(0);
   transform-origin: top;
   transition-property: none;
