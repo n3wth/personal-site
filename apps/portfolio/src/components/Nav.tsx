@@ -43,7 +43,7 @@ export function Nav({ onOpenSearch, searchOpen = false, pathname = '/' }: NavPro
         </span>
       }
       brand={<>
-        <a href="/" aria-label="Oliver Newth — home" onClick={sameRouteClick('/')}>Oliver Newth</a>
+        <a className="portfolio-brand-link" href="/" aria-label="Oliver Newth — home" onClick={sameRouteClick('/')}>Oliver Newth</a>
         {currentSection && <SiteText as="span" variant="supporting" className="portfolio-nav-context" aria-hidden="true">{currentSection.name}</SiteText>}
       </>}
       links={<>
