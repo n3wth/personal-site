@@ -34,13 +34,20 @@
 }
 @media (min-width: 1024px) {
   .portfolio-navigation {
+    position: absolute;
     --n3wth-site-navigation-border: transparent;
     --n3wth-site-navigation-desktop-link-padding: var(--spacing-1);
     --n3wth-site-navigation-desktop-link-background: var(--portfolio-glass);
-    --n3wth-site-navigation-desktop-link-position: relative;
+    --n3wth-site-navigation-desktop-link-position: fixed;
     --n3wth-site-navigation-desktop-link-isolation: isolate;
     --n3wth-site-navigation-desktop-link-radius: 999px;
   }
+  .portfolio-navigation .n3wth-site-navigation-links {
+    top: calc(40px + env(safe-area-inset-top));
+    left: 50%;
+    translate: -50% -50%;
+  }
+  .portfolio-navigation .n3wth-site-navigation-actions { grid-column: 3; }
   .portfolio-navigation .portfolio-brand-link {
     border-radius: 999px;
     background-color: var(--portfolio-glass-panel);
@@ -104,15 +111,14 @@
 }
 .portfolio-subscribe-trigger {
   min-block-size: 44px;
-  padding-inline: var(--spacing-4);
-  border: 1px solid var(--rail-strong);
-  border-radius: 999px;
-  background: var(--portfolio-glass);
-  color: var(--ink);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
   cursor: pointer;
   white-space: nowrap;
 }
-.portfolio-subscribe-trigger:hover { background: color-mix(in srgb, var(--bg-raise), var(--ink) 10%); }
+.portfolio-subscribe-trigger:hover:not(:disabled) { text-decoration: underline; text-underline-offset: 4px; }
 .portfolio-subscribe-trigger:disabled { cursor: default; }
 .portfolio-subscribe-dialog {
   position: fixed;

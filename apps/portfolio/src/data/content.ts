@@ -23,11 +23,6 @@ export const sections = {
 
 export const navigation = Object.values(sections)
 
-export interface Metric {
-  value: string
-  label: string
-}
-
 export interface Experience {
   id: string
   company: string
@@ -35,7 +30,6 @@ export interface Experience {
   period: string
   /** One confident line — the ship log reads like an index, not a résumé. */
   summary: string
-  metric?: Metric
   project?: { href: string; label: string }
 }
 
@@ -47,7 +41,7 @@ export const experiences: Experience[] = [
     period: '2025 to present',
     summary:
       'I helped build EGM, Google’s open-source plugin for designing and reviewing software with coding agents.',
-    project: { href: '/projects#elephant-goldfish', label: 'See the EGM project' },
+    project: { href: 'https://egm.dev/', label: 'See the EGM project' },
   },
   {
     id: 'covariant',
@@ -64,7 +58,6 @@ export const experiences: Experience[] = [
     period: '2017 – 22',
     summary:
       'Ran video calling across Instagram and Portal; before that, core growth and integrity.',
-    metric: { value: '2020', label: 'Build Social Value Award' },
   },
   {
     id: 'microsoft',

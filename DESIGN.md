@@ -74,7 +74,7 @@ Change the lowest appropriate shared layer. Do not copy shared components, CSS o
 
 Active primary navigation uses the shared bright label and a single text-width underline. Keep the indicator neutral and static, without a colored dot or traveling marker.
 
-The portfolio centers desktop destinations in a glass capsule. Align the name with the left gutter and search with the right gutter. A filled glass pill marks the current page. The selected search result uses an inset highlight and a vertical marker. Keyboard navigation keeps its focus outline. Search opens in a compact panel and expands when an answer needs a second column.
+The portfolio keeps desktop destinations centered in a fixed glass capsule. The name and search sit at the top of the page along the left and right gutters. A filled glass pill marks the current page. The selected search result uses an inset highlight and a vertical marker. Keyboard navigation keeps its focus outline. Search opens in a compact panel and expands when an answer needs a second column.
 
 Portfolio section actions use the same tinted glass pill and keyboard focus treatment as the home actions. In-content links keep their text treatment.
 
@@ -114,7 +114,7 @@ Original diagrams stay in SVG format and follow the surrounding page's color sch
 
 Use selective Further reading previews after an article: publisher, linked title and a short explanation of its value. Keep them flat and within the reading column, using existing type and spacing. Do not turn every citation into a card or load remote thumbnails without verified reuse rights.
 
-- Keep the portfolio footer unruled. Group contact, support, and GitHub together. Place the legal links in their own group and style Subscribe as a glass action. Reading pages retain their own related-content navigation. Experience entries use content-driven heights.
+- Keep the portfolio footer unruled. Group contact, support, and GitHub together. Place the legal links in their own group. Match Subscribe to the footer links while keeping its dialog behavior. Reading pages retain their own related-content navigation. Experience entries use content-driven heights.
 - Work’s introduction, experience and education share the page’s left edge, with the resume link next to the introduction. Each role is a full-screen chapter: the company name at display size, the role beneath it, the story as a short lead, and the period large and dim at the lower right. Where the browser supports scroll-driven animation, scroll holds each chapter in place, brings it in from below and lets it recede. This is the one place content responds to scroll; reduced motion and other browsers get the same chapters as plain full-height sections, fully readable without scripts.
 - Contact leads with the email address as a large underlined link, with LinkedIn as a plain link beneath it. Compact navigation aligns its identity and menu content to the same responsive gutters.
 - The portfolio's compact header stays transparent when scrolled and when the menu is open. The menu opens beneath the trigger in a bounded panel, with two columns on tablets and one on phones.

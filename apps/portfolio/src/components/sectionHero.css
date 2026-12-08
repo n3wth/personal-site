@@ -23,6 +23,7 @@
 .portfolio-story-description {
   margin-block-start: var(--spacing-3);
   max-inline-size: 43ch;
+  text-wrap: balance;
 }
 
 .portfolio-story-hero > .section-story {

@@ -60,10 +60,9 @@
 }
 .work-company { overflow-wrap: anywhere; }
 .work-chapter:first-child .work-company { font-size: var(--font-size-2xl); }
-.work-detail, .work-recognition, .work-period { font-size: var(--font-size-sm); color: var(--ink-dim); }
+.work-detail, .work-period { font-size: var(--font-size-sm); color: var(--ink-dim); }
 .work-period { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .work-chapter-story { max-inline-size: 62ch; }
-.work-recognition { margin-block-start: var(--spacing-2); }
 .work-education { padding-block: var(--spacing-8); max-width: 65ch; }
 
 @media (min-width: 1024px) {

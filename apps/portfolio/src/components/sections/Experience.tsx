@@ -1,4 +1,4 @@
-import { ArrowRight } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import { education, experiences } from '../../data/content'
 import { SiteSection, SiteHeading, SiteText } from '@n3wth/ui/site'
 import { GlassButton } from '../liquid-glass/glass-button'
@@ -20,11 +20,10 @@ export function Experience() {
               <div className="work-chapter-story">
                 <p>{exp.summary}</p>
                 {exp.project && (
-                  <GlassButton asChild size="lg" material="tinted" pull={false} icon={<ArrowRight aria-hidden="true" />}>
+                  <GlassButton asChild size="lg" material="tinted" pull={false} icon={<ArrowUpRight aria-hidden="true" />}>
                     <a className="work-project" href={exp.project.href}>{exp.project.label}</a>
                   </GlassButton>
                 )}
-                {exp.metric && <p className="work-recognition">{exp.metric.label}, {exp.metric.value}</p>}
               </div>
             </li>
           ))}
