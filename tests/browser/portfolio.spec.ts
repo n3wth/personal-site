@@ -666,7 +666,10 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const) {
         await expect.poll(() => artwork.innerHTML()).not.toBe(initial)
       }
       if (route !== '/contact') {
+        // Work can fit the footer and part of the artwork in the same viewport.
+        if (route === '/work') await page.locator('footer').evaluate(footer => { footer.style.marginTop = '100vh' })
         await page.locator('footer').scrollIntoViewIfNeeded()
+        if (route === '/work') await expect(artwork).not.toBeInViewport()
         await expect(artwork).toHaveAttribute('data-story-paused', '')
         const paused = await artwork.innerHTML()
         await page.waitForTimeout(150)

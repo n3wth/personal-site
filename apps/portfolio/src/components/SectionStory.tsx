@@ -41,7 +41,7 @@ function WorkStory() {
     </defs>
     {Array.from({ length: 7 }, (_, i) => <LitStoryLine key={i} seed={i + 10}
       d={`M -2400 ${170 + i * 28} H -100 C 280 ${170 + i * 28}, 480 ${475 + i * 20}, 790 ${370 + i * 20} S 1150 ${180 + i * 28}, 1500 ${220 + i * 28} S 2500 ${300 + i * 28}, 3600 ${220 + i * 28}`} />)}
-    {Array.from({ length: 5 }, (_, i) => <g key={i} data-story-light={i * 2} className="section-story__plane" style={{ ...phase(i), '--story-surface': `url(#${glass})` } as CSSProperties}>
+    {Array.from({ length: 5 }, (_, i) => <g key={i} data-story-light={i * 2} className="section-story__plane" style={{ ...phase(i), '--story-surface': `url(#${glass})`, '--story-surface-opacity': 1 } as CSSProperties}>
       <LitStoryLine seed={i + 3} surface d={`M ${690 + i * 40} ${580 - i * 10} V ${190 + i * 24} L ${950 + i * 32} ${105 + i * 26} V ${480 + i * 8} Z`} />
     </g>)}
   </>

@@ -27,8 +27,12 @@
   stroke: color-mix(in srgb, var(--story-cool) 38%, currentColor);
 }
 
-.section-story__plane > [data-story-surface] {
+.section-story [data-story-surface]:not(.section-story__transfer) {
   fill: var(--story-surface, var(--story-cool));
+  fill-opacity: var(--story-surface-opacity, .09);
+}
+
+.section-story__plane > [data-story-surface] {
   stroke: color-mix(in srgb, var(--story-cool) 68%, currentColor);
 }
 
