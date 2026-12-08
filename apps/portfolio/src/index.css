@@ -107,7 +107,16 @@
 @media (width < 1024px) and (scripting: enabled) {
   .portfolio-navigation { position: absolute; }
 }
-.portfolio-footer { --n3wth-site-footer-link-gap: var(--spacing-5); }
+.portfolio-footer {
+  --n3wth-site-footer-link-gap: var(--spacing-5);
+  --n3wth-site-container-max-width: none;
+  --n3wth-site-container-padding-inline: max(var(--gutter), env(safe-area-inset-left), env(safe-area-inset-right));
+}
+@media (min-width: 1024px) {
+  .portfolio-footer {
+    --n3wth-site-container-padding-inline: calc(var(--spacing-4) + var(--spacing-5) + var(--spacing-3) + 1px);
+  }
+}
 .portfolio-footer-group {
   display: flex;
   flex-wrap: wrap;
@@ -267,9 +276,24 @@ body {
   overflow-x: clip; /* full-bleed hero backdrop uses a 100vw breakout */
   margin: 0;
   min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
   background: var(--bg);
   line-height: 1.65;
 }
+
+.portfolio-main:has(.portfolio-not-found) {
+  display: grid;
+  align-items: center;
+  padding-block-end: var(--spacing-8);
+}
+.portfolio-main:has(.portfolio-not-found) .frame { width: 100%; }
+.portfolio-not-found { padding-block: var(--spacing-6); }
+.portfolio-not-found .portfolio-story-title {
+  font-size: clamp(var(--font-size-3xl), 4vw, var(--font-size-5xl));
+  letter-spacing: -.04em;
+}
+.portfolio-not-found .portfolio-story-description { margin-block-start: var(--spacing-3); }
 
 ::selection {
   background: color-mix(in oklab, var(--journey-ink, #fff) 32%, transparent);
