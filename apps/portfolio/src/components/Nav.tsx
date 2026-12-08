@@ -45,9 +45,17 @@ export function Nav({ onOpenSearch, searchOpen = false, pathname = '/' }: NavPro
         <a href="/" aria-label="Oliver Newth — home" onClick={sameRouteClick('/')}>Oliver Newth</a>
         {currentSection && <SiteText as="span" variant="supporting" className="portfolio-nav-context" aria-hidden="true">{currentSection.name}</SiteText>}
       </>}
-      links={topNavigation.map((item) => {
-        return <a key={item.href} className="portfolio-nav-link" href={item.href} aria-current={item === currentSection ? 'page' : undefined} onClick={sameRouteClick(item.href)}><span>{item.name}</span></a>
-      })}
+      links={<>
+        <span className="portfolio-menu-glass" data-glass-host="" aria-hidden="true">
+          <GlassLayer material="clear" tint={0.72} blur={12} swell={false}
+            optics={{ rim: 0.55, inner: 0.45, cursorLight: false }} />
+        </span>
+        {topNavigation.map((item) => (
+          <a key={item.href} className="portfolio-nav-link" href={item.href} aria-current={item === currentSection ? 'page' : undefined} onClick={sameRouteClick(item.href)}>
+            <span>{item.name}</span>
+          </a>
+        ))}
+      </>}
       actions={<>
         {onOpenSearch && (
           <button

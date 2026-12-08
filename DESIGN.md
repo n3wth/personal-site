@@ -44,7 +44,7 @@ Change the lowest appropriate shared layer. Do not copy shared components, CSS o
 
 - Use `SiteNavigation`, `PageHeader`, `SiteContainer`, `SiteSection` and `SiteFooter`.
 - Use one top navbar. The portfolio header scrolls with the page.
-- The portfolio desktop navigation capsule and search panel use the Liquid Glass renderer. The compact menu and subscribe dialog use neutral translucent surfaces. Navigation links and utility buttons use a quiet tint on hover and press. Keep the existing focus and current-page indicators.
+- The portfolio navigation capsule, compact menu, and search panel use the Liquid Glass renderer. Navigation links and utility buttons use a quiet tint on hover and press. Keep the existing focus and current-page indicators.
 - Portfolio uses a transparent header with 44px touch targets. It is flush below 1024px and inset on desktop. Other sites opt into the shared compact bar when appropriate.
 - Section artwork spans the first viewport edge to edge. Put the visible title, description and useful actions in the reading column immediately below it.
 - The homepage renders its contour landscape as SVG paths in initial HTML. Ordinary navigation stays available without waiting for hydration or artwork animation; no image or model-loading state is involved.

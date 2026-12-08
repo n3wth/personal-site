@@ -352,8 +352,13 @@ html[data-astryx-theme='n3wth'] {
     backdrop-filter: var(--n3wth-site-navigation-filter, none);
   }
   .n3wth-site-navigation--compact-bar[data-compact-panel] .n3wth-site-navigation-links a {
+    padding-inline: var(--n3wth-site-navigation-link-inset, 0);
     color: var(--color-text-primary);
     font-size: var(--font-size-base);
+  }
+  .n3wth-site-navigation--compact-bar[data-compact-panel] .n3wth-site-navigation-links[data-open='true'] {
+    transform-origin: top right;
+    animation: var(--n3wth-site-navigation-menu-enter, none);
   }
 }
 

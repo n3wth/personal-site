@@ -22,6 +22,7 @@
   --n3wth-site-navigation-panel: var(--portfolio-glass-panel);
   --n3wth-site-navigation-border: var(--rail-strong);
   --n3wth-site-navigation-filter: var(--portfolio-glass-filter);
+  --n3wth-site-navigation-link-inset: var(--spacing-3);
   --n3wth-site-navigation-hover: color-mix(in srgb, var(--ink) 8%, transparent);
   --n3wth-site-navigation-press: color-mix(in srgb, var(--ink) 16%, transparent);
 }
@@ -30,21 +31,46 @@
     --n3wth-site-navigation-background: var(--portfolio-glass);
     --n3wth-site-navigation-island-filter: var(--portfolio-glass-filter);
   }
+  .portfolio-nav-link:first-of-type { margin-inline-start: var(--spacing-1); }
+  .portfolio-nav-link:first-of-type::before {
+    position: absolute;
+    content: '';
+    inset-inline-start: -.4rem;
+    block-size: 1rem;
+    border-inline-start: 1px solid var(--rail-strong);
+  }
+  .portfolio-nav-link:first-of-type { position: relative; }
 }
-.portfolio-nav-glass {
+.portfolio-nav-glass, .portfolio-menu-glass {
   display: none;
 }
-@media (min-width: 1024px) {
-  .portfolio-nav-glass {
-    display: block;
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    border: 1px solid var(--rail-strong);
-    border-radius: inherit;
-    background: var(--portfolio-glass);
-    pointer-events: none;
+.portfolio-nav-glass[data-glass-host], .portfolio-menu-glass[data-glass-host] {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 1px solid var(--rail-strong);
+  border-radius: inherit;
+  background: var(--portfolio-glass);
+  pointer-events: none;
+}
+@media (min-width: 1024px), (scripting: enabled) {
+  .portfolio-nav-glass { display: block; }
+}
+@media (width < 1024px) and (scripting: enabled) {
+  .portfolio-navigation { isolation: isolate; }
+  .portfolio-nav-glass[data-glass-host] {
+    inset: var(--spacing-1) var(--spacing-3);
+    border-radius: 999px;
   }
+  .portfolio-menu-glass { display: block; }
+  .portfolio-nav-link span::after { display: none; }
+}
+@media (width < 1024px) and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .portfolio-navigation { --n3wth-site-navigation-menu-enter: portfolio-menu-enter 180ms var(--ease); }
+}
+@keyframes portfolio-menu-enter {
+  from { opacity: 0; translate: 0 -4px; scale: .985; }
+  to { opacity: 1; translate: 0; scale: 1; }
 }
 @media (scripting: enabled), (min-width: 1024px) {
   .portfolio-navigation { position: absolute; }
