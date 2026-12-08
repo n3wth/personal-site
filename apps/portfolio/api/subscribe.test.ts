@@ -551,6 +551,14 @@ describe('POST /api/subscribe', () => {
     expect(allowedSubscribeOrigin('https://garden-pr-12.preview.n3wth.com')).toBe(false)
     const preview = { SUBSCRIBE_ENVIRONMENT: 'preview', SUBSCRIBE_PREVIEW_PR: '12' }
     const target = 'https://portfolio-pr-12.preview.n3wth.com'
+    const native = 'https://pr-12-n3wth-portfolio-preview.example.workers.dev'
+    expect(allowedSubscribeOrigin(native, preview, native)).toBe(true)
+    expect(allowedSubscribeOrigin(native, preview, target)).toBe(false)
+    expect(allowedSubscribeOrigin(native, preview, ORIGIN)).toBe(false)
+    expect(allowedSubscribeOrigin(native, {}, native)).toBe(false)
+    const otherPr = native.replace('pr-12-', 'pr-13-')
+    expect(allowedSubscribeOrigin(otherPr, preview, otherPr)).toBe(false)
+    expect(sourceForOrigin(native)).toBe('home')
     expect(allowedSubscribeOrigin('https://garden-pr-12.preview.n3wth.com', preview, target)).toBe(true)
     expect(allowedSubscribeOrigin('https://garden-pr-13.preview.n3wth.com', preview, target)).toBe(false)
     expect(allowedSubscribeOrigin('https://garden.n3wth.com', preview, target)).toBe(false)

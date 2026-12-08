@@ -26,6 +26,7 @@ const PREVIEW_SOURCE: Record<string, NewsletterSource> = {
   'r3-web': 'r3',
   'ui-docs': 'ui',
 }
+const NATIVE_PREVIEW_ORIGIN = /^https:\/\/pr-([1-9]\d{0,8})-n3wth-portfolio-preview\.[a-z0-9-]+\.workers\.dev$/
 
 const PRODUCTION_ORIGINS: Readonly<Record<NewsletterSource, string>> = {
   home: siteUrls.home,
@@ -161,6 +162,8 @@ function isSubscribeSource(value: unknown): value is NewsletterSource {
 
 export function allowedSubscribeOrigin(origin: string, env: SubscribeEnv = {}, requestOrigin = siteUrls.home): boolean {
   if (env.SUBSCRIBE_ENVIRONMENT === 'preview') {
+    const native = origin.match(NATIVE_PREVIEW_ORIGIN)
+    if (native) return origin === requestOrigin && native[1] === env.SUBSCRIBE_PREVIEW_PR
     const match = origin.match(PREVIEW_ORIGIN)
     return Boolean(match && match[2] === env.SUBSCRIBE_PREVIEW_PR
       && requestOrigin === `https://portfolio-pr-${match[2]}.preview.n3wth.com`)
@@ -174,6 +177,7 @@ export function sourceForOrigin(origin: string): NewsletterSource | undefined {
     if (allowed === origin) return source as NewsletterSource
   }
   const preview = origin.match(PREVIEW_ORIGIN)
+  if (NATIVE_PREVIEW_ORIGIN.test(origin)) return 'home'
   return preview ? PREVIEW_SOURCE[preview[1]] : undefined
 }
 

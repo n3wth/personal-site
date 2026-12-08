@@ -14,7 +14,9 @@ The dependency-aware build script builds shared packages once before consumers. 
 
 `scripts/cloudflare/deploy-apps.mjs` owns the active deployment inventory. Skills is excluded. Historical preview identities remain supported only so old previews can be cleaned up.
 
-Each active app's `wrangler.jsonc` is a production configuration. Preview tooling generates an isolated configuration under `.cloudflare/`, replaces Worker names and domains, wraps responses with `X-Robots-Tag: noindex, nofollow`, and refuses inherited production stateful bindings. Secrets remain outside source. Never deploy a preview config to production or attach a preview to production data.
+Each active app's `wrangler.jsonc` is a production configuration. The PR workflow builds the affected apps and uploads native Workers Previews with `wrangler preview`. The preview-only parent Workers are `n3wth-portfolio-preview` and `n3wth-garden-preview`. Each uses a Cloudflare-managed `workers.dev` URL for `pr-<number>`. Find the verified URLs in the workflow summary. Garden redirects to the matching portfolio preview.
+
+The workflow generates preview configuration under `.cloudflare/` with isolated newsletter destinations and rate-limit namespaces. It supplies the newsletter key as a deployment secret. Closing a PR deletes its native previews and checks for any custom Workers and DNS records left by the old workflow.
 
 The preview readiness gate checks DNS, TLS, HTTP behavior and noindex without disabling certificate verification. Verify responsive pages, docs navigation/search, old aliases, images, and retained APIs before merging. Wait for passing Site CI and preview checks.
 
