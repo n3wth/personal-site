@@ -387,7 +387,9 @@ async function runNativePreview({ action, app, pr }, env) {
   const name = `pr-${pr}`
   if (action === 'native-delete') {
     const result = runWrangler(['preview', 'delete', '--config', sourcePath, '--worker-name', workerName, '--name', name, '--skip-confirmation'], { env })
-    if (!isMissingWorkerResult(result)) assertCommandSucceeded(result, 'Wrangler preview delete')
+    if (!isMissingWorkerResult(result) && !/\[code: 10025\]/i.test(result.stderr || '')) {
+      assertCommandSucceeded(result, 'Wrangler preview delete')
+    }
     return
   }
 
@@ -423,7 +425,12 @@ async function runNativePreview({ action, app, pr }, env) {
     rmSync(secretPath, { force: true })
   }
   assertCommandSucceeded(result, 'Wrangler preview')
-  const url = new URL(JSON.parse(result.stdout).preview.urls.find(value => new URL(value).hostname.endsWith('.workers.dev')))
+  // Wrangler prints asset upload progress before the final JSON, even with --json.
+  const jsonStart = result.stdout.lastIndexOf('\n{')
+  const { preview } = JSON.parse(result.stdout.slice(jsonStart + 1))
+  const previewUrl = preview.urls?.find(value => new URL(value).hostname.endsWith('.workers.dev'))
+  if (!previewUrl) throw new Error(`Cloudflare did not provide a workers.dev URL for ${workerName}/${name}.`)
+  const url = new URL(previewUrl)
   await verifyPreviewReadiness({
     host: url.host,
     ...(app === 'garden' && { expectStatus: 308, expectLocation: `${vars.TARGET_ORIGIN}/` }),
