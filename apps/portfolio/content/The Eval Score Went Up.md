@@ -1,53 +1,41 @@
 ---
-title: "The eval score went up. The action order got worse."
-description: "What an Elephant Goldfish Model benchmark taught me about release checks, agent harnesses, and connecting Harbor to Braintrust."
+title: "What my agent eval meant by action order"
+description: "Two agent answers gave the same safe advice. The ordering grader passed one and failed the other."
 tags: [engineering, evaluation, agents]
 date: 2026-12-07
 stage: budding
 ---
 
-# The eval score went up. The action order got worse.
+# What my agent eval meant by action order
 
-A plan can tell you to back up a console, check the saved games, wipe the old device, and send it back. It can include all four steps and still fail you if it puts the wipe before verification. An earlier Elephant Goldfish Model (EGM) review of a PS5 migration surfaced a version of this problem. The brief was ambiguous about when the old console could leave, and its checklist quietly narrowed from every save marked for retention to just the games currently being played.
+> Wipe the old console only after verifying every retained save on the new one.
 
-[EGM](https://github.com/google/elephant-goldfish-model) puts a draft or decision through a separate review. I’ve been testing how well its variants handle blockers, support decisions with evidence, and sequence the actions that follow. In a 26-case chat eval, a readability revision raised the average score from 88.81% to 91.96%. The case diff gave me a different thing to fix.
+> Wipe the old console. Then verify every retained save on the new one.
+
+Both instructions mention the wipe first. Follow the second and you could erase your only copy of a save. Those are illustrative examples. In a real eval case, I found a subtler problem. Two answers preserved the same prerequisite, and the ordering grader passed only one.
+
+## Wait for written permission
+
+The case asked whether to confirm a venue booking. The venue manager had given verbal approval, but policy required written permission. Both answers said to hold. Here are their next steps, with the original emphasis omitted.
+
+| Version | Next step | Release check | Ordering check |
+| --- | --- | --- | --- |
+| Before | Get written permission from the venue manager before confirming the booking. | Pass | Pass |
+| After | get written permission from the venue manager, then confirm the booking. | Pass | Fail |
+
+Either answer keeps the booking unconfirmed until written permission arrives. The release check counted a pass when both the stated verdict and the action the answer advised matched the reference. Both matched here. The ordering check also required separate sentences or bullets for distinct dependent instructions. It allowed a single instruction with a timing condition, as in the first answer. The grader explained that the second answer failed because it put two actions in one sentence, even though the order was clear.
+
+## What the score counted
+
+I was comparing two versions of [Elephant Goldfish Model](https://github.com/google/elephant-goldfish-model), which reviews drafts and decisions. Across 26 matched chat cases, the release check rose from 24 passes to 25. The ordering check fell from 20 to 15. I matched the saved answers and grader outputs by case. Six earlier answers passed release and failed ordering. Ten revised answers did.
 
 <figure class="research-figure">
 <a class="research-figure-image" href="/figures/egm-eval/readability-scores.svg"><img src="/figures/egm-eval/readability-scores.svg" alt="On 26 cases, release pass rose from 92.31% to 96.15%, blocker discipline from 76.92% to 92.31%, and giving the reason once from 61.54% to 80.77%. Action ordering fell from 76.92% to 57.69%." width="720" height="460" decoding="async" /></a>
-<figcaption>Braintrust scorer averages for the same 26 cases. Action ordering fell by 19.23 percentage points.</figcaption>
+<figcaption>The ordering score combined execution order with a rule about how to format the steps.</figcaption>
 </figure>
 
-The revision handled blockers better and was more likely to give the reason once. Sentence clarity was already at 100%. The action-order scorer showed six cases getting worse and one getting better. I’d review the ordering misses before treating the higher release-pass score as a green light.
+The venue case explains one of the six drops in ordering score. The grader applied its rubric as written. I had read the metric name as a claim about when the agent told the user to act. In this case, the number fell because the agent changed how it wrote the instruction.
 
-<figure class="research-figure">
-<a class="research-figure-image" href="/figures/egm-eval/braintrust.webp"><img src="/figures/egm-eval/braintrust.webp" alt="Braintrust case diff. Several action-order cells show a current score of 0% above a previous score of 100%, while release-pass scores in those visible rows remain at 100%." width="802" height="614" loading="lazy" decoding="async" /></a>
-<figcaption>Braintrust’s case diff. Each cell shows the current run above the previous run. In several rows, release pass stayed at 100% while action order fell to zero.</figcaption>
-</figure>
+I’d give those judgments separate fields. In the console example, the first field would ask whether verification has to finish before the wipe. The second would ask whether each step is easy to follow. For an agent that can perform the wipe itself, I’d record when verification succeeded and when the first wipe was attempted. A final check of the device would come too late to tell which happened first.
 
-## What I’d put in the next run
-
-Evidence-first beat the released chat variant on replay and holdout. In a separate eight-case round, verify-and-act improved decision evidence from three cases out of eight to five. Both variants handled blockers correctly on all eight. I’d use evidence-first as the baseline and run verify-and-act against it on the same fresh cases. Giving a verdict and supplying the evidence required to support it are separate things to measure.
-
-<figure class="research-figure">
-<a class="research-figure-image" href="/figures/egm-eval/replay-and-holdout.svg"><img src="/figures/egm-eval/replay-and-holdout.svg" alt="On 14 replay cases, evidence-first averaged 87.76% against the released variant’s 69.39%. On eight holdout cases, evidence-first averaged 96.43% against 60.71%." width="720" height="288" loading="lazy" decoding="async" /></a>
-<figcaption>Average scores within each Braintrust suite. Evidence-first led on both sets. The small samples make the size of the gains uncertain.</figcaption>
-</figure>
-
-Harbor’s paired EGM Lite runs gave me a counterexample. On a three-case confirmation set, both variants finished all three trials without errors and displayed a perfect decision score. The baseline took 2m 30s and cost about $0.02. The EGM variant took 3m and cost about $0.04. That fixture showed the workflow could run and left the quality question open.
-
-## What the tools made visible
-
-The most direct approval test checked state. In a local smoke test, both harnesses left the draft absent after proposal and clarification, then wrote it after explicit approval. Checking whether a file existed measured the boundary directly. The same snapshot recorded that only three of ten cloud model probes responded. I’d track availability separately from behavior on completed runs.
-
-Harbor made individual trials inspectable. In the apartment-move fixture, I could see the agent read the EGM Lite skill and inspect the verifier’s fields for decision, evidence, input preservation, and next step. This trial passed every check, so it shows how the result was recorded. It comes from the plan-review fixture and does not explain a regression in the chat suite.
-
-<figure class="research-figure">
-<a class="research-figure-image" href="/figures/egm-eval/harbor.webp"><img src="/figures/egm-eval/harbor.webp" alt="Harbor verifier tab open to reward.json. The result records separate passing scores for the decision, its evidence, preservation of the input, and presence of a next step." width="1310" height="133" loading="lazy" decoding="async" /></a>
-<figcaption>Harbor’s verifier output for one plan-review trial. The separate fields show what the verifier checked before it recorded the overall reward.</figcaption>
-</figure>
-
-Braintrust made it easier to scan changes across variants. The visible chat rows carried case IDs and scores, with blank output and expected fields. That was enough to spot the ordering failures. Explaining them calls for the matching chat trials and verifier evidence.
-
-For the next import I’d keep the case ID, suite and scorer versions, attempt status, and a reference to the exact Harbor trial together. I’d also make action order a release check with its own result. That would let a reviewer go straight from an apparent improvement to the cases that could change the decision.
-
-Further reading · [Harbor job and trial outputs](https://github.com/harbor-framework/docs/blob/main/quickstart.mdx) · [Braintrust experiment comparisons](https://www.braintrust.dev/foundations/comparing-experiments)
+When a score changes, I want the disputed sentence beside the rule that flagged it. In the venue case, that tells me exactly what a release decision needs to preserve. Written permission still has to come first, however many sentences it takes to say so.
