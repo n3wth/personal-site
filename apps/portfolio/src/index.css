@@ -37,13 +37,12 @@
     --n3wth-site-navigation-desktop-link-isolation: isolate;
     --n3wth-site-navigation-desktop-link-radius: 999px;
   }
-  .portfolio-navigation :is(.portfolio-brand-link, button.portfolio-search-control) {
+  .portfolio-navigation .portfolio-brand-link {
     border-radius: 999px;
     background-color: var(--portfolio-glass-panel);
     backdrop-filter: var(--portfolio-glass-filter);
   }
   .portfolio-brand-link { padding-inline: var(--spacing-3); }
-  .portfolio-navigation button.portfolio-search-control { border: 1px solid var(--rail-strong); }
   .portfolio-menu-glass[data-glass-host] { display: block; }
 }
 .portfolio-nav-glass, .portfolio-menu-glass {
