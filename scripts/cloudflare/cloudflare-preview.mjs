@@ -399,7 +399,8 @@ async function runNativePreview({ action, app, pr }, env) {
   const { vars, ratelimits, ai, main, assets, compatibility_date, compatibility_flags, account_id } = config
   if (app === 'garden') {
     const portfolio = new URL(env.PORTFOLIO_PREVIEW_URL)
-    if (!new RegExp(`^https://pr-${pr}-n3wth-portfolio-preview\\\\.[a-z0-9-]+\\\\.workers\\\\.dev$`).test(portfolio.origin)) {
+    const host = portfolio.hostname.match(/^pr-([1-9]\d*)-n3wth-portfolio-preview\.[a-z0-9-]+\.workers\.dev$/)
+    if (portfolio.protocol !== 'https:' || portfolio.port || host?.[1] !== String(pr)) {
       throw new Error('Garden requires the matching native portfolio preview URL.')
     }
     vars.TARGET_ORIGIN = portfolio.origin
@@ -436,6 +437,7 @@ async function runNativePreview({ action, app, pr }, env) {
     ...(app === 'garden' && { expectStatus: 308, expectLocation: `${vars.TARGET_ORIGIN}/` }),
     log: console.error,
   })
+  console.error(`Verified ${app} at ${url.origin}`)
   console.log(url.origin)
 }
 
