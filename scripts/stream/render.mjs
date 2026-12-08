@@ -1,5 +1,5 @@
 // The publisher embeds this self-contained function into the shared Worker.
-export async function watchResponse(request, videos, template, fonts = {}) {
+export async function watchResponse(request, videos, template, fonts = {}, pathPrefix = '') {
   const url = new URL(request.url)
   if (Object.hasOwn(fonts, url.pathname)) {
     if (request.method !== 'GET' && request.method !== 'HEAD') {
@@ -15,15 +15,15 @@ export async function watchResponse(request, videos, template, fonts = {}) {
   }
 
   const video = videos.find(({ slug, aliases = [] }) =>
-    [slug, ...aliases].some(path => url.pathname === '/' + path || url.pathname === '/' + path + '/') ||
-    url.pathname === '/' + slug + '/download')
+    [slug, ...aliases].some(path => url.pathname === pathPrefix + '/' + path || url.pathname === pathPrefix + '/' + path + '/') ||
+    url.pathname === pathPrefix + '/' + slug + '/download')
   if (!video) return null
   if (request.method !== 'GET' && request.method !== 'HEAD') {
     return new Response(null, { status: 405, headers: { Allow: 'GET, HEAD' } })
   }
 
   const { original } = video
-  const downloadPath = '/' + video.slug + '/download'
+  const downloadPath = pathPrefix + '/' + video.slug + '/download'
   if (url.pathname === downloadPath) {
     if (!original) return new Response(null, { status: 404 })
     const headers = new Headers()
@@ -48,7 +48,8 @@ export async function watchResponse(request, videos, template, fonts = {}) {
     TITLE: video.title,
     SOCIAL_TITLE: video.socialTitle ?? video.title,
     DESCRIPTION: video.description,
-    CANONICAL_URL: 'https://stream.n3wth.com/' + video.slug,
+    CANONICAL_URL: 'https://stream.n3wth.com' + pathPrefix + '/' + video.slug,
+    METADATA_LINK: video.metadataUrl,
     POSTER_URL: 'https://image.mux.com/' + playbackId + '/thumbnail.jpg?time=' + (video.posterTime ?? 0) + '&width=1200',
     IMAGE_ALT: video.imageAlt ?? video.title,
     PLAYBACK_ID: playbackId,
@@ -69,6 +70,8 @@ export async function watchResponse(request, videos, template, fonts = {}) {
     .replace(/\{\{([A-Z_]+)\}\}/g, (_, key) => {
       if (!Object.hasOwn(values, key)) throw new Error('Unknown watch template field: ' + key)
       if (key === 'COMPARISON_RESOLUTION_ATTRIBUTE') return resolution ? ' min-resolution="' + escape(resolution) + '"' : ''
+      if (key === 'METADATA_LINK') return video.metadataUrl
+        ? '<link rel="alternate" type="application/json" href="' + escape(video.metadataUrl) + '">' : ''
       return escape(values[key])
     })
   return new Response(request.method === 'HEAD' ? null : html, {

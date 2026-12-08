@@ -29,7 +29,7 @@ jobs:
       - name: Verify newsletter import safeguards
         run: node --test scripts/migrations/resend-newsletter-import.test.mjs
       - name: Verify shared Stream watch pages
-        run: node --test scripts/stream/watch.test.mjs && node scripts/stream/publish.mjs --check
+        run: node --test scripts/stream/watch.test.mjs scripts/stream/api/api.test.mjs && node scripts/stream/publish.mjs --check
       - name: Select affected workspaces
         id: affected
         env:
