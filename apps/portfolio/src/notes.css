@@ -39,8 +39,8 @@
 .thinking-note-layout { display: grid; grid-template-columns: minmax(0, 68ch); justify-content: center; gap: 1.25rem; margin-block: 1.25rem 4rem; }
 .thinking-note-rail { display: none; }
 @media (min-width: 70rem) {
-  .thinking-note.thinking-note-long { max-width: 72rem; }
-  .thinking-note-long .thinking-note-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 68ch) minmax(0, 1fr); column-gap: 1.5rem; }
+  .thinking-note.thinking-note-long { max-width: 75rem; }
+  .thinking-note-long .thinking-note-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 68ch) minmax(0, 1fr); column-gap: clamp(2.25rem, 3.5vw, 3rem); }
   .thinking-note-long .thinking-note-body { grid-column: 2; grid-row: 1; }
   .thinking-note-long .thinking-note-outline { display: none; }
   .thinking-note-long .thinking-note-rail {
