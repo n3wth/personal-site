@@ -6,6 +6,7 @@ import { SiteFooter, SiteHeading, SiteSignup } from '@n3wth/ui/site'
 import { siteConfig } from '../data/content'
 import { trackOutbound, trackSignup } from '../lib/analytics'
 import { useHydrated } from '../lib/navigation'
+import { GlassLayer } from './liquid-glass/glass-layer'
 
 export function Footer() {
   const ready = useHydrated()
@@ -25,6 +26,7 @@ export function Footer() {
     <button
       type="button"
       className="portfolio-subscribe-trigger"
+      data-glass-host=""
       disabled={!ready}
       aria-haspopup="dialog"
       aria-controls={dialogId}
@@ -32,7 +34,7 @@ export function Footer() {
         event.currentTarget.focus({ preventScroll: true })
         dialog.current?.showModal()
       }}
-    >Subscribe</button>
+    ><GlassLayer material="tinted" pull={false} />Subscribe</button>
     <dialog ref={dialog} id={dialogId} aria-labelledby={`${dialogId}-title`} className="portfolio-subscribe-dialog">
       <SiteHeading id={`${dialogId}-title`} level={2} variant="item">Subscribe</SiteHeading>
       <p>Get new work and writing by email.</p>
@@ -42,11 +44,15 @@ export function Footer() {
       </button>
     </dialog>
   </>} links={<>
-      <a href="/contact">Contact</a>
-      <a href="/support">Support</a>
-      <a href={siteConfig.social.github} onClick={() => trackOutbound(siteConfig.social.github, 'footer')}>GitHub</a>
-      <a href="/privacy">Privacy</a>
-      <a href="/terms">Terms</a>
+      <div className="portfolio-footer-group">
+        <a href="/contact">Contact</a>
+        <a href="/support">Support</a>
+        <a href={siteConfig.social.github} onClick={() => trackOutbound(siteConfig.social.github, 'footer')}>GitHub</a>
+      </div>
+      <div className="portfolio-footer-group">
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+      </div>
   </>} />
 }
 

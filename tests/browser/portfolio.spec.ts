@@ -14,6 +14,9 @@ test('search loads on demand and keeps keyboard focus across reopening', async (
   const input = page.getByRole('combobox')
   await expect(input).toBeFocused()
   expect(chunks).toHaveLength(1)
+  const searchPanel = await page.getByRole('dialog', { name: 'Search n3wth.com' }).boundingBox()
+  expect(searchPanel!.width).toBeLessThanOrEqual(608)
+  expect(searchPanel!.height).toBeLessThanOrEqual(Math.min(576, page.viewportSize()!.height * .65))
   await input.fill('5 Whys')
   await expect(page.getByRole('option', { name: '5 Whys', exact: true })).toBeVisible()
   await page.keyboard.press('Escape')
@@ -304,6 +307,7 @@ test('section artwork fills the opening before the visible title and actions', a
     expect(stage!.y).toBeGreaterThanOrEqual(navigation!.y + navigation!.height)
     expect(stage!.width).toBeGreaterThanOrEqual(page.viewportSize()!.width - 1)
     expect(stage!.y + stage!.height).toBeGreaterThanOrEqual(page.viewportSize()!.height - 1)
+    if (route === '/work') await expect(artwork.locator('[data-story-surface]').first()).not.toHaveCSS('fill', 'none')
     expect((await heading.boundingBox())!.y).toBeGreaterThanOrEqual(stage!.y + stage!.height)
     expect(await hero.evaluate(element => element.getAnimations({ subtree: true }).filter(animation => animation.playState === 'running').length)).toBe(0)
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
@@ -661,7 +665,10 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const) {
         await expect.poll(() => artwork.innerHTML()).not.toBe(initial)
       }
       if (route !== '/contact') {
+        // Work can fit the footer and part of the artwork in the same viewport.
+        if (route === '/work') await page.locator('footer').evaluate(footer => { footer.style.marginTop = '100vh' })
         await page.locator('footer').scrollIntoViewIfNeeded()
+        if (route === '/work') await expect(artwork).not.toBeInViewport()
         await expect(artwork).toHaveAttribute('data-story-paused', '')
         const paused = await artwork.innerHTML()
         await page.waitForTimeout(150)
@@ -681,13 +688,13 @@ test('work uses the shared theme and a usable resume action', async ({ page }, t
   await expect(page.locator('#building')).toHaveCount(0)
   const chapters = await page.locator('.work-chapters').boundingBox()
   const compact = page.viewportSize()!.width < 1024
-  // Each role is a full-screen chapter: the company name and story share the left edge.
+  // Each role reads as one card with aligned heading and body.
   for (const chapter of await page.locator('.work-chapter').all()) {
     const company = await chapter.locator('.work-company').boundingBox()
     const story = await chapter.locator('.work-chapter-story > p:first-child').boundingBox()
-    expect(Math.abs(story!.x - chapters!.x)).toBeLessThan(2)
+    expect(Math.abs(story!.x - company!.x)).toBeLessThan(2)
     expect(company!.x + company!.width).toBeLessThanOrEqual(chapters!.x + chapters!.width + 1)
-    expect((await chapter.boundingBox())!.height).toBeGreaterThanOrEqual(page.viewportSize()!.height - 1)
+    expect((await chapter.boundingBox())!.height).toBeLessThan(page.viewportSize()!.height)
   }
   if (compact) {
     const brand = await page.locator('.n3wth-site-navigation-brand').boundingBox()
@@ -755,13 +762,18 @@ test('the top navigation stays visible and receives pointer input during transit
   })
   expect(navigation.reachable).toBe(true)
   expect(navigation.clip).toBe('none')
-  await expect(page.locator('.n3wth-site-navigation-island')).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
+  await expect(page.locator('.n3wth-site-navigation-island')).toHaveCSS('backdrop-filter', 'none')
   await page.screenshot({ path: testInfo.outputPath('navigation-during-transition.png') })
   if (page.viewportSize()!.width < 1024) {
     await page.getByRole('button', { name: 'Open menu', exact: true }).click()
     await expect(page.locator('#primary-navigation')).toBeVisible()
     await expect(page.locator('html')).toHaveAttribute('data-transition-interrupted', '')
   } else {
+    const destinations = await page.locator('#primary-navigation').boundingBox()
+    const identity = await brand.boundingBox()
+    const header = await page.locator('.n3wth-site-navigation-island').boundingBox()
+    expect(Math.abs(destinations!.x + destinations!.width / 2 - header!.x - header!.width / 2)).toBeLessThan(2)
+    expect(Math.abs(destinations!.y + destinations!.height / 2 - identity!.y - identity!.height / 2)).toBeLessThan(2)
     await page.locator('#hold-route-transition').evaluate(style => style.remove())
   }
 })
@@ -935,7 +947,8 @@ test('home artwork needs no raster image, WebGL models or scene data', async ({ 
   expect((await response!.body()).byteLength).toBeLessThan(155_000)
   await expect(page.locator('astro-island[component-url*="Home."]')).toHaveCount(0)
   await expect(page.locator('.home-contours__terrain')).toBeVisible()
-  await expect(page.locator('canvas')).toHaveCount(0)
+  await expect(page.locator('.home-artwork canvas')).toHaveCount(0)
+  await expect(page.locator('.home-intro-links a[data-glass-host]')).toHaveCount(2)
   expect(requests).toEqual([])
 })
 
@@ -991,7 +1004,7 @@ for (const route of ['/', '/work', '/art', '/thinking', '/library', '/contact'])
     if (route === '/') {
       await expect(page.locator('.home-contours__terrain')).toBeVisible()
       await expect(page.locator('.home-contours')).toBeVisible()
-      await expect(page.locator('canvas')).toHaveCount(0)
+      await expect(page.locator('.home-artwork canvas')).toHaveCount(0)
       await page.screenshot({ path: testInfo.outputPath('portfolio-home.png') })
     }
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true)
@@ -1008,7 +1021,8 @@ test('home keeps ordinary writing navigation when WebGL is unavailable', async (
   })
   await page.goto('/')
   await expect(page.locator('.home-contours__terrain')).toBeVisible()
-  await expect(page.locator('canvas')).toHaveCount(0)
+  await expect(page.locator('.home-artwork canvas')).toHaveCount(0)
+  await expect(page.locator('.home-intro-links [data-glass-ready]')).toHaveCount(0)
   await expect(page.getByRole('link', { name: 'Explore projects' })).toBeInViewport({ ratio: 1 })
   await expect(page.getByText(/AI product lead at Google/)).toBeInViewport({ ratio: 1 })
   await expect(page.locator('.home-intro')).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
@@ -1151,6 +1165,7 @@ test('compact header is flush and its menu remains usable over photographs', asy
   const menu = page.locator('#primary-navigation')
   await expect(menu).toBeVisible()
   const menuBounds = (await menu.boundingBox())!
+  await expect(menu).toHaveCSS('backdrop-filter', 'blur(16px)')
   expect(menuBounds.y).toBe(bounds!.height)
   expect(menuBounds.width).toBeLessThan(bounds!.width)
   expect(menuBounds.x + menuBounds.width).toBeLessThanOrEqual(bounds!.width)
