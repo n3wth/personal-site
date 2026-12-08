@@ -17,6 +17,18 @@
 
 /* Fonts are supplied by @n3wth/ui/site.css. */
 
+.portfolio-glass-action { background-color: var(--bg-raise); border: 1px solid var(--rail-strong); color: var(--ink); }
+.portfolio-glass-action:hover { background-color: color-mix(in srgb, var(--bg-raise), var(--ink) 12%); }
+.portfolio-glass-action:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+.portfolio-info-card {
+  min-inline-size: 0;
+  padding: clamp(1rem, 2.3vw, 1.75rem);
+  border: 1px solid var(--rail);
+  border-radius: var(--radius-element);
+  background: var(--portfolio-glass-panel);
+}
+
 .portfolio-navigation {
   --n3wth-site-navigation-background: transparent;
   --n3wth-site-navigation-panel: var(--portfolio-glass-panel);
@@ -30,13 +42,20 @@
 }
 @media (min-width: 1024px) {
   .portfolio-navigation {
+    position: absolute;
     --n3wth-site-navigation-border: transparent;
     --n3wth-site-navigation-desktop-link-padding: var(--spacing-1);
     --n3wth-site-navigation-desktop-link-background: var(--portfolio-glass);
-    --n3wth-site-navigation-desktop-link-position: relative;
+    --n3wth-site-navigation-desktop-link-position: fixed;
     --n3wth-site-navigation-desktop-link-isolation: isolate;
     --n3wth-site-navigation-desktop-link-radius: 999px;
   }
+  .portfolio-navigation #primary-navigation {
+    top: calc(40px + env(safe-area-inset-top));
+    left: 50%;
+    translate: -50% -50%;
+  }
+  .portfolio-navigation :has(> .portfolio-search-control) { grid-column: 3; }
   .portfolio-navigation .portfolio-brand-link {
     border-radius: 999px;
     background-color: var(--portfolio-glass-panel);
@@ -100,15 +119,14 @@
 }
 .portfolio-subscribe-trigger {
   min-block-size: 44px;
-  padding-inline: var(--spacing-4);
-  border: 1px solid var(--rail-strong);
-  border-radius: 999px;
-  background: var(--portfolio-glass);
-  color: var(--ink);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
   cursor: pointer;
   white-space: nowrap;
 }
-.portfolio-subscribe-trigger:hover { background: color-mix(in srgb, var(--bg-raise), var(--ink) 10%); }
+.portfolio-subscribe-trigger:hover:not(:disabled) { text-decoration: underline; text-underline-offset: 4px; }
 .portfolio-subscribe-trigger:disabled { cursor: default; }
 .portfolio-subscribe-dialog {
   position: fixed;
@@ -621,7 +639,8 @@ body {
   max-width: 38rem;
   max-height: min(65dvh, 36rem);
   background: var(--portfolio-glass-panel);
-  border: 1px solid var(--rail-strong);
+  outline: 1px solid var(--rail);
+  outline-offset: -1px;
   backdrop-filter: var(--portfolio-glass-filter);
 }
 .command-palette-panel[data-split] { max-width: 54rem; max-height: 100%; }
@@ -629,28 +648,15 @@ body {
 .command-palette-clear { min-height: 44px; padding-inline: var(--spacing-2); color: var(--ink-dim); font-size: var(--font-size-sm); }
 .command-palette-clear:is(:hover, :focus-visible) { color: var(--ink); }
 .command-palette-results { padding-inline: var(--spacing-4); }
+.command-palette-results, .command-palette-answer {
+  scrollbar-width: thin;
+  scrollbar-color: var(--rail-strong) transparent;
+}
+.command-palette-body:not(.command-palette-body--split) .command-palette-results,
+.command-palette-answer { margin-inline-end: var(--spacing-2); }
 .command-palette-option {
-  position: relative;
   border-radius: var(--radius-element);
   overflow-wrap: anywhere;
-}
-.command-palette-option::before {
-  content: '';
-  position: absolute;
-  inset-inline-start: var(--spacing-1);
-  inset-block: var(--spacing-3);
-  inline-size: 2px;
-  border-radius: 1px;
-  background: var(--ink-dim);
-  transform: scaleY(0);
-  transform-origin: top;
-  transition-property: none;
-}
-.command-palette-option[aria-selected='true']::before { transform: scaleY(1); }
-@media (prefers-reduced-motion: no-preference) {
-  .command-palette-option[aria-selected='true']::before {
-    transition: transform 160ms var(--ease);
-  }
 }
 .command-palette-hint { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; color: var(--ink-dim); }
 .command-palette-empty { padding: var(--spacing-6) var(--spacing-4); }

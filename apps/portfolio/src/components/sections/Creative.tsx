@@ -1,5 +1,7 @@
 import { Fragment } from 'react'
+import { ArrowDown } from 'lucide-react'
 import { SectionHeader } from '../Frame'
+import { GlassButton } from '../liquid-glass/glass-button'
 import './art.css'
 import {
   installations,
@@ -34,47 +36,36 @@ function taglineParts(inst: Installation) {
   return parts.filter((part) => part !== '')
 }
 
-/* Title, provenance, and credits form one caption beside the same edge. */
 const railClass = 'art-caption'
 
 function WorkCredit({ inst }: { inst: Installation }) {
   return (
     <>
-      <div className="min-w-0">
-        <h2
-          className="display text-2xl md:text-3xl mb-2"
-          style={{ letterSpacing: '-0.02em' }}
-        >
-          {inst.title}
-        </h2>
-        <p className="meta m-0 mb-3">
-          <span>{inst.year}</span>
-          <span className="mx-2" style={{ color: 'var(--ink-faint)' }}>·</span>
-          {inst.location}
-          <span className="mx-2" style={{ color: 'var(--ink-faint)' }}>·</span>
-          {sentenceCase(inst.type)}
-        </p>
-        <p
-          className="text-sm leading-relaxed m-0"
-          style={{ color: 'var(--ink-dim)', maxWidth: '72ch', textWrap: 'balance' }}
-        >
-          {taglineParts(inst).map((part, i) =>
-            typeof part === 'string' ? (
-              <Fragment key={i}>{part}</Fragment>
-            ) : (
-              <a
-                key={i}
-                href={part.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="link-underline"
-              >
-                {part.text}
-              </a>
-            )
-          )}
-        </p>
-      </div>
+      <h2 className="display">{inst.title}</h2>
+      <p className="art-credits">
+        {taglineParts(inst).map((part, i) =>
+          typeof part === 'string' ? (
+            <Fragment key={i}>{part}</Fragment>
+          ) : (
+            <a
+              key={i}
+              href={part.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="link-underline"
+            >
+              {part.text}
+            </a>
+          )
+        )}
+      </p>
+      <p className="meta art-provenance">
+        <span>{inst.year}</span>
+        <span className="mx-2" style={{ color: 'var(--ink-faint)' }}>·</span>
+        {inst.location}
+        <span className="mx-2" style={{ color: 'var(--ink-faint)' }}>·</span>
+        {sentenceCase(inst.type)}
+      </p>
     </>
   )
 }
@@ -83,9 +74,11 @@ export function Creative() {
   return (
     <section aria-label="Art" className="art-exhibition">
       <SectionHeader story="art" title={sections.art.name} description={sections.art.description}>
-        <a className="art-exhibition-link link-underline" href={`#${opener.id}`}>See {opener.title}</a>
+        <GlassButton asChild size="lg" material="tinted" pull={false} icon={<ArrowDown aria-hidden="true" />}>
+          <a className="art-exhibition-link" href={`#${opener.id}`}>See {opener.title}</a>
+        </GlassButton>
       </SectionHeader>
-      <figure id={opener.id} className="art-opening m-0">
+      <figure id={opener.id} className="art-opening m-0 scroll-mt-20">
         <div className="art-opening-scene">
           <div className="art-opening-image">
             <img

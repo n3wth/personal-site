@@ -292,9 +292,10 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
   // Same lock the mobile nav sheet uses, so the page behind can't scroll away.
   useEffect(() => {
     if (!open) return
+    const previousOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
     return () => {
-      document.body.style.overflow = ''
+      document.body.style.overflow = previousOverflow
     }
   }, [open])
 
@@ -627,7 +628,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
           }}
         >
           <GlassLayer material="clear" tint={0.56} blur={14} swell={false}
-            optics={{ rimShine: 0.2, rim: 0.55, inner: 0.45, bendMode: 'bezel', cursorLight: false }} />
+            optics={{ rimShine: 0, rim: 0, inner: 0, bendMode: 'bezel', cursorLight: false }} />
           {/* Input row */}
           <div
             className="flex shrink-0 items-center gap-3 px-4"
