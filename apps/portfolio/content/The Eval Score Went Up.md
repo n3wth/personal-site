@@ -4,13 +4,14 @@ description: "Two agent answers gave the same safe advice. The ordering grader p
 tags: [engineering, evaluation, agents]
 date: 2026-12-07
 stage: budding
+heroArt:
+  src: /figures/egm-eval/action-order-cover.svg
+  alt: "Fine green and gold contours rise, cross, and sweep apart."
+  width: 1440
+  height: 410
 ---
 
 # What my agent eval meant by action order
-
-<figure class="note-cover">
-<img src="/figures/egm-eval/action-order-cover.svg" alt="Fine parallel lines form a folded ribbon, with one sweep passing in front of another." width="1450" height="700" decoding="async" fetchpriority="high" />
-</figure>
 
 <div class="note-comparison note-comparison-lead">
 <div class="note-comparison-item"><strong>Safe order</strong>

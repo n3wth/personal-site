@@ -1,5 +1,5 @@
 import { withTheme } from '../components/withTheme'
-import { PageHeader } from '@n3wth/ui/site'
+import { SiteHeading, SiteText } from '@n3wth/ui/site'
 import '../notes.css'
 
 export interface Note {
@@ -7,6 +7,7 @@ export interface Note {
   href: string
   title: string
   description: string
+  cover?: { src: string; alt: string; width: number; height: number }
   tags: string[]
   stage: 'seedling' | 'budding' | 'evergreen'
   readingTime: string
@@ -30,7 +31,11 @@ function ThinkingNote({ note }: { note: Note }) {
   return (
     <article className={`site-content-gutter thinking-note thinking-reading-page${showRail ? ' thinking-note-long' : ''}`}>
       <div className="thinking-note-intro">
-        <PageHeader align="center" spacing="compact" title={note.title} description={note.description ? <span className="thinking-note-deck">{note.description}</span> : undefined} />
+        <header>
+          {note.cover && <img className="note-cover" src={note.cover.src} alt={note.cover.alt} width={note.cover.width} height={note.cover.height} decoding="async" fetchPriority="high" />}
+          <SiteHeading variant="page" level={1}>{note.title}</SiteHeading>
+          {note.description && <SiteText className="thinking-note-deck">{note.description}</SiteText>}
+        </header>
         <div className="thinking-note-details">
           <p className="thinking-note-meta">
             {note.date && <time dateTime={note.date}>{new Date(note.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}</time>}

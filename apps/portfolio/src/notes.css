@@ -1,6 +1,7 @@
 .thinking-note.thinking-reading-page { max-width: 54rem; padding-block-start: clamp(1.75rem, 3.5vw, 3.25rem); }
-.thinking-note:has(.note-cover) { padding-block-start: clamp(2.25rem, 5vw, 4.5rem); }
-.thinking-note-intro { max-width: 68ch; margin-inline: auto; }
+.thinking-note:has(.note-cover) { padding-block-start: clamp(1rem, 2.5vw, 2.25rem); }
+.thinking-note-intro { max-width: 62rem; margin-inline: auto; text-align: center; }
+.thinking-note-intro .note-cover { display: block; width: 100%; height: auto; margin-block-end: clamp(.75rem, 2vw, 1.5rem); }
 .thinking-note-intro h1 {
   font-size: clamp(var(--font-size-2xl), 4vw, var(--font-size-4xl));
   line-height: 1.12;
@@ -17,7 +18,7 @@
   margin-block-start: .75rem;
   font-size: var(--font-size-sm);
 }
-.thinking-note-intro .thinking-note-deck { display: block; max-width: 48ch; font-size: var(--font-size-lg); line-height: 1.5; text-wrap: balance; }
+.thinking-note-intro .thinking-note-deck { max-width: 72ch; margin: .75rem auto 0; color: var(--ink-dim); font-size: var(--font-size-lg); line-height: 1.5; text-wrap: balance; }
 .thinking-note-meta {
   display: flex;
   flex-wrap: wrap;
@@ -103,6 +104,7 @@
   gap: .75rem;
   padding: 1rem 1.25rem;
   background: var(--color-background-muted);
+  border-radius: var(--radius-element);
 }
 .thinking-note-prose .note-comparison-item blockquote { flex: 1; padding: 0; background: none; }
 .thinking-note-prose .note-comparison-item dl { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin: 0; font-size: var(--font-size-sm); }
@@ -112,15 +114,15 @@
   gap: 1px;
   border: 1px solid var(--color-border);
   background: var(--color-border);
+  border-radius: var(--radius-element);
+  overflow: hidden;
 }
-.note-comparison-lead .note-comparison-item { gap: .5rem; padding: clamp(1rem, 3vw, 1.5rem); }
+.note-comparison-lead .note-comparison-item { gap: .5rem; padding: clamp(1rem, 3vw, 1.5rem); border-radius: 0; }
 .note-comparison-lead .note-comparison-item > strong { color: var(--ink-dim); font-size: var(--font-size-sm); }
 .thinking-note-prose img { max-width: 100%; height: auto; }
 .thinking-note-prose figure { margin: 2rem 0; }
 .thinking-note-prose figure a { display: block; }
 .thinking-note-prose figure img { display: block; }
-.thinking-note-prose .note-cover:first-child { margin-block: 0 clamp(1.5rem, 4vw, 2.75rem); }
-.thinking-note-prose .note-cover img { width: 100%; }
 .thinking-note-prose .research-figure img { width: 100%; }
 .thinking-note-prose figcaption { margin-block-start: .75rem; color: var(--ink-dim); font-size: var(--font-size-sm); }
 .thinking-note-prose .note-bar-chart { padding: clamp(1rem, 3vw, 1.5rem); background: var(--color-background-muted); }
