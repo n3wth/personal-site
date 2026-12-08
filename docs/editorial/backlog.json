@@ -48,7 +48,8 @@
       "G22",
       "G23",
       "G24",
-      "F01"
+      "F01",
+      "egm-action-order"
     ]
   },
   "items": [
@@ -1277,6 +1278,40 @@
       ],
       "originalAsset": "A decision table: repo as source versus database, by number of authors and change frequency.",
       "url": "https://garden.n3wth.com/keep-your-notes-in-the-repo"
+    },
+    {
+      "id": "egm-action-order",
+      "site": "portfolio",
+      "title": "What my agent eval meant by action order",
+      "slug": "the-eval-score-went-up",
+      "status": "pr_open",
+      "priority": "P2",
+      "keyword": "agent evaluation action order",
+      "searchMetrics": {
+        "volume": null,
+        "difficulty": null,
+        "intentCode": ""
+      },
+      "angle": "A replay shows how a combined ordering and formatting check can disagree with the release check on equivalent advice.",
+      "outline": [
+        "Written permission case",
+        "Matched replay",
+        "Action trace checks"
+      ],
+      "sources": [
+        "egm-project",
+        "agent-eval-guide",
+        "harbor-record-replay"
+      ],
+      "internalLinks": [
+        "Thinking",
+        "Agents"
+      ],
+      "grounding": [
+        "Saved 26-case readability replay and local approval trials"
+      ],
+      "originalAsset": "Real before-and-after answer pair, matched pass-count chart, and original score screenshot.",
+      "url": "https://n3wth.com/thinking/the-eval-score-went-up"
     }
   ]
 }

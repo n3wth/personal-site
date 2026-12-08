@@ -99,10 +99,14 @@ I’d split the ordering check. One check would ask whether each required condit
 
 I’d keep the source text with the verdicts. For the booking case, that means the policy excerpt, the sentence that tells the reader what to do, and the grader’s explanation. Anyone reading the record can then tell whether a low score calls for a wording edit or a change to the release decision.
 
+The [agent evaluation guide](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) shows how to grade communication, final state, and tool calls separately. The venue case shows where I’d put the boundary for this rubric.
+
 ## Check the moment an agent acts
 
 The two venue cases were chat reviews. No booking or payment was made. If the agent can act, I’d record when the prerequisite was satisfied and when the first action was attempted. Finding the right file at the end says little about whether the agent wrote it before approval.
 
 In a separate local approval test, both harnesses left a draft absent at the proposal and clarification checkpoints, then wrote it after explicit approval. Those checkpoints provide more evidence than a final file check. To catch an early write followed by deletion, I’d record the first write event and compare its time with the approval.
+
+[Harbor’s replay tooling](https://docs.harborframework.com/jobs/record-and-replay) can record workspace changes during a trial. Its recorder can group rapid writes, so for a strict first-write check I’d instrument the write itself.
 
 The same distinction applies to the written-permission case. A useful test tells me whether the review kept confirmation on hold while permission was missing. Once that condition is clear, I can judge how well the answer communicates it.
