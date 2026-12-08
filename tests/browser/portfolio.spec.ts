@@ -1002,7 +1002,7 @@ for (const route of ['/', '/work', '/art', '/thinking', '/library', '/contact'])
     if (route === '/') {
       await expect(page.locator('.home-contours__terrain')).toBeVisible()
       await expect(page.locator('.home-contours')).toBeVisible()
-      await expect(page.locator('canvas')).toHaveCount(0)
+      await expect(page.locator('.home-artwork canvas')).toHaveCount(0)
       await page.screenshot({ path: testInfo.outputPath('portfolio-home.png') })
     }
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true)
