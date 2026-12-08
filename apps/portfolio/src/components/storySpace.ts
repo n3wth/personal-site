@@ -152,7 +152,11 @@ export function createStorySpace(svg: SVGSVGElement, kind: string, amount: numbe
         const wave = (.5 + .5 * Math.sin(time * .7 - layer * .65 * direction - (reflected ? .6 : 0))) ** 3
         const spectral = tunnel * wave * (reflected ? .4 : .85)
         path.style.stroke = spectral > .001 ? `color-mix(in ${paletteSpace}, ${storyColor(time, layer * .32)} ${spectral * 100}%, ${neutral})` : neutral
-        if ((kind === 'work' || kind === 'library') && /Z\s*$/i.test(path.getAttribute('d') ?? '')) {
+        if (kind === 'work' && path.hasAttribute('data-story-surface')) {
+          const glint = illumination[layer] * amount
+          path.style.stroke = `color-mix(in srgb, ${storyColor(time, layer * .32)} ${Math.min(70, glint * 65)}%, ${neutral})`
+          path.style.fillOpacity = String(Math.min(1, .76 + dimension * amount * .09 + glint * .22))
+        } else if (kind === 'library' && /Z\s*$/i.test(path.getAttribute('d') ?? '')) {
           path.style.fill = storyColor(time - layer * 2)
           path.style.fillOpacity = String(.09 + dimension * amount * (.07 + near * .16) + illumination[layer] * amount * .2)
         }

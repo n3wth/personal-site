@@ -43,6 +43,9 @@
 
 @media (min-width: 1024px) {
   .portfolio-story-hero { --story-top-space: calc(96px + env(safe-area-inset-top)); }
+  .portfolio-story-hero > .section-story--thinking svg {
+    --story-size: min(112vw, 123cqh);
+  }
   .portfolio-story-hero > .section-story:not(.section-story--thinking, .section-story--art) svg {
     --story-size: min(78vw, 110cqh);
   }

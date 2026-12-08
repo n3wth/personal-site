@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { cleanup, render, screen } from '@testing-library/react'
 import Home from '../Home'
+import HomeActions from '../../components/HomeActions'
 import { Nav } from '../../components/Nav'
 
 vi.mock('../../lib/analytics', () => ({ track: vi.fn() }))
@@ -17,7 +18,7 @@ describe('Contour homepage', () => {
       webgl ? { getExtension: () => null, getParameter: () => 'hardware' } as unknown as WebGLRenderingContext : null
     )
 
-    render(<><Nav /><Home /></>)
+    render(<><Nav /><Home><HomeActions /></Home></>)
 
     expect(screen.getByRole('heading', { level: 1, name: 'AI product lead at Google' })).toBeInTheDocument()
     expect(screen.getByText('Oliver Newth')).toBeInTheDocument()

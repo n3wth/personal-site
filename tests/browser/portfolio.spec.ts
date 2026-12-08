@@ -14,6 +14,9 @@ test('search loads on demand and keeps keyboard focus across reopening', async (
   const input = page.getByRole('combobox')
   await expect(input).toBeFocused()
   expect(chunks).toHaveLength(1)
+  const searchPanel = await page.getByRole('dialog', { name: 'Search n3wth.com' }).boundingBox()
+  expect(searchPanel!.width).toBeLessThanOrEqual(608)
+  expect(searchPanel!.height).toBeLessThanOrEqual(Math.min(576, page.viewportSize()!.height * .65))
   await input.fill('5 Whys')
   await expect(page.getByRole('option', { name: '5 Whys', exact: true })).toBeVisible()
   await page.keyboard.press('Escape')
@@ -75,6 +78,31 @@ test('search and writing filters recover from no matches with keyboard focus', a
   await expect(page).toHaveURL(/\/thinking\?sort=title#notes$/)
 })
 
+test('repeated r3 paths reach the documentation without JavaScript', async ({ browser, baseURL }, testInfo) => {
+  const context = await browser.newContext({ baseURL, javaScriptEnabled: false, viewport: testInfo.project.use.viewport })
+  const page = await context.newPage()
+  try {
+    for (const [slug, title] of [
+      ['configuration', 'Configuration'],
+      ['knowledge-graph', 'Knowledge Graph Tools'],
+      ['cache-tools', 'Cache and Sync Tools'],
+      ['memory-tools', 'Memory Tools Reference'],
+      ['troubleshooting', 'Troubleshooting'],
+    ]) {
+      for (const suffix of ['', '/']) {
+        await page.goto(`/docs/r3/r3/${slug}${suffix}`)
+        await expect(page).toHaveURL(new RegExp(`/docs/r3/${slug}/?$`))
+        await expect(page.locator('main h1')).toHaveText(title)
+        await expect(page.locator('main')).toBeVisible()
+        await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://n3wth.com/docs/r3/${slug}`)
+      }
+    }
+    await page.screenshot({ path: testInfo.outputPath('r3-documentation.png') })
+  } finally {
+    await context.close()
+  }
+})
+
 test('prefix search lists elephant-goldfish without an empty answer', async ({ page }, testInfo) => {
   await page.route('**/api/search', route => route.fulfill({
     json: { answer: 'No relevant information found. Try another search.' },
@@ -85,6 +113,7 @@ test('prefix search lists elephant-goldfish without an empty answer', async ({ p
   await expect(dialog.getByRole('option', { name: 'Work', exact: true })).toBeVisible()
   await expect(dialog.getByRole('option', { name: 'elephant-goldfish', exact: true })).toBeVisible()
   const input = dialog.getByRole('combobox')
+  const response = page.waitForResponse('**/api/search')
   const elapsed = await input.evaluate(async (element) => {
     const started = performance.now()
     const proto = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value')
@@ -104,7 +133,7 @@ test('prefix search lists elephant-goldfish without an empty answer', async ({ p
   await expect(option.locator('.command-palette-mark')).toHaveCSS('font-style', 'normal')
   expect(Number(await option.locator('.command-palette-mark').evaluate(el => getComputedStyle(el).fontWeight))).toBeGreaterThanOrEqual(600)
   await expect(page.getByText('No relevant information found. Try another search.')).toHaveCount(0)
-  await page.waitForResponse('**/api/search')
+  await response
   await expect(page.getByText(/No relevant information found/)).toHaveCount(0)
   await expect(option).toBeVisible()
   await dialog.screenshot({ path: testInfo.outputPath('search-elepha.png') })
@@ -126,7 +155,7 @@ test('search preserves Home and End text editing while navigating results', asyn
   await expect(input).toHaveAttribute('aria-activedescendant', 'command-palette-option-1')
   const selectedStroke = await page.getByRole('option', { selected: true }).evaluate(element => {
     const style = getComputedStyle(element, '::before')
-    return { width: style.borderInlineStartWidth, scale: new DOMMatrixReadOnly(style.transform).d, seconds: Number.parseFloat(style.transitionDuration) }
+    return { width: style.inlineSize, scale: new DOMMatrixReadOnly(style.transform).d, seconds: Number.parseFloat(style.transitionDuration) }
   })
   expect(selectedStroke).toMatchObject({ width: '2px', scale: 1 })
   expect(selectedStroke.seconds).toBeLessThan(0.001)
@@ -304,6 +333,7 @@ test('section artwork fills the opening before the visible title and actions', a
     expect(stage!.y).toBeGreaterThanOrEqual(navigation!.y + navigation!.height)
     expect(stage!.width).toBeGreaterThanOrEqual(page.viewportSize()!.width - 1)
     expect(stage!.y + stage!.height).toBeGreaterThanOrEqual(page.viewportSize()!.height - 1)
+    if (route === '/work') await expect(artwork.locator('[data-story-surface]').first()).not.toHaveCSS('fill', 'none')
     expect((await heading.boundingBox())!.y).toBeGreaterThanOrEqual(stage!.y + stage!.height)
     expect(await hero.evaluate(element => element.getAnimations({ subtree: true }).filter(animation => animation.playState === 'running').length)).toBe(0)
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
@@ -661,7 +691,10 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const) {
         await expect.poll(() => artwork.innerHTML()).not.toBe(initial)
       }
       if (route !== '/contact') {
+        // Work can fit the footer and part of the artwork in the same viewport.
+        if (route === '/work') await page.locator('footer').evaluate(footer => { footer.style.marginTop = '100vh' })
         await page.locator('footer').scrollIntoViewIfNeeded()
+        if (route === '/work') await expect(artwork).not.toBeInViewport()
         await expect(artwork).toHaveAttribute('data-story-paused', '')
         const paused = await artwork.innerHTML()
         await page.waitForTimeout(150)
@@ -681,13 +714,13 @@ test('work uses the shared theme and a usable resume action', async ({ page }, t
   await expect(page.locator('#building')).toHaveCount(0)
   const chapters = await page.locator('.work-chapters').boundingBox()
   const compact = page.viewportSize()!.width < 1024
-  // Each role is a full-screen chapter: the company name and story share the left edge.
+  // Each role reads as one card with aligned heading and body.
   for (const chapter of await page.locator('.work-chapter').all()) {
     const company = await chapter.locator('.work-company').boundingBox()
     const story = await chapter.locator('.work-chapter-story > p:first-child').boundingBox()
-    expect(Math.abs(story!.x - chapters!.x)).toBeLessThan(2)
+    expect(Math.abs(story!.x - company!.x)).toBeLessThan(2)
     expect(company!.x + company!.width).toBeLessThanOrEqual(chapters!.x + chapters!.width + 1)
-    expect((await chapter.boundingBox())!.height).toBeGreaterThanOrEqual(page.viewportSize()!.height - 1)
+    expect((await chapter.boundingBox())!.height).toBeLessThan(page.viewportSize()!.height)
   }
   if (compact) {
     const brand = await page.locator('.n3wth-site-navigation-brand').boundingBox()
@@ -755,13 +788,18 @@ test('the top navigation stays visible and receives pointer input during transit
   })
   expect(navigation.reachable).toBe(true)
   expect(navigation.clip).toBe('none')
-  await expect(page.locator('.n3wth-site-navigation-island')).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
+  await expect(page.locator('.n3wth-site-navigation-island')).toHaveCSS('backdrop-filter', 'none')
   await page.screenshot({ path: testInfo.outputPath('navigation-during-transition.png') })
   if (page.viewportSize()!.width < 1024) {
     await page.getByRole('button', { name: 'Open menu', exact: true }).click()
     await expect(page.locator('#primary-navigation')).toBeVisible()
     await expect(page.locator('html')).toHaveAttribute('data-transition-interrupted', '')
   } else {
+    const destinations = await page.locator('#primary-navigation').boundingBox()
+    const identity = await brand.boundingBox()
+    const header = await page.locator('.n3wth-site-navigation-island').boundingBox()
+    expect(Math.abs(destinations!.x + destinations!.width / 2 - header!.x - header!.width / 2)).toBeLessThan(2)
+    expect(Math.abs(destinations!.y + destinations!.height / 2 - identity!.y - identity!.height / 2)).toBeLessThan(2)
     await page.locator('#hold-route-transition').evaluate(style => style.remove())
   }
 })
@@ -935,7 +973,8 @@ test('home artwork needs no raster image, WebGL models or scene data', async ({ 
   expect((await response!.body()).byteLength).toBeLessThan(155_000)
   await expect(page.locator('astro-island[component-url*="Home."]')).toHaveCount(0)
   await expect(page.locator('.home-contours__terrain')).toBeVisible()
-  await expect(page.locator('canvas')).toHaveCount(0)
+  await expect(page.locator('.home-artwork canvas')).toHaveCount(0)
+  await expect(page.locator('.home-intro-links a[data-glass-host]')).toHaveCount(2)
   expect(requests).toEqual([])
 })
 
@@ -960,8 +999,10 @@ test('search leaves composition keys to the input method', async ({ page }) => {
 
 test('AI answers start automatically after typing pauses', async ({ page }, testInfo) => {
   let requests = 0
+  const response = Promise.withResolvers<void>()
   await page.route('**/api/search', async route => {
     requests += 1
+    await response.promise
     await route.fulfill({ json: { answer: 'An answer from the site. Sources: [UI](https://ui.n3wth.com/), [Agent Skills](https://n3wth.com/projects/skills).' } })
   })
   await page.goto('/work')
@@ -970,8 +1011,12 @@ test('AI answers start automatically after typing pauses', async ({ page }, test
   await expect(page.getByRole('dialog', { name: 'Search n3wth.com' })).toHaveCSS('opacity', '1')
   await page.screenshot({ path: testInfo.outputPath('search.png') })
   await page.getByRole('combobox').fill('garden')
-  await expect(page.getByRole('option').first()).toBeVisible()
-  await expect(page.getByRole('status', { name: 'Searching', exact: true })).toBeVisible()
+  try {
+    await expect(page.getByRole('option').first()).toBeVisible()
+    await expect(page.getByRole('status', { name: 'Searching', exact: true })).toBeVisible()
+  } finally {
+    response.resolve()
+  }
   await expect(page.getByText('An answer from the site.')).toBeVisible()
   await expect(page.getByText('AI answer from this site and garden notes')).toHaveCount(0)
   await expect(page.getByRole('navigation', { name: 'Answer sources' }).getByRole('link')).toHaveCount(2)
@@ -991,7 +1036,7 @@ for (const route of ['/', '/work', '/art', '/thinking', '/library', '/contact'])
     if (route === '/') {
       await expect(page.locator('.home-contours__terrain')).toBeVisible()
       await expect(page.locator('.home-contours')).toBeVisible()
-      await expect(page.locator('canvas')).toHaveCount(0)
+      await expect(page.locator('.home-artwork canvas')).toHaveCount(0)
       await page.screenshot({ path: testInfo.outputPath('portfolio-home.png') })
     }
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true)
@@ -1008,7 +1053,8 @@ test('home keeps ordinary writing navigation when WebGL is unavailable', async (
   })
   await page.goto('/')
   await expect(page.locator('.home-contours__terrain')).toBeVisible()
-  await expect(page.locator('canvas')).toHaveCount(0)
+  await expect(page.locator('.home-artwork canvas')).toHaveCount(0)
+  await expect(page.locator('.home-intro-links [data-glass-ready]')).toHaveCount(0)
   await expect(page.getByRole('link', { name: 'Explore projects' })).toBeInViewport({ ratio: 1 })
   await expect(page.getByText(/AI product lead at Google/)).toBeInViewport({ ratio: 1 })
   await expect(page.locator('.home-intro')).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
@@ -1089,9 +1135,21 @@ test('Art shows its opening sweep before the scene JavaScript loads', async ({ p
   })
   expect(clearance).toBeGreaterThan(1)
   await expect(scene).not.toHaveAttribute('data-story-ready', '')
-  const transform = () => mask.evaluate(el => getComputedStyle(el).transform)
-  const opening = await transform()
-  await expect.poll(transform).not.toBe(opening)
+  const motion = await mask.evaluate(el => {
+    const svgMask = el as SVGElement
+    svgMask.style.animationName = 'none'
+    getComputedStyle(svgMask).animationName
+    svgMask.style.removeProperty('animation-name')
+    const animation = svgMask.getAnimations()[0]
+    if (!animation) return null
+    animation.pause()
+    animation.currentTime = 0
+    const opening = getComputedStyle(svgMask).transform
+    animation.currentTime = 800
+    return { opening, later: getComputedStyle(svgMask).transform }
+  })
+  expect(motion).not.toBeNull()
+  expect(motion?.later).not.toBe(motion?.opening)
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await expect(mask).toHaveCSS('animation-name', 'none')
   await expect(scene.locator('.section-story__art-opening')).toHaveCSS('opacity', '0')
@@ -1151,6 +1209,7 @@ test('compact header is flush and its menu remains usable over photographs', asy
   const menu = page.locator('#primary-navigation')
   await expect(menu).toBeVisible()
   const menuBounds = (await menu.boundingBox())!
+  await expect(menu).toHaveCSS('backdrop-filter', 'blur(16px)')
   expect(menuBounds.y).toBe(bounds!.height)
   expect(menuBounds.width).toBeLessThan(bounds!.width)
   expect(menuBounds.x + menuBounds.width).toBeLessThanOrEqual(bounds!.width)

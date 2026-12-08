@@ -20,7 +20,7 @@ PostHog project `n3wth` is `223560`. Verify live schema and event names before e
 
 ## Configuration
 
-Create a private JSON configuration containing the verified newsletter segment and all five topic IDs:
+Create a private JSON configuration containing the verified newsletter segment and all five topic IDs. The production segment is n3wth newsletter (`81e5fc1a-4390-4aff-92a5-fd4593365c36`). Provider integration tests use a separate segment and topics. The current preview pair is n3wth newsletter preview (`bf4273fd-3390-48c8-b310-8c2a84a7ea83`) and topic `635d03b2-9cdc-49c7-aae0-13bbab1c5978`. See [newsletter subscriptions](newsletter.md).
 
 ```json
 {

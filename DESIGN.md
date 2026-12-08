@@ -43,11 +43,12 @@ Change the lowest appropriate shared layer. Do not copy shared components, CSS o
 ## Page structure
 
 - Use `SiteNavigation`, `PageHeader`, `SiteContainer`, `SiteSection` and `SiteFooter`.
-- Use one top navbar. The portfolio header scrolls with the page.
+- Use one top navbar. The portfolio header stays pinned on desktop and scrolls with the page on compact screens.
+- The portfolio navigation capsule, compact menu, and search panel use the Liquid Glass renderer. Navigation links and utility buttons use a quiet tint on hover and press. Keep the existing focus and current-page indicators.
 - Portfolio uses a transparent header with 44px touch targets. It is flush below 1024px and inset on desktop. Other sites opt into the shared compact bar when appropriate.
 - Section artwork spans the first viewport edge to edge. Put the visible title, description and useful actions in the reading column immediately below it.
 - The homepage renders its contour landscape as SVG paths in initial HTML. Ordinary navigation stays available without waiting for hydration or artwork animation; no image or model-loading state is involved.
-- The homepage scene fills the opening viewport. The header carries the name. Place the role, a short introduction and direct links to Work and Projects near the foot of the ribbon’s open space. On compact screens, the arc frames the copy from above and the right.
+- The homepage scene fills the opening viewport. The header carries the name. Place the role, a short introduction and direct links to Work and Projects near the foot of the ribbon’s open space. Use the upstream Liquid Glass Button for these two links, with neutral site colors and server-rendered anchors. Hydrate the links as a separate island. On compact screens, the arc frames the copy from above and the right.
 - Follow the homepage stage with a featured installation photograph and caption. Pair a project and an essay beneath it. Leave space below the section heading and end the page with the shared footer.
 - For a few section or documentation destinations, use `SiteSectionLinks`: plain wrapping links in page flow, without a selected-section marker. Persistent desktop sidebars may track the current section.
 - For a grouped documentation hierarchy on compact screens, put the pages in the top navigation menu and show the documentation context in its brand path. Include every page, mark the current page and close after navigation; do not add a second navigation row.
@@ -73,7 +74,7 @@ Change the lowest appropriate shared layer. Do not copy shared components, CSS o
 
 Active primary navigation uses the shared bright label and a single text-width underline. Keep the indicator neutral and static, without a colored dot or traveling marker.
 
-In the portfolio, hovering a navigation link draws a short underline. The selected search result uses a vertical line beside its existing highlight. Keyboard navigation keeps its focus outline, and reduced motion shows both lines immediately.
+The portfolio centers desktop destinations in a glass capsule. Align the name with the left gutter and search with the right gutter. A filled glass pill marks the current page. The selected search result uses an inset highlight and a vertical marker. Keyboard navigation keeps its focus outline. Search opens in a compact panel and expands when an answer needs a second column.
 
 Thinking places a compact reading map between the canopy and the archive. Each path offers a pair of entry points and a link to browse the corresponding topic. The archive uses one reading column with search, compact format and topic filters, and a continuously loaded list of articles and notes. Keep search, filters, sort and loaded batches in the URL so returning from a piece preserves the list. Provide a keyboard-accessible load-more control. Place format and reading time together beneath each description, leaving the right margin clear. Descriptions use body size in supporting ink. Keep the format line at the smaller supporting size. Avoid tag clouds, sidebars and repeated counts. Groves keep clear ground around landmarks; show writing details on interaction rather than covering the scene with labels.
 
@@ -86,6 +87,8 @@ Portfolio main section pages open with abstract line-art stories. Work gathers i
 Hero light follows each page's structure: Work carries signals through planes, Art illuminates arches and reflections, Thinking spreads through a connected canopy, Projects passes light through offset layers, and Library traces page edges. Each current gets a fresh travel time and quiet interval rather than replaying a synchronized loop. Keep travel steady and ease the fade separately. Crossings pass light to other strands, with fading, bounded chains of reactions. Contact's two forms stay joined without a center marker. Frame each motif for equal visual weight within its available stage. Every base line uses the same 1px non-scaling stroke with opaque ink mixed at 40% against the canvas, so crossings do not compound. Color currents share a 1.5px non-scaling stroke and reach full opacity during their travel.
 
 Thinking is the vertical-alignment exception: its tree grows from the bottom edge of the first viewport. Anchor the roots to the hero floor while other motifs remain centered between navigation and copy.
+
+Work uses translucent SVG panes in the shared full-height opening stage. Keep the title, introduction, and Liquid Glass résumé button together below it. Show experience in compact cards with ordinary headings and dates. Use two columns where space permits.
 
 Extend each motif naturally beyond its frame: Work currents and Art ripples reach the sides, Projects' central thread passes through the top and bottom, Library's bundled page edges continue downward, and Contact's two forms connect outward. Clip extensions at the hero boundary and keep text legible with a flat canvas-colored backing directly behind the copy.
 
@@ -111,7 +114,7 @@ Original diagrams stay in SVG format and follow the surrounding page's color sch
 
 Use selective Further reading previews after an article: publisher, linked title and a short explanation of its value. Keep them flat and within the reading column, using existing type and spacing. Do not turn every citation into a card or load remote thumbnails without verified reuse rights.
 
-- Keep the portfolio footer unruled so the ending reads as one quiet group. Reading pages retain their own related-content navigation. Experience entries use content-driven heights.
+- Keep the portfolio footer unruled. Group contact, support, and GitHub together. Place the legal links in their own group and style Subscribe as a glass action. Reading pages retain their own related-content navigation. Experience entries use content-driven heights.
 - Work’s introduction, experience and education share the page’s left edge, with the resume link next to the introduction. Each role is a full-screen chapter: the company name at display size, the role beneath it, the story as a short lead, and the period large and dim at the lower right. Where the browser supports scroll-driven animation, scroll holds each chapter in place, brings it in from below and lets it recede. This is the one place content responds to scroll; reduced motion and other browsers get the same chapters as plain full-height sections, fully readable without scripts.
 - Contact leads with the email address as a large underlined link, with LinkedIn as a plain link beneath it. Compact navigation aligns its identity and menu content to the same responsive gutters.
 - The portfolio's compact header stays transparent when scrolled and when the menu is open. The menu opens beneath the trigger in a bounded panel, with two columns on tablets and one on phones.
