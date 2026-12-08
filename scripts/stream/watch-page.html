@@ -182,15 +182,27 @@
           --media-button-icon-height: 18px;
           --media-range-track-height: 2px;
         }
-        .controls { width: 100%; background: rgb(8 9 11 / 86%); }
-        media-time-range { display: block; box-sizing: border-box; width: 100%; height: 20px; }
+        .controls { width: 100%; background: rgb(8 9 11 / 72%); }
+        media-time-range {
+          display: block; box-sizing: border-box; width: 100%; height: 20px;
+          --media-range-thumb-width: 7px;
+          --media-range-thumb-height: 7px;
+        }
+        media-time-range:hover, media-time-range:focus-within, media-time-range:active {
+          --media-range-thumb-width: 11px;
+          --media-range-thumb-height: 11px;
+        }
         media-control-bar { display: flex; width: 100%; height: 44px; }
+        @media (hover: hover) and (pointer: fine) {
+          media-control-bar { height: 36px; --media-control-height: 36px; }
+        }
         media-time-display { font-variant-numeric: tabular-nums; }
         media-control-bar > [role="button"] { border-radius: .5rem; }
         svg[stroke] { fill: none; stroke: currentColor; }
         .spacer { flex: 1; }
         media-rendition-menu, media-captions-menu { --media-control-background: #131316; --media-menu-background: #131316; }
         .start { --media-button-icon-width: 32px; --media-button-icon-height: 32px; background: rgb(8 9 11 / 86%); border-radius: 50%; width: 64px; height: 64px; justify-content: center; }
+        .start:not(:focus-visible) { --media-tooltip-display: none; }
         media-controller:not([mediapaused]) .start,
         media-controller[mediahasplayed] .start,
         media-controller:not([mediahasplayed]) .controls { display: none; }
@@ -224,7 +236,7 @@
             </media-mute-button>
             <span class="spacer"></span>
             <media-rendition-menu-button>
-              <svg slot="icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg>
+              <svg slot="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M14 17H5M19 7h-9"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg>
             </media-rendition-menu-button>
             <media-rendition-menu anchor="auto" hidden></media-rendition-menu>
             <media-captions-menu-button>
