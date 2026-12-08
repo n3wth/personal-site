@@ -9,7 +9,13 @@
   justify-items: start;
   padding: max(8rem, 28svh) max(var(--gutter), calc((100vw - var(--frame-max)) / 2 + var(--gutter))) clamp(var(--spacing-6), 7svh, var(--spacing-12));
 }
-.home-artwork { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.home-artwork {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  mask-image: linear-gradient(to bottom, black calc(100% - clamp(3rem, 10svh, 6rem)), transparent);
+  pointer-events: none;
+}
 .home-intro {
   position: relative;
   max-inline-size: min(100%, 28rem);
