@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/SiteLayout.astro'
 import Content from '../screens/Home'
+import HomeActions from '../components/HomeActions'
 import { SiteHeading, SiteText } from '@n3wth/ui/site'
 import { installations, projects, sections } from '../data/content'
 import articles from '../data/article-index.json'
@@ -11,7 +12,7 @@ const project = projects.find(item => item.id === 'r3')!
 const essay = articles.find(item => item.id === 'field-guide')!
 ---
 <Layout {...meta}>
-  <Content />
+  <Content><HomeActions client:load /></Content>
   <section class="home-selection site-content-gutter" aria-labelledby="home-selection-title">
     <SiteHeading id="home-selection-title" level={2}>Selected work and writing</SiteHeading>
     <div class="home-selection-grid">

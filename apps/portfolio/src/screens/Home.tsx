@@ -1,12 +1,11 @@
-import { ArrowRight } from 'lucide-react'
+import type { ReactNode } from 'react'
 import { SiteHeading, SiteText } from '@n3wth/ui/site'
 import { ribbonFrame } from '../components/ribbonSurface'
-import { sections } from '../data/content'
 import './home.css'
 
 const opening = ribbonFrame()
 
-export default function Home() {
+export default function Home({ children }: { children: ReactNode }) {
   return <div className="home-opening">
     <section aria-labelledby="home-title" className="bleed home-opening-scene">
       <div className="home-artwork">
@@ -23,10 +22,7 @@ export default function Home() {
       <div className="home-intro">
         <SiteHeading id="home-title" className="home-title" variant="page">AI product lead at Google</SiteHeading>
         <SiteText className="home-summary" variant="lede">I build tools for working with AI and make large-scale light art.</SiteText>
-        <div className="home-intro-links">
-          <a href={sections.work.href}>See my work <ArrowRight size={16} aria-hidden="true" /></a>
-          <a href={sections.projects.href}>Explore projects <ArrowRight size={16} aria-hidden="true" /></a>
-        </div>
+        {children}
       </div>
     </section>
   </div>
