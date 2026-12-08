@@ -20,9 +20,15 @@ export interface Note {
 
 function ThinkingNote({ note }: { note: Note }) {
   const headings = note.headings.filter(heading => heading.level <= 3)
+  const showRail = headings.filter(heading => heading.level === 2).length >= 5
+  const outline = (
+    <nav aria-label="Contents" className="n3wth-site-reading-outline-content">
+      {headings.map(({ id, text, level }) => <a key={id} className={level === 3 ? 'ms-3' : undefined} href={`#${id}`}>{text}</a>)}
+    </nav>
+  )
 
   return (
-    <article className="site-content-gutter thinking-note thinking-reading-page">
+    <article className={`site-content-gutter thinking-note thinking-reading-page${showRail ? ' thinking-note-long' : ''}`}>
       <div className="thinking-note-intro">
         <PageHeader spacing="compact" title={note.title} description={note.description ? <span className="thinking-note-deck">{note.description}</span> : undefined} />
         <p className="thinking-note-meta">
@@ -37,10 +43,12 @@ function ThinkingNote({ note }: { note: Note }) {
       <div className="thinking-note-layout">
         {headings.length > 0 && <details className="thinking-note-outline n3wth-site-reading-outline">
           <summary className="n3wth-site-reading-outline-label">Contents</summary>
-          <nav aria-label="Contents" className="n3wth-site-reading-outline-content">
-            {headings.map(({ id, text, level }) => <a key={id} className={level === 3 ? 'ms-3' : undefined} href={`#${id}`}>{text}</a>)}
-          </nav>
+          {outline}
         </details>}
+        {showRail && <aside className="thinking-note-rail">
+          <p>Contents</p>
+          {outline}
+        </aside>}
         <div className="min-w-0">
           {/* HTML comes from the repository's trusted Markdown build pipeline. */}
           <div className="n3wth-site-prose thinking-note-prose" dangerouslySetInnerHTML={{ __html: note.html }} />
