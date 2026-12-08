@@ -12,7 +12,7 @@ The shared Worker serves public video pages at `stream.n3wth.com/<slug>`. The [v
 From either Mac, run this from the repository root with the reviewed commit checked out.
 
 ```sh
-git archive HEAD scripts/stream | ssh studio '
+git archive HEAD scripts/stream packages/ui/public/fonts/SuisseIntl-{Book,Medium}.woff2 | ssh studio '
   set -e
   stream_checkout=$(mktemp -d)
   tar -xf - -C "$stream_checkout"

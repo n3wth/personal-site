@@ -1,6 +1,15 @@
 // The publisher embeds this self-contained function into the shared Worker.
-export async function watchResponse(request, videos, template) {
+export async function watchResponse(request, videos, template, fonts = {}) {
   const url = new URL(request.url)
+  if (Object.hasOwn(fonts, url.pathname)) {
+    if (request.method !== 'GET' && request.method !== 'HEAD') {
+      return new Response(null, { status: 405, headers: { Allow: 'GET, HEAD' } })
+    }
+    const bytes = request.method === 'HEAD' ? null : Uint8Array.from(atob(fonts[url.pathname]), char => char.charCodeAt(0))
+    return new Response(bytes, {
+      headers: { 'Content-Type': 'font/woff2', 'Cache-Control': 'public, max-age=86400' },
+    })
+  }
   if (url.pathname === '/favicon.ico' || url.pathname === '/favicon.svg') {
     return Response.redirect('https://n3wth.com' + url.pathname, 302)
   }

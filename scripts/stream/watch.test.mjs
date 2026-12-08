@@ -27,7 +27,10 @@ test('a second video inherits the same responsive page and may omit the download
   assert.match(html, /property="og:image" content="https:\/\/image\.mux\.com\/examplePlaybackId123\/thumbnail\.jpg\?time=0&amp;width=1200"/)
   assert.match(html, /content="A &quot;quoted&quot; description"/)
   assert.match(html, /aspect-ratio: 1920 \/ 1080/)
-  assert.match(html, /--controls-backdrop-color: transparent/)
+  assert.match(html, /<mux-player theme="n3wth-player"/)
+  assert.match(html, /border: 0;\s*border-radius: 0;/)
+  assert.match(html, /--media-font-family: 'Suisse Intl'/)
+  assert.match(html, /<svg slot="pause" aria-hidden="true"/)
   assert.doesNotMatch(html, /aria-label="Download video"|\{\{[A-Z_]+\}\}/)
   assert.equal((await watchResponse(request('/sample/download'), [sample], template)).status, 404)
 })
@@ -80,4 +83,13 @@ test('catalog rejects duplicate aliases and unsafe original paths', () => {
   assert.throws(() => validateCatalog([video, { ...video, slug: 'other' }]), /Duplicate watch path/)
   assert.throws(() => validateCatalog([{ ...video, original: { ...video.original, key: 'videos/../a.mp4' } }]), /Invalid original/)
   assert.doesNotThrow(() => validateCatalog([{ ...video, original: { ...video.original, key: 'legacy.mp4' } }]))
+})
+
+test('watch fonts are served from the checked-in shared assets', async () => {
+  const path = '/_watch/suisse-book.woff2'
+  const font = await readFile(new URL('../../packages/ui/public/fonts/SuisseIntl-Book.woff2', import.meta.url))
+  const fonts = { [path]: font.toString('base64') }
+  const response = await watchResponse(request(path), videos, template, fonts)
+  assert.equal(response.headers.get('Content-Type'), 'font/woff2')
+  assert.deepEqual(Buffer.from(await response.arrayBuffer()), font)
 })
