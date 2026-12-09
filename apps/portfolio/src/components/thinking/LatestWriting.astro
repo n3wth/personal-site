@@ -1,0 +1,50 @@
+---
+import articles from '../../data/article-index.json'
+
+const latest = [...articles].sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title))[0]
+const published = new Date(latest.date).toLocaleDateString('en', { dateStyle: 'long', timeZone: 'UTC' })
+---
+
+<section class="latest-writing thinking-band site-content-gutter" aria-labelledby="latest-writing-heading">
+  <div class="thinking-band-rail">
+    <h2 id="latest-writing-heading">Latest article</h2>
+  </div>
+  <article class="portfolio-info-card">
+    <h3><a href={`/thinking/${latest.id}`}>{latest.title}</a></h3>
+    <p>{latest.dek}</p>
+    <span><time datetime={latest.date}>{published}</time> · Article</span>
+  </article>
+</section>
+
+<style>
+  h3 {
+    font-size: clamp(1.25rem, 2.5vw, 1.65rem);
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: -.02em;
+  }
+  h3 a {
+    display: inline-block;
+    padding-block: .25rem;
+  }
+  h3 a:hover {
+    text-decoration: underline;
+    text-underline-offset: .25em;
+  }
+  h3 a:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 4px;
+  }
+  p {
+    max-width: 65ch;
+    margin-top: .25rem;
+    color: var(--ink-dim);
+    line-height: 1.6;
+  }
+  span {
+    display: block;
+    margin-top: .5rem;
+    color: var(--ink-dim);
+    font-size: var(--font-size-sm);
+  }
+</style>

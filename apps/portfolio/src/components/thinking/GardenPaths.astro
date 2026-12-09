@@ -16,72 +16,56 @@ function entry(slug: string) {
 }
 ---
 
-<nav class="garden-paths site-content-gutter" aria-labelledby="garden-paths-heading">
-  <header>
+<nav class="garden-paths thinking-band site-content-gutter" aria-labelledby="garden-paths-heading">
+  <header class="thinking-band-rail">
     <h2 id="garden-paths-heading">Browse by topic</h2>
     <a class="link-underline" href="#notes">Search all writing</a>
   </header>
-  <div class="garden-paths-grid">
+  <ul class="garden-paths-rows">
     {paths.map(({ title, topic, slugs }) => (
-      <section class="portfolio-info-card">
+      <li>
         <h3>{title}</h3>
         <ul>
           {slugs.map(slug => (
             <li><a class="link-underline" href={`/thinking/${slug}`}>{entry(slug).title}</a></li>
           ))}
+          <li><a class="garden-topic link-underline" href={`/thinking?topic=${topic}#notes`}>Browse {topic.replaceAll('-', ' ')}</a></li>
         </ul>
-        <a class="garden-topic link-underline" href={`/thinking?topic=${topic}#notes`}>Browse {topic.replaceAll('-', ' ')}</a>
-      </section>
+      </li>
     ))}
-  </div>
+  </ul>
 </nav>
 
 <style>
-  .garden-paths {
-    max-width: var(--frame-max);
-    margin-inline: auto;
-    margin-block-end: clamp(2rem, 5svh, 4rem);
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
   }
-  header {
-    display: flex;
-    flex-wrap: wrap;
+  .garden-paths-rows > li {
+    display: grid;
+    grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);
+    column-gap: var(--spacing-6);
     align-items: baseline;
-    justify-content: space-between;
-    gap: .25rem 1.5rem;
-    padding-block-end: 1rem;
+    padding-block: var(--spacing-3);
   }
-  h2 {
-    font-size: var(--font-size-2xl);
-    font-weight: 600;
-    letter-spacing: -.02em;
-  }
-  header a, .garden-topic {
-    color: var(--ink-dim);
-    font-size: var(--font-size-sm);
-  }
-  .garden-paths-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--spacing-4);
-  }
-  section {
-    display: grid;
-    align-content: start;
-    grid-template-rows: auto 1fr auto;
-  }
+  .garden-paths-rows > li:first-child { padding-block-start: 0; }
+  .garden-paths-rows > li + li { border-top: 1px solid var(--rail); }
   h3 {
     font-size: var(--font-size-lg);
     font-weight: 600;
     line-height: 1.3;
-    margin-block-end: var(--spacing-2);
   }
-  ul {
-    list-style: none;
-    margin: 0 0 var(--spacing-2);
-    padding: 0;
+  .garden-paths-rows ul {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: var(--spacing-6);
   }
+  .garden-paths-rows ul li { grid-column: 1; }
+  .garden-paths-rows ul li:last-child { grid-column: 2; grid-row: 1; }
   .garden-topic {
-    justify-self: start;
+    color: var(--ink-dim);
+    font-size: var(--font-size-sm);
   }
   a {
     display: inline-flex;
@@ -95,6 +79,8 @@ function entry(slug: string) {
     outline-offset: 3px;
   }
   @media (max-width: 600px) {
-    .garden-paths-grid { grid-template-columns: 1fr; }
+    .garden-paths-rows > li { grid-template-columns: 1fr; }
+    .garden-paths-rows ul { grid-template-columns: 1fr; }
+    .garden-paths-rows ul li:last-child { grid-column: 1; grid-row: auto; }
   }
 </style>

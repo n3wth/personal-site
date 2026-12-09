@@ -44,7 +44,7 @@ it('makes the articles grove filter resolve to existing articles', () => {
   expect(screen.getByRole('link', { name: meta.title })).toHaveAttribute('href', `/thinking/${meta.id}`)
   const row = screen.getByRole('link', { name: meta.title }).closest('li')!
   expect(row.querySelector('time')).toHaveAttribute('datetime', meta.date)
-  expect(row.querySelector('time')).toHaveTextContent('Published')
+  expect(row.querySelector('time')?.getAttribute('aria-label')).toMatch(/^Published /)
 })
 
 it('shows when a note was tended with an exact accessible date', () => {
@@ -56,10 +56,10 @@ it('shows when a note was tended with an exact accessible date', () => {
   vi.useFakeTimers({ toFake: ['Date'] })
   vi.setSystemTime(now)
   renderNotes(`/thinking?q=${encodeURIComponent(note.title)}`)
-  const date = screen.getByText('Tended 4 days ago')
+  const date = screen.getByText('4 days ago')
   expect(date).toHaveAttribute('datetime', value)
   expect(date).toHaveAttribute('aria-label', `Tended ${new Date(value).toLocaleDateString('en', { dateStyle: 'long', timeZone: 'UTC' })}`)
-  expect(date.parentElement).toHaveTextContent(`Tended 4 days ago · Note · ${note.readingTime}`)
+  expect(date.closest('li')).toHaveTextContent(`Note · ${note.readingTime}`)
 })
 
 it('searches articles and notes together and resets a later page on search', () => {

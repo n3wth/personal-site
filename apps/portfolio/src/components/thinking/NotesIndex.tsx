@@ -31,7 +31,7 @@ function WritingDate({ value, label }: { value?: string; label: string }) {
   if (Number.isNaN(date.getTime())) return null
   const days = today === null ? null : Math.round((Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate()) - today) / 86_400_000)
   const exactDate = date.toLocaleDateString('en', { dateStyle: 'long', timeZone: 'UTC' })
-  return <><time dateTime={value} title={exactDate} aria-label={`${label} ${exactDate}`}>{label} {days === null ? exactDate : relativeDate.format(days, 'day')}</time>{' · '}</>
+  return <time className="writing-entry-date" dateTime={value} title={`${label} ${exactDate}`} aria-label={`${label} ${exactDate}`}>{days === null ? date.toLocaleDateString('en', { dateStyle: 'medium', timeZone: 'UTC' }) : relativeDate.format(days, 'day')}</time>
 }
 
 export function NotesIndex() {
@@ -88,7 +88,12 @@ export function NotesIndex() {
       event.preventDefault()
       navigate(link.href)
       if (link.hasAttribute('data-clear-filters')) searchRef.current?.querySelector('input')?.focus({ preventScroll: true })
-    }} className="site-content-gutter writing-index">
+    }} className="site-content-gutter writing-index thinking-band">
+      <header className="thinking-band-rail">
+        <h2>All writing</h2>
+        <p role="status">{visible.length} {visible.length === 1 ? 'result' : 'results'}</p>
+      </header>
+      <div className="writing-main">
       <div className="writing-search" ref={searchRef}>
         <TextInput className="writing-control" label="Search writing" isDisabled={!ready} isLabelHidden placeholder="Search writing" size="lg" width="100%" startIcon={<Icon icon="search" size="sm" color="secondary" />} value={query} onChange={value => update({ q: value }, true)} />
       </div>
@@ -103,30 +108,31 @@ export function NotesIndex() {
         <div className="writing-topic-picker">
           <Selector className="writing-control" label="Topic" isDisabled={!ready} isLabelHidden size="lg" options={topicOptions} value={topic === 'articles' ? '' : topic} onChange={value => update({ topic: value, kind: '' })} hasSearch searchPlaceholder="Find a topic" width="100%" />
         </div>
-        <p role="status">{visible.length} {visible.length === 1 ? 'result' : 'results'}</p>
         <div className="writing-sort"><Selector className="writing-control" label="Sort writing" isDisabled={!ready} isLabelHidden size="lg" width="100%" options={[{ value: 'newest', label: 'Newest first' }, { value: 'title', label: 'Title A–Z' }]} value={sort} onChange={value => update({ sort: value === 'newest' ? '' : value })} /></div>
       </div>
       {isFiltered && visible.length > 0 && <div className="writing-filter-summary">
         <span>{[kind === 'articles' ? 'Articles' : kind === 'notes' ? 'Notes' : '', topic && topic !== 'articles' ? topicLabel(topic) : '', query ? `“${query}”` : ''].filter(Boolean).join(' / ')}</span>
         {clearFilters}
       </div>}
-      <ul className="writing-results">
+      <ul className="writing-results writing-dated">
         {visible.slice(0, shown).map(entry => <li key={entry.href}>
+          <WritingDate value={entry.updated ?? entry.date} label={entry.kind === 'notes' ? 'Tended' : 'Published'} />
           <div>
-            <h2><a href={entry.href}>{entry.title}</a></h2>
+            <h3><a href={entry.href}>{entry.title}</a></h3>
             {entry.description && <p>{entry.description}</p>}
-            <span className="writing-entry-meta"><WritingDate value={entry.updated ?? entry.date} label={entry.kind === 'notes' ? 'Tended' : 'Published'} />{[entry.kind === 'articles' ? 'Article' : 'Note', entry.readingTime].filter(Boolean).join(' · ')}</span>
+            <span className="writing-entry-meta">{[entry.kind === 'articles' ? 'Article' : 'Note', entry.readingTime].filter(Boolean).join(' · ')}</span>
           </div>
         </li>)}
       </ul>
       {visible.length === 0 && <div className="writing-empty">
-        <h2>No matching writing</h2>
+        <h3>No matching writing</h3>
         <p>Try a shorter search or a different topic.</p>
         {clearFilters}
       </div>}
       {page < pageCount && <div ref={loadMoreRef} className="writing-load-more">
         <a href={href({ page: String(page + 1) }).replace('#notes', '')}>Load more</a>
       </div>}
+      </div>
     </section>
   )
 }
