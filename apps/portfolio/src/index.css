@@ -161,7 +161,7 @@ body:has(.portfolio-subscribe-dialog[open]) { overflow: hidden; }
 
 @media (20em <= width < 1024px) {
   /* Brand and section share one centre line and one type size. */
-  .portfolio-navigation .n3wth-site-navigation-brand { display: flex; align-items: center; min-inline-size: 0; }
+  .portfolio-navigation :has(> .portfolio-brand-link) { display: flex; align-items: center; min-inline-size: 0; }
   .portfolio-nav-context {
     display: inline-flex;
     align-items: center;
