@@ -2,11 +2,10 @@
 @font-face { font-family: 'Newsreader'; src: url('/fonts/Newsreader.woff2') format('woff2'); font-style: normal; font-weight: 300 700; font-display: swap; }
 @font-face { font-family: 'Newsreader'; src: url('/fonts/Newsreader-Italic.woff2') format('woff2'); font-style: italic; font-weight: 300 700; font-display: swap; }
 /* Appending results must not anchor the viewport to the artwork below them. */
-.thinking-page { --thinking-accent: var(--harmony-ink-gold); --thinking-on-accent: #08090b; --thinking-display: 'Newsreader', 'Iowan Old Style', Georgia, serif; overflow-anchor: none; margin-inline: auto; padding-block-start: clamp(2rem, 5svh, 4rem); }
+.thinking-page { --thinking-display: 'Newsreader', 'Iowan Old Style', Georgia, serif; overflow-anchor: none; margin-inline: auto; padding-block-start: clamp(2rem, 5svh, 4rem); }
 .writing-index { max-width: 54rem; margin-inline: auto; padding-block: 0 var(--n3wth-section-space, 4rem); scroll-margin-top: 7rem; }
 .thinking-band { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); column-gap: clamp(1.5rem, 4vw, 4rem); align-items: start; max-width: var(--frame-max); margin-inline: auto; margin-block-end: clamp(2.5rem, 6svh, 4.5rem); }
 .thinking-band-rail h2 { font-family: var(--thinking-display); font-size: clamp(1.75rem, 2.6vw, 2.125rem); font-style: italic; font-weight: 400; line-height: 1.15; letter-spacing: -.01em; }
-[data-theme='light'] .thinking-page { --thinking-accent: var(--ink); --thinking-on-accent: var(--bg); }
 .thinking-band-rail :is(a, p) { color: var(--ink-dim); font-size: var(--font-size-sm); }
 .thinking-band-rail p { margin-top: var(--spacing-1); }
 .writing-index.thinking-band { margin-block-end: 0; }
