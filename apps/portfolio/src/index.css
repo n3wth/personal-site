@@ -160,12 +160,16 @@ body:has(.portfolio-subscribe-dialog[open]) { overflow: hidden; }
 .portfolio-nav-context { display: none; }
 
 @media (20em <= width < 1024px) {
+  /* Brand and section share one centre line and one type size. */
+  .portfolio-navigation :has(> .portfolio-brand-link) { display: flex; align-items: center; min-inline-size: 0; }
   .portfolio-nav-context {
     display: inline-flex;
     align-items: center;
     gap: var(--spacing-2);
-    margin-inline-start: var(--spacing-3);
-    font-size: var(--font-size-base);
+    margin-inline-start: var(--spacing-2);
+    font-family: var(--font-family-heading);
+    font-size: 16px;
+    line-height: 1;
     white-space: nowrap;
   }
   .portfolio-nav-context::before {

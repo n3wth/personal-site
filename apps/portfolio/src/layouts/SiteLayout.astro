@@ -66,6 +66,9 @@ if (path.startsWith('thinking/') || path.startsWith('digest/')) schemas.push(bui
             return
           }
           if (event.type !== 'pagereveal') return
+          // The arriving page's content fades in; routeTransition.css owns the motion.
+          document.documentElement.dataset.routeArrival = ''
+          setTimeout(function () { delete document.documentElement.dataset.routeArrival }, 400)
           var island = document.getElementById('primary-navigation')?.parentElement
           if (!island) {
             event.viewTransition.skipTransition()
