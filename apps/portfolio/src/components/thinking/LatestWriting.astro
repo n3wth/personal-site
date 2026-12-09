@@ -1,15 +1,16 @@
 ---
 import articles from '../../data/article-index.json'
+import Specimen from './Specimen.astro'
 
 const latest = [...articles].sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title))[0]
 const published = new Date(latest.date).toLocaleDateString('en', { dateStyle: 'long', timeZone: 'UTC' })
 ---
 
 <section class="latest-writing site-content-gutter" aria-labelledby="latest-writing-heading">
-  <div class="latest-panel thinking-band">
+  <div class="latest-panel thinking-band portfolio-info-card">
     <div class="thinking-band-rail">
       <h2 id="latest-writing-heading">Latest article</h2>
-      <a class="latest-sticker" href={`/thinking/${latest.id}`} aria-label={`Read ${latest.title}`}><span>Read<br />it →</span></a>
+      <Specimen class="latest-plant" seed={latest.id} stage="seedling" />
     </div>
     <article>
       <h3><a href={`/thinking/${latest.id}`}>{latest.title}</a></h3>
@@ -28,30 +29,19 @@ const published = new Date(latest.date).toLocaleDateString('en', { dateStyle: 'l
   .latest-panel {
     max-width: none;
     margin: 0;
-    padding: clamp(1.25rem, 2.6vw, 2rem);
-    border-radius: var(--radius-element);
-    background: var(--bg-raise);
   }
-  .latest-panel .latest-sticker {
-    display: grid;
-    place-items: center;
-    inline-size: 5.25rem;
-    aspect-ratio: 1;
-    margin-block-start: var(--spacing-4);
-    background: var(--thinking-accent);
-    color: var(--thinking-on-accent);
-    font-size: var(--font-size-base);
-    font-style: italic;
-    font-weight: 500;
-    line-height: 1.1;
-    text-align: center;
-    clip-path: polygon(50% 0%, 61% 9%, 75% 7%, 80% 20%, 93% 25%, 91% 39%, 100% 50%, 91% 61%, 93% 75%, 80% 80%, 75% 93%, 61% 91%, 50% 100%, 39% 91%, 25% 93%, 20% 80%, 7% 75%, 9% 61%, 0% 50%, 9% 39%, 7% 25%, 20% 20%, 25% 7%, 39% 9%);
-    transform: rotate(-8deg);
-    transition: transform .2s ease;
+  .latest-panel {
+    position: relative;
+    overflow: hidden;
   }
-  .latest-sticker:hover { transform: rotate(0deg) scale(1.04); }
-  .latest-sticker:focus-visible { clip-path: none; border-radius: 50%; outline: 2px solid var(--ink); outline-offset: 3px; }
-  @media (prefers-reduced-motion: reduce) { .latest-sticker { transition: none; } }
+  .latest-panel :global(.latest-plant) {
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline-start: clamp(1.25rem, 2.6vw, 2rem);
+    block-size: calc(100% - 4.75rem);
+    inline-size: auto;
+  }
+  article { min-height: 9rem; }
   h3 {
     font-size: clamp(1.25rem, 2.5vw, 1.65rem);
     font-weight: 500;
@@ -74,7 +64,7 @@ const published = new Date(latest.date).toLocaleDateString('en', { dateStyle: 'l
     font-size: var(--font-size-sm);
   }
   @media (max-width: 900px) {
-    .latest-panel .thinking-band-rail { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-4); }
-    .latest-sticker { margin-block-start: 0; inline-size: 4.5rem; font-size: var(--font-size-sm); }
+    .latest-panel :global(.latest-plant) { inset-inline: auto clamp(1.25rem, 2.6vw, 2rem); block-size: 4.5rem; inset-block: clamp(1rem, 2vw, 1.5rem) auto; }
+    article { min-height: 0; }
   }
 </style>

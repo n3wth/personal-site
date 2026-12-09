@@ -1,0 +1,23 @@
+---
+import { growSpecimen, type SpecimenStage } from './specimen'
+
+interface Props { seed: string; stage?: SpecimenStage; class?: string }
+const { seed, stage = 'budding', class: className } = Astro.props
+const plant = growSpecimen(seed, stage)
+---
+
+<svg class:list={['specimen', className]} viewBox={`0 0 ${plant.width} ${plant.height}`} fill="none" aria-hidden="true" focusable="false">
+  {plant.strands.map(strand => <path class={strand.tone} d={strand.d} />)}
+</svg>
+
+<style>
+  .specimen { display: block; overflow: visible; }
+  path {
+    stroke: color-mix(in srgb, var(--color-text-primary) 40%, var(--bg));
+    stroke-width: 1px;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+  }
+  .green { stroke: color-mix(in srgb, var(--harmony-ink-seafoam) 68%, color-mix(in srgb, var(--color-text-primary) 40%, var(--bg))); }
+  .gold { stroke: color-mix(in srgb, var(--harmony-ink-gold) 68%, color-mix(in srgb, var(--color-text-primary) 40%, var(--bg))); }
+</style>
