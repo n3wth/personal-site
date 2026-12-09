@@ -29,7 +29,7 @@ const edges = []
 const index = []
 for (const note of notes) {
   const { date, updated } = noteDates(note, history[note.filePath])
-  const meta = { slug: note.slug, href: notePath(note.slug), title: note.title, description: note.description || '', tags: note.tags, stage: note.stage, readingTime: note.readingTime, ...(date ? { date } : {}), ...(updated ? { updated } : {}) }
+  const meta = { slug: note.slug, href: notePath(note.slug), title: note.title, description: note.description || '', tags: note.tags, stage: note.stage, readingTime: note.readingTime, ...(date ? { date } : {}), ...(updated ? { updated } : {}), ...(note.cover ? { cover: note.cover } : {}) }
   let html = await markdownToHtml(note.content)
   // Existing absolute Garden links and root-relative links share the redirect map.
   // Keep external links, fragment-only links, and unknown references unchanged.
