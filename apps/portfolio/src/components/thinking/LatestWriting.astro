@@ -1,0 +1,70 @@
+---
+import articles from '../../data/article-index.json'
+import Specimen from './Specimen.astro'
+
+const latest = [...articles].sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title))[0]
+const published = new Date(latest.date).toLocaleDateString('en', { dateStyle: 'long', timeZone: 'UTC' })
+---
+
+<section class="latest-writing site-content-gutter" aria-labelledby="latest-writing-heading">
+  <div class="latest-panel thinking-band portfolio-info-card">
+    <div class="thinking-band-rail">
+      <h2 id="latest-writing-heading">Latest article</h2>
+      <Specimen class="latest-plant" seed={latest.id} stage="seedling" />
+    </div>
+    <article>
+      <h3><a href={`/thinking/${latest.id}`}>{latest.title}</a></h3>
+      <p>{latest.dek}</p>
+      <span><time datetime={latest.date}>{published}</time> · Article</span>
+    </article>
+  </div>
+</section>
+
+<style>
+  .latest-writing {
+    max-width: var(--frame-max);
+    margin-inline: auto;
+    margin-block-end: clamp(2.5rem, 6svh, 4.5rem);
+  }
+  .latest-panel {
+    max-width: none;
+    margin: 0;
+  }
+  .latest-panel {
+    position: relative;
+    overflow: hidden;
+  }
+  .latest-panel :global(.latest-plant) {
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline-start: clamp(1.25rem, 2.6vw, 2rem);
+    block-size: calc(100% - 4.75rem);
+    inline-size: auto;
+  }
+  article { min-height: 9rem; }
+  h3 {
+    font-size: clamp(1.25rem, 2.5vw, 1.65rem);
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: -.02em;
+  }
+  h3 a { display: inline-block; padding-block: .25rem; }
+  h3 a:hover { text-decoration: underline; text-underline-offset: .25em; }
+  h3 a:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+  p {
+    max-width: 65ch;
+    margin-top: .25rem;
+    color: var(--ink-dim);
+    line-height: 1.6;
+  }
+  article > span {
+    display: block;
+    margin-top: .5rem;
+    color: var(--ink-dim);
+    font-size: var(--font-size-sm);
+  }
+  @media (max-width: 900px) {
+    .latest-panel :global(.latest-plant) { inset-inline: auto clamp(1.25rem, 2.6vw, 2rem); block-size: 4.5rem; inset-block: clamp(1rem, 2vw, 1.5rem) auto; }
+    article { min-height: 0; }
+  }
+</style>

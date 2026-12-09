@@ -1,0 +1,85 @@
+---
+import notes from '../../data/writing-index.json'
+import Specimen from './Specimen.astro'
+import type { SpecimenStage } from './specimen'
+
+const feature = notes.filter(note => note.date).sort((a, b) => b.date!.localeCompare(a.date!))[0]
+const published = new Date(feature.date!).toLocaleDateString('en', { dateStyle: 'long', timeZone: 'UTC' })
+---
+
+<section class="thinking-feature site-content-gutter" aria-labelledby="thinking-feature-heading">
+  <div class="feature-stage portfolio-info-card">
+    <div class="feature-copy">
+      <span class="feature-kicker">Latest note</span>
+      <h2 id="thinking-feature-heading"><a href={feature.href}>{feature.title}</a></h2>
+      <p>{feature.description}</p>
+      <span class="feature-meta"><time datetime={feature.date}>{published}</time> · {feature.stage} · {feature.readingTime}</span>
+    </div>
+    <Specimen class="feature-plant" seed={feature.slug} stage={feature.stage as SpecimenStage} />
+  </div>
+</section>
+
+<style>
+  .thinking-feature {
+    max-width: var(--frame-max);
+    margin-inline: auto;
+    margin-block: clamp(4rem, 12svh, 8rem) clamp(2.5rem, 6svh, 4.5rem);
+  }
+  .feature-stage {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    align-items: end;
+    min-height: clamp(20rem, 46svh, 27rem);
+  }
+  .feature-copy { position: relative; z-index: 1; }
+  .feature-kicker {
+    display: block;
+    margin-block-end: var(--spacing-2);
+    color: var(--ink);
+    font-family: var(--thinking-display);
+    font-size: var(--font-size-2xl);
+    font-style: italic;
+    line-height: 1.2;
+  }
+  h2 {
+    font-size: clamp(2rem, 4.4vw, 3.5rem);
+    font-weight: 600;
+    line-height: 1.04;
+    letter-spacing: -.035em;
+    text-wrap: balance;
+  }
+  h2 a::after {
+    position: absolute;
+    inset: 0;
+    content: '';
+  }
+  h2 a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .12em; }
+  h2 a:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+  p {
+    max-width: 46ch;
+    margin-block-start: var(--spacing-3);
+    color: var(--ink-dim);
+    line-height: 1.6;
+  }
+  .feature-meta {
+    display: block;
+    margin-block-start: var(--spacing-2);
+    color: var(--ink-dim);
+    font-size: var(--font-size-sm);
+  }
+  /* The plant is rooted on the panel floor and grows out through its top edge. */
+  .feature-stage :global(.feature-plant) {
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline-end: clamp(0rem, 4vw, 4rem);
+    block-size: 132%;
+    inline-size: auto;
+    max-inline-size: 52%;
+  }
+  @media (max-width: 760px) {
+    .thinking-feature { margin-block-start: clamp(6rem, 20svh, 9rem); }
+    .feature-stage { grid-template-columns: 1fr; min-height: 0; padding-block-start: 11.5rem; }
+    .feature-stage :global(.feature-plant) { inset-block-end: calc(100% - 11rem); inset-inline-end: 50%; transform: translateX(50%); block-size: 16rem; max-inline-size: 90%; }
+  }
+</style>

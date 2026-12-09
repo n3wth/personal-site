@@ -1,0 +1,48 @@
+---
+import { growSpecimen, type SpecimenStage } from './specimen'
+
+interface Props { seed: string; stage?: SpecimenStage; class?: string }
+const { seed, stage = 'budding', class: className } = Astro.props
+const plant = growSpecimen(seed, stage)
+---
+
+<svg class:list={['specimen', className]} data-specimen={seed} data-stage={stage} viewBox={`0 0 ${plant.width} ${plant.height}`} fill="none" aria-hidden="true" focusable="false">
+  {plant.strands.map(strand => <path class={strand.tone} d={strand.d} />)}
+</svg>
+
+<script>
+  import { swaySpecimen, type SpecimenStage } from './specimen'
+
+  /* A slow autonomous sway. It runs only while the plant is on screen and the tab
+     is visible, and reduced motion keeps the still plant from the server. */
+  const calm = matchMedia('(prefers-reduced-motion: reduce)')
+  for (const svg of document.querySelectorAll<SVGSVGElement>('svg[data-specimen]')) {
+    const paths = [...svg.querySelectorAll('path')]
+    const sway = swaySpecimen(svg.dataset.specimen!, svg.dataset.stage as SpecimenStage)
+    let visible = false, running = false, last = 0
+    const tick = (now: number) => {
+      if (!visible || document.hidden || calm.matches) { running = false; return }
+      if (now - last > 32) {
+        last = now
+        sway(now / 1000).forEach((d, index) => paths[index]?.setAttribute('d', d))
+      }
+      requestAnimationFrame(tick)
+    }
+    const start = () => { if (!running) { running = true; requestAnimationFrame(tick) } }
+    new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; if (visible) start() }).observe(svg)
+    document.addEventListener('visibilitychange', start)
+    calm.addEventListener('change', start)
+  }
+</script>
+
+<style>
+  .specimen { display: block; overflow: visible; }
+  path {
+    stroke: color-mix(in srgb, var(--color-text-primary) 40%, var(--bg));
+    stroke-width: 1px;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+  }
+  .green { stroke: color-mix(in srgb, var(--harmony-ink-seafoam) 68%, color-mix(in srgb, var(--color-text-primary) 40%, var(--bg))); }
+  .gold { stroke: color-mix(in srgb, var(--harmony-ink-gold) 68%, color-mix(in srgb, var(--color-text-primary) 40%, var(--bg))); }
+</style>

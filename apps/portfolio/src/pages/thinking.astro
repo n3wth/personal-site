@@ -3,12 +3,17 @@ import Layout from '../layouts/SiteLayout.astro'
 import Content from '../screens/Thinking'
 import WritingIndex from '../components/thinking/NotesIndex'
 import GardenPaths from '../components/thinking/GardenPaths.astro'
+import ThinkingFeature from '../components/thinking/ThinkingFeature.astro'
+import LatestWriting from '../components/thinking/LatestWriting.astro'
+import '../components/thinking/writingIndex.css'
 import routes from '../data/routes.json'
 const meta = routes.find(route => route.path === 'thinking')!
 ---
 <Layout {...meta}>
   <Content client:load />
   <div class="thinking-page">
+    <ThinkingFeature />
+    <LatestWriting />
     <GardenPaths />
     <WritingIndex client:visible />
   </div>
