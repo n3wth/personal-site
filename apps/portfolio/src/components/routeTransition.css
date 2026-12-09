@@ -1,4 +1,5 @@
-/* Only the artwork animates on page changes. Navigation and content render immediately. */
+/* The artwork recedes and arrives as one shared layer, and the arriving page's content fades in.
+   Navigation renders immediately and stays interactive. */
 
 :root {
   --route-ease: cubic-bezier(0.4, 0, 0.2, 1);
@@ -25,6 +26,9 @@
     animation: route-fade-in 300ms var(--route-ease) both;
     mix-blend-mode: normal;
   }
+
+  /* The live content fades, with no snapshot, so nothing is drawn over the navigation. */
+  [data-route-arrival] #main { animation: route-fade-in 280ms var(--route-ease) both; }
 }
 
 @media (prefers-reduced-motion: reduce) {
