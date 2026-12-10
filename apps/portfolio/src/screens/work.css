@@ -1,16 +1,9 @@
-.portfolio-story-hero[data-story='work'] .portfolio-story-title {
-  font-size: var(--font-size-3xl);
-}
-
 .portfolio-story-hero[data-story='work'] .portfolio-story-copy {
   padding-block-end: var(--spacing-12);
 }
 
 .portfolio-story-hero[data-story='work'] .portfolio-story-description {
   margin-block-start: var(--spacing-3);
-  font-size: var(--font-size-base);
-  line-height: 1.55;
-  max-inline-size: 52ch;
 }
 
 .work-project {
@@ -44,6 +37,13 @@
 @media (min-width: 768px) {
   .work-chapters { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .work-chapter:first-child { grid-column: 1 / -1; }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .work-chapter:not(:first-child) .work-chapter-title {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
 
 .work-chapter-title {
