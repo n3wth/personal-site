@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { Blockquote } from '@n3wth/ui/primitives'
 import { CodeBlock, CommandBox } from '@n3wth/ui'
 import { Beat } from '../kit/Beat'
@@ -126,7 +127,7 @@ function StackTable() {
     <div className="w-full max-w-4xl overflow-x-auto">
       <table className="w-full min-w-[36rem] border-collapse text-left text-sm leading-relaxed">
         <thead>
-          <tr style={{ color: 'var(--ink-dim)' }}>
+          <tr style={{ color: 'var(--piece-muted, var(--ink-dim))' }}>
             <th className="pb-3 pr-4 font-semibold" style={{ fontWeight: 600 }}>Tool</th>
             <th className="pb-3 pr-4 font-semibold" style={{ fontWeight: 600 }}>What it does</th>
             <th className="pb-3 font-semibold" style={{ fontWeight: 600 }}>Why I pick it</th>
@@ -134,15 +135,15 @@ function StackTable() {
         </thead>
         <tbody>
           {STACK.map((row) => (
-            <tr key={row.tool} style={{ borderTop: '1px solid var(--rail)' }}>
+            <tr key={row.tool} style={{ borderTop: '1px solid var(--piece-rule, var(--rail))' }}>
               <td className="py-3 pr-4 align-top">
-                <div style={{ color: 'var(--ink)', fontWeight: 600 }}>{row.tool}</div>
+                <div style={{ color: 'var(--piece-ink, var(--ink))', fontWeight: 600 }}>{row.tool}</div>
                 {row.free && (
-                  <div className="mt-1 text-xs" style={{ color: 'var(--ink-faint)' }}>{row.free}</div>
+                  <div className="mt-1 text-xs" style={{ color: 'var(--piece-muted, var(--ink-dim))' }}>{row.free}</div>
                 )}
               </td>
-              <td className="py-3 pr-4 align-top" style={{ color: 'var(--ink-dim)' }}>{row.does}</td>
-              <td className="py-3 align-top" style={{ color: 'var(--ink-dim)' }}>{row.why}</td>
+              <td className="py-3 pr-4 align-top" style={{ color: 'var(--piece-muted, var(--ink-dim))' }}>{row.does}</td>
+              <td className="py-3 align-top" style={{ color: 'var(--piece-muted, var(--ink-dim))' }}>{row.why}</td>
             </tr>
           ))}
         </tbody>
@@ -154,35 +155,42 @@ function StackTable() {
 function StepCommands({
   steps,
 }: {
-  steps: Array<{ title: string; command: string; after: string; note?: string; shell?: boolean }>
+  steps: Array<{ title: string; command?: string; commands?: string[]; after: string; note?: ReactNode; shell?: boolean }>
 }) {
   return (
     <ol className="m-0 flex list-none flex-col gap-8 p-0">
-      {steps.map((step, index) => (
-        <li key={step.title} className="max-w-3xl">
-          <h3 className="font-sans text-base" style={{ color: 'var(--ink)', fontWeight: 600 }}>
-            <span className="mr-2 tabular-nums" style={{ color: 'var(--ink-dim)', fontWeight: 400 }}>
-              {String(index + 1).padStart(2, '0')}
-            </span>
-            {step.title}
-          </h3>
-          {step.note && (
-            <p className="mt-2 max-w-[62ch] text-sm leading-relaxed" style={{ color: 'var(--ink-dim)' }}>
-              {step.note}
-            </p>
-          )}
-          <div className="mt-3">
-            {step.shell === false ? (
-              <CodeBlock code={step.command} language="text" size="sm" isWrapped showCopyButton />
-            ) : (
-              <CommandBox command={step.command} />
+      {steps.map((step, index) => {
+        const commands = step.commands ?? (step.command ? [step.command] : [])
+        return (
+          <li key={step.title} className="max-w-3xl min-w-0">
+            <h3 className="font-sans text-base" style={{ color: 'var(--piece-ink, var(--ink))', fontWeight: 600 }}>
+              <span className="mr-2 tabular-nums" style={{ color: 'var(--piece-muted, var(--ink-dim))', fontWeight: 400 }}>
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              {step.title}
+            </h3>
+            {step.note && (
+              <p className="mt-2 max-w-[62ch] text-sm leading-relaxed" style={{ color: 'var(--piece-muted, var(--ink-dim))' }}>
+                {step.note}
+              </p>
             )}
-          </div>
-          <p className="mt-2 text-sm leading-relaxed" style={{ color: 'var(--ink-faint)' }}>
-            You should see: {step.after}
-          </p>
-        </li>
-      ))}
+            <div className="mt-3 flex min-w-0 flex-col gap-2">
+              {commands.map((command) =>
+                step.shell === false ? (
+                  <CodeBlock key={command} code={command} language="text" size="sm" isWrapped showCopyButton />
+                ) : (
+                  <div key={command} className="min-w-0 max-w-full overflow-x-auto">
+                    <CommandBox command={command} />
+                  </div>
+                ),
+              )}
+            </div>
+            <p className="mt-2 text-sm leading-relaxed" style={{ color: 'var(--piece-muted, var(--ink-dim))' }}>
+              You should see: {step.after}
+            </p>
+          </li>
+        )
+      })}
     </ol>
   )
 }
@@ -190,7 +198,7 @@ function StepCommands({
 export default function Prototyping() {
   return (
     <div>
-      <p className="max-w-[62ch] text-base leading-relaxed md:text-lg" style={{ color: 'var(--ink-dim)' }}>
+      <p className="max-w-[62ch] text-base leading-relaxed md:text-lg" style={{ color: 'var(--piece-muted, var(--ink-dim))' }}>
         A working link beats a doc. It beats a Figma file that nobody can click. On day one I want a
         public URL I can open on my phone and send to a friend.
       </p>
@@ -220,7 +228,7 @@ export default function Prototyping() {
         <div className="h-64 w-full max-w-5xl sm:h-72">
           <FlowDiagram nodes={LOOP_NODES} edges={LOOP_EDGES} width={1240} height={220} />
         </div>
-        <ol className="mt-6 max-w-[62ch] list-decimal space-y-2 pl-5 text-base leading-relaxed" style={{ color: 'var(--ink-dim)' }}>
+        <ol className="mt-6 max-w-[62ch] list-decimal space-y-2 pl-5 text-base leading-relaxed" style={{ color: 'var(--piece-muted, var(--ink-dim))' }}>
           <li>Write the idea in one sentence.</li>
           <li>Expand it into a brief: goal, real components, screenshots, draft PR.</li>
           <li>Build on a branch. Never on main.</li>
@@ -233,9 +241,9 @@ export default function Prototyping() {
         stage={STAGES[2]}
         prose={
           <>
-            This is the stack behind{' '}
-            <a className="link-underline" href="https://github.com/n3wth/prototypes">github.com/n3wth/prototypes</a>
-            . Versions below come from that repo’s package.json and components.json, not from memory.
+            This is the stack behind my prototypes repo (same code that powers{' '}
+            <a className="link-underline" href="https://prototypes.n3wth.com">prototypes.n3wth.com</a>
+            ). Versions below come from that repo’s package.json and components.json, not from memory.
           </>
         }
       >
@@ -249,9 +257,8 @@ export default function Prototyping() {
             From a blank machine to a live URL. Accounts you will need along the way: GitHub, Vercel,
             and Cloudflare if you want a custom subdomain. WorkOS only when you add sign-in later.
             My prototypes repo uses npm (there is a package-lock.json). pnpm works too if you pass
-            --use-pnpm to create-next-app. Prefer a known-good template? Clone{' '}
-            <a className="link-underline" href="https://github.com/n3wth/prototypes">n3wth/prototypes</a>
-            {' '}and trim. For a first app, create-next-app is lighter.
+            --use-pnpm to create-next-app. Prefer a known-good template? Start from a checkout of
+            that repo and trim. For a first app, create-next-app is lighter.
           </>
         }
       >
@@ -265,14 +272,26 @@ export default function Prototyping() {
             },
             {
               title: 'Optional: enable pnpm via Corepack',
-              command: 'corepack enable && corepack prepare pnpm@latest --activate && pnpm -v',
-              after: 'a pnpm version. Skip this block if you prefer npm, which is what the prototypes repo uses.',
+              commands: [
+                'corepack enable',
+                'corepack prepare pnpm@latest --activate',
+                'pnpm -v',
+              ],
+              after: 'a pnpm version from the last command. Skip this block if you prefer npm, which is what the prototypes repo uses.',
             },
             {
               title: 'Create the Next.js app',
               command: 'npx create-next-app@latest my-prototypes --yes',
               after: 'a my-prototypes folder with TypeScript, Tailwind, ESLint, App Router, and AGENTS.md (current create-next-app defaults). Then cd my-prototypes.',
-              note: 'Needs network. --yes skips prompts and uses recommended defaults. Add --use-pnpm if you enabled pnpm above.',
+              note: (
+                <>
+                  Needs network.{' '}
+                  <a className="link-underline" href="https://nextjs.org/docs/app/api-reference/cli/create-next-app">
+                    create-next-app docs
+                  </a>
+                  : --yes skips prompts and uses recommended defaults. Add --use-pnpm if you enabled pnpm above.
+                </>
+              ),
             },
             {
               title: 'Enter the project',
@@ -295,7 +314,15 @@ export default function Prototyping() {
               title: 'Link and deploy on Vercel',
               command: 'npx vercel',
               after: 'login or signup prompts, a linked project, and a deployment URL on stdout. Needs a Vercel account.',
-              note: 'First deploy of a new project is production. Later runs without --prod create previews.',
+              note: (
+                <>
+                  Per{' '}
+                  <a className="link-underline" href="https://vercel.com/docs/cli/deploying-from-cli">
+                    Vercel CLI deploy docs
+                  </a>
+                  , the first deploy of a new project is production. Later runs without --prod create previews.
+                </>
+              ),
             },
             {
               title: 'Promote a production deploy when you mean it',
@@ -319,6 +346,15 @@ export default function Prototyping() {
               title: 'Optional: create an R2 bucket for assets',
               command: 'npx wrangler r2 bucket create my-prototype-assets',
               after: 'a created bucket confirmation. Free tier available. Skip until you need durable object storage.',
+              note: (
+                <>
+                  Matches{' '}
+                  <a className="link-underline" href="https://developers.cloudflare.com/r2/buckets/create-buckets/">
+                    Cloudflare R2 create-buckets docs
+                  </a>
+                  {' '}(`wrangler r2 bucket create`).
+                </>
+              ),
             },
           ]}
         />
@@ -336,19 +372,19 @@ export default function Prototyping() {
       >
         <div className="grid max-w-4xl gap-6">
           <div>
-            <p className="mb-2 text-sm" style={{ color: 'var(--ink-dim)' }}>
+            <p className="mb-2 text-sm" style={{ color: 'var(--piece-muted, var(--ink-dim))' }}>
               app/prototypes/recipe-box/page.tsx
             </p>
             <CodeBlock code={PAGE_SKELETON} language="tsx" size="sm" isWrapped showCopyButton />
           </div>
           <div>
-            <p className="mb-2 text-sm" style={{ color: 'var(--ink-dim)' }}>
+            <p className="mb-2 text-sm" style={{ color: 'var(--piece-muted, var(--ink-dim))' }}>
               Prepend this object in lib/prototypes.ts (newest first)
             </p>
             <CodeBlock code={REGISTRY_ENTRY} language="ts" size="sm" isWrapped showCopyButton />
           </div>
         </div>
-        <p className="mt-6 max-w-[62ch] text-base leading-relaxed" style={{ color: 'var(--ink-dim)' }}>
+        <p className="mt-6 max-w-[62ch] text-base leading-relaxed" style={{ color: 'var(--piece-muted, var(--ink-dim))' }}>
           Put interactive UI in a sibling client component. Keep secrets out of both files. If you
           need an API key, call it from a route handler and read process.env.
         </p>
@@ -365,7 +401,7 @@ export default function Prototyping() {
         }
       >
         <div className="max-w-3xl">
-          <p className="mb-2 text-sm" style={{ color: 'var(--ink-dim)' }}>Example brief</p>
+          <p className="mb-2 text-sm" style={{ color: 'var(--piece-muted, var(--ink-dim))' }}>Example brief</p>
           <CodeBlock code={BRIEF_EXAMPLE} language="markdown" size="sm" isWrapped showCopyButton />
         </div>
       </Beat>
@@ -399,11 +435,9 @@ export default function Prototyping() {
         Ship the link. Then argue with something you can click.
       </Blockquote>
 
-      <p className="mt-10 max-w-[62ch] text-base leading-relaxed" style={{ color: 'var(--ink-dim)' }}>
+      <p className="mt-10 max-w-[62ch] text-base leading-relaxed" style={{ color: 'var(--piece-muted, var(--ink-dim))' }}>
         Live gallery:{' '}
         <a className="link-underline" href="https://prototypes.n3wth.com">https://prototypes.n3wth.com</a>
-        . Source:{' '}
-        <a className="link-underline" href="https://github.com/n3wth/prototypes">https://github.com/n3wth/prototypes</a>
         .
       </p>
     </div>

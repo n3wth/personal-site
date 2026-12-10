@@ -286,5 +286,37 @@
     "quality": "Author-owned screenshot. Visible rows and aggregates only.",
     "discoveredOn": "2026-12-07",
     "readVia": "Original comparison inspected in the signed-in dashboard and published crop verified"
+  },
+  "create-next-app-cli": {
+    "title": "create-next-app CLI reference",
+    "url": "https://nextjs.org/docs/app/api-reference/cli/create-next-app",
+    "kind": "implementation",
+    "quality": "Official Next.js CLI reference for create-next-app flags, including --yes and --use-pnpm, and the recommended defaults prompt.",
+    "discoveredOn": "2026-12-10",
+    "readVia": "Official docs page fetched and read during this editorial pass"
+  },
+  "vercel-cli-deploy": {
+    "title": "Deploying Projects from Vercel CLI",
+    "url": "https://vercel.com/docs/cli/deploying-from-cli",
+    "kind": "implementation",
+    "quality": "Official Vercel CLI deploy docs. States the first deployment of a new project is always production even without --prod.",
+    "discoveredOn": "2026-12-10",
+    "readVia": "Official docs page fetched and read during this editorial pass"
+  },
+  "cloudflare-r2-create-buckets": {
+    "title": "Create new R2 buckets",
+    "url": "https://developers.cloudflare.com/r2/buckets/create-buckets/",
+    "kind": "implementation",
+    "quality": "Official Cloudflare docs for creating R2 buckets with wrangler r2 bucket create.",
+    "discoveredOn": "2026-12-10",
+    "readVia": "Official docs page fetched and read during this editorial pass"
+  },
+  "n3wth-prototypes-live": {
+    "title": "prototypes.n3wth.com",
+    "url": "https://prototypes.n3wth.com",
+    "kind": "implementation",
+    "quality": "Live gallery of Oliver's prototypes. Confirms the public preview surface described in the essay; not a third-party benchmark.",
+    "discoveredOn": "2026-12-10",
+    "readVia": "Live site fetched and read during this editorial pass"
   }
 }

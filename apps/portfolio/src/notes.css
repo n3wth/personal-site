@@ -192,3 +192,26 @@
 .thinking-note-prose .callout-title { font-weight: 600; }
 .thinking-note-prose .contains-task-list { list-style: none; padding-inline-start: 0; }
 .thinking-reading-page { max-width: 48rem; margin-inline: auto; }
+
+/* Piece ink follows html[data-theme] even inside dark Astryx islands (color-scheme: dark). */
+.thinking-reading-page {
+  --piece-ink: #f2f3f5;
+  --piece-muted: #9aa0a8;
+  --piece-faint: #78787d;
+  --piece-rule: rgba(255, 255, 255, 0.12);
+}
+html[data-theme='light'] .thinking-reading-page {
+  --piece-ink: #1d1d1f;
+  --piece-muted: #636366;
+  --piece-faint: #86868b;
+  --piece-rule: rgba(8, 9, 11, 0.12);
+}
+/* Page chrome (title/dek/meta) inherits the same ink when the document is light. */
+html[data-theme='light'] .thinking-reading-page :is(h1, h2, h3, p, li, td, th, time, a) {
+  color: var(--piece-ink);
+}
+html[data-theme='light'] .thinking-reading-page :is(h2, th, time),
+html[data-theme='light'] .thinking-reading-page p.n3wth-site-description,
+html[data-theme='light'] .thinking-reading-page [style*='piece-muted'] {
+  color: var(--piece-muted);
+}
