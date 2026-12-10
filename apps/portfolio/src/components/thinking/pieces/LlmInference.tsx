@@ -2,18 +2,7 @@ import { Blockquote } from '@n3wth/ui/primitives'
 import { Beat } from '../kit/Beat'
 import { ToggleCompare } from '../kit/ToggleCompare'
 
-/* Grounded in gbrain concepts/llm-inference. The note gives structure, not
-   a stopwatch: prefill runs once in parallel, decode runs sequentially and
-   is bottlenecked by memory bandwidth (reloading weights + KV cache every
-   step), not FLOPs. No millisecond figures exist in the source, so the
-   first toggle specimen is built from that structure rather than invented
-   timings — it contrasts the common assumption (inference is a compute
-   problem) against the actual constraint (it's a memory problem). The real
-   numbers that do exist in the source — 16GB unified memory on the Mac
-   mini, the planned 48GB upgrade, 16-bit weights quantized to 4-bit — carry
-   the second toggle instead. The source frames the 48GB upgrade as capacity
-   for larger, more complex local models, not as a precision or speed win —
-   kept that framing exact rather than inferring "full precision." */
+/* Why LLM inference is memory-bound, not compute-bound, with toggles for prefill vs decode and quantization. */
 
 function ComputeVsMemorySpecimen({ memoryBound }: { memoryBound: boolean }) {
   return (

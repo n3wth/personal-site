@@ -1,4 +1,4 @@
-/* Thin wrapper over the deferred PostHog instance from src/main.tsx.
+/* Thin wrapper over the deferred PostHog instance from src/lib/initializeAnalytics.ts.
    posthog-js is loaded lazily after first paint, so events fired before
    it lands queue here and flush once init completes. Never throws. */
 
@@ -37,7 +37,7 @@ export function trackOutbound(url: string, source?: string) {
   track('outbound_link_clicked', { url, ...(source && { source }) })
 }
 
-/** Called once by main.tsx after posthog.init. */
+/** Called once by initializeAnalytics.ts after posthog.init. */
 export function flushAnalytics() {
   ready = true
   for (const job of queue.splice(0)) run(job)

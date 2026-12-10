@@ -7,10 +7,9 @@ const serverBodies = import.meta.env.SSR ? import.meta.glob<ComponentType>(['./p
 
 /**
  * Registry of rich Thinking pieces. Each owns its own interaction
- * pattern (registered in docs/thinking-pieces-tracker.md), lazy-loaded
- * so a piece using e.g. react-three-fiber doesn't add weight to pieces
- * that don't need it. Each piece renders in full on its own route
- * (/thinking/:slug, src/pages/ThinkingPiece.tsx).
+ * pattern and is lazy-loaded, so a piece using e.g. react-three-fiber
+ * doesn't add weight to pieces that don't need it. Each piece renders in
+ * full on its own route (/thinking/:slug, src/screens/ThinkingPiece.tsx).
  */
 
 export interface ThinkingPieceMeta {

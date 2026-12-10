@@ -9,7 +9,6 @@ import type { HighlightRange, ResultGroup, SearchItem } from '../lib/search'
 import { navigation } from '../data/content'
 import { GlassLayer } from './liquid-glass/glass-layer'
 
-/** Minimum query length for automatic AI search. */
 const AI_MIN_CHARS = 2
 
 /**
@@ -130,9 +129,8 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
   const listRef = useRef<HTMLDivElement>(null)
   const openerRef = useRef<HTMLElement | null>(null)
 
-  /** Tracks the current AI request; increments on each new query to detect stale responses */
+  /** Incremented per request so a late response from an older query can be discarded. */
   const aiRequestVersion = useRef(0)
-  /** AbortController for the current AI request */
   const aiAbortController = useRef<AbortController | null>(null)
 
   /* Every open starts clean: empty query, first result active, focus in the
@@ -142,7 +140,6 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
       setEntered(false)
       if (openerRef.current?.isConnected) openerRef.current.focus()
       openerRef.current = null
-      // Abort any in-flight AI request when palette closes
       if (aiAbortController.current) {
         aiAbortController.current.abort()
         aiAbortController.current = null
@@ -205,20 +202,14 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
   const flat = useMemo(() => rendered.flatMap((group) => group.items), [rendered])
   const safeIndex = flat.length === 0 ? -1 : Math.min(activeIndex, flat.length - 1)
 
-  /** Reset active index and AI state when query changes */
   useEffect(() => {
     setActiveIndex(0)
   }, [trimmed])
 
-  /**
-   * Runs AI search with streaming support. Aborts any previous in-flight request.
-   * Uses a version number to discard stale responses that arrive after a newer query.
-   */
   const askAi = useCallback(
     async (immediate = false) => {
       if (trimmed.length < AI_MIN_CHARS) return
 
-      // Abort any previous request
       if (aiAbortController.current) {
         aiAbortController.current.abort()
       }
@@ -244,14 +235,12 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
           signal: controller.signal,
         })
 
-        // Stale response check
         if (version !== aiRequestVersion.current) return
 
         if (!response.ok) {
           throw new Error(`HTTP ${response.status}`)
         }
 
-        // Handle streaming response
         if (response.body && response.headers?.get('content-type')?.includes('text/event-stream')) {
           const reader = response.body.getReader()
           const decoder = new TextDecoder()
@@ -263,7 +252,6 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
               const { done, value } = await reader.read()
               if (done) break
 
-              // Stale response check during streaming
               if (version !== aiRequestVersion.current) {
                 reader.cancel()
                 return
@@ -284,14 +272,13 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
                   if (parsed.delta) {
                     firstTextAt ??= performance.now()
                     accumulated += parsed.delta
-                    // Update answer progressively
                     if (version === aiRequestVersion.current) {
                       setAskAnswer(accumulated)
                       setAskState('answered')
                     }
                   }
                 } catch {
-                  // Skip malformed JSON
+                  // A partial or non-JSON event is dropped; the next line carries on.
                 }
               }
             }
@@ -319,9 +306,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
         }
       } catch (err) {
         outcome = controller.signal.aborted ? 'cancelled' : 'error'
-        // Ignore abort errors (they're intentional)
         if (err instanceof Error && err.name === 'AbortError') return
-        // Only update state if this is still the current request
         if (version === aiRequestVersion.current) {
           setAskState('error')
         }

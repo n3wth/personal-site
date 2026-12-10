@@ -1,6 +1,7 @@
 import { useEffect, useRef, useSyncExternalStore } from 'react'
 import { withTheme } from '../withTheme'
 import { useHydrated, useQueryString } from '../../lib/navigation'
+import { relativeDate } from '../../lib/relativeDate'
 import { Icon, Selector, TextInput } from '@n3wth/ui/primitives'
 import articleMeta from '../../data/article-index.json'
 import notes from '../../data/writing-index.json'
@@ -16,7 +17,6 @@ const entries = [...articles, ...notes.map(note => ({ ...note, kind: 'notes' }))
 const topics = [...new Set(notes.flatMap(note => note.tags))].sort()
 const topicLabel = (tag: string) => tag.replace(/-/g, ' ')
 const topicOptions = [{ value: '', label: 'All topics' }, ...topics.map(tag => ({ value: tag, label: topicLabel(tag) }))]
-const relativeDate = new Intl.RelativeTimeFormat('en', { numeric: 'auto' })
 const subscribeToDate = () => () => {}
 const serverDate = () => null
 const currentDate = () => {
@@ -31,7 +31,7 @@ function WritingDate({ value, label }: { value?: string; label: string }) {
   if (Number.isNaN(date.getTime())) return null
   const days = today === null ? null : Math.round((Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate()) - today) / 86_400_000)
   const exactDate = date.toLocaleDateString('en', { dateStyle: 'long', timeZone: 'UTC' })
-  return <time className="writing-entry-date" dateTime={value} title={`${label} ${exactDate}`} aria-label={`${label} ${exactDate}`}>{days === null ? date.toLocaleDateString('en', { dateStyle: 'medium', timeZone: 'UTC' }) : relativeDate.format(days, 'day')}</time>
+  return <time className="writing-entry-date" dateTime={value} title={`${label} ${exactDate}`} aria-label={`${label} ${exactDate}`}>{days === null ? date.toLocaleDateString('en', { dateStyle: 'medium', timeZone: 'UTC' }) : relativeDate(days)}</time>
 }
 
 export function NotesIndex() {

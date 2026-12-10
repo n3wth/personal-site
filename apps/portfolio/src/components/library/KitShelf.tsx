@@ -36,12 +36,9 @@ function pieceTitle(slug: string) {
 }
 
 /**
- * A repo path with a break opportunity after every slash. The longest of
- * these is 52 characters and the margin column is about 345px at the
- * frame's full width, so some of them have to wrap; letting them wrap
- * after `kit/` instead of mid-identifier is the difference between a
- * second line and a stray `x`. overflowWrap stays on as the backstop so
- * an unbreakable segment can never push the page sideways.
+ * A repo path with a break opportunity after every slash, so long paths
+ * wrap at a directory boundary. overflowWrap stays on as the backstop for
+ * an unbreakable segment.
  */
 function SourcePath({ path }: { path: string }) {
   const segments = path.split('/')

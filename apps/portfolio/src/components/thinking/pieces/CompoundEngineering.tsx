@@ -4,19 +4,7 @@ import { ToggleCompare } from '../kit/ToggleCompare'
 import { FlowDiagram } from '../kit/FlowDiagram'
 import type { FlowEdge, FlowNode } from '../kit/FlowDiagram'
 
-/* Five real pull requests from this repo's own history, in the order they
-   actually landed (a genuine chronological sequence, so `stage` numbering
-   is honest here rather than decorative): the first Thinking piece
-   shipping with in-PR fixes already, a curation pass that caught
-   structural drift before it spread to nineteen more pieces, a three-line
-   flat-design fix, the extraction of that piece's layout into the shared
-   kit/Beat.tsx every later piece (including this one) imports, and a
-   compliance rule that got applied automatically to the next batch of
-   work without anyone restating it. No invented specifics — line counts,
-   commit numbers, and quoted rationale below are drawn from `git log`
-   in this repo. Two real commits (PR #75, PR #76) touched copy that
-   named specific third-party AI products by brand; per this site's
-   compliance rule, those names are described here rather than quoted. */
+/* Five pull requests in the order they landed, showing how each fix fed the next piece of work. */
 
 const STAGES = [
   { n: '01', label: 'Ship' },

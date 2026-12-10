@@ -10,14 +10,7 @@ const STAGES = [
   { n: '03', label: 'Agents' },
 ]
 
-/* Grounded in gbrain concepts/typescript-cloudflare-workers: V8 isolates
-   instead of VMs/containers, sub-millisecond start, Durable Objects as
-   stateful isolates with strongly-consistent in-memory storage, and the
-   Cloudflare Agents SDK (Oliver's own project) as the concrete case for
-   why this runtime is a plausible agent host. No KV/D1/origin-fallback
-   specifics exist in the source, so the request-path map below only
-   claims the three hops the source actually supports: isolate, Durable
-   Object, model binding. */
+/* Why TypeScript on V8 isolates and Durable Objects suits an agent host, with the request path from isolate to model binding. */
 
 const REQUEST_NODES: FlowNode[] = [
   { id: 'req', label: 'Request', x: 60, y: 120 },
