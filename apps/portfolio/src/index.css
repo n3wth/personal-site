@@ -414,7 +414,7 @@ body {
 }
 .link-underline:is(:hover, :focus-visible) {
   text-decoration-line: underline;
-  text-decoration-color: var(--journey-accent, currentColor);
+  text-decoration-color: currentColor;
 }
 
 /* ---------- Surface card (soft, borderless) ---------- */
