@@ -2,6 +2,7 @@ import { spawnSync } from 'node:child_process'
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, isAbsolute, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { DEPLOY_APP_SLUGS } from './deploy-apps.mjs'
 import {
   PREVIEW_APPS,
   parseJsonc,
@@ -20,8 +21,8 @@ export { parseJsonc, previewIdentity }
 
 export function parseCliArgs(args) {
   const [action, ...options] = args
-  if (!['config', 'deploy', 'delete'].includes(action)) {
-    throw new Error('Action must be config, deploy, or delete.')
+  if (!['config', 'deploy', 'delete', 'native-deploy', 'native-delete'].includes(action)) {
+    throw new Error('Action must be config, deploy, delete, native-deploy, or native-delete.')
   }
   const values = { action, app: undefined, pr: undefined, bindings: undefined }
   for (let index = 0; index < options.length; index += 1) {
@@ -369,11 +370,75 @@ export async function main(args = process.argv.slice(2), env = process.env) {
       previewBindings: input.bindings,
     })
     console.log(JSON.stringify({ configPath: generated.paths.configPath, workerName: generated.identity.workerName, host: generated.identity.host }, null, 2))
+  } else if (input.action.startsWith('native-')) {
+    await runNativePreview(input, env)
   } else if (input.action === 'deploy') {
     await deployPreview({ appRoot: appRootPath(ROOT, input.app), ...input, env })
   } else {
     await deletePreview({ ...input, env })
   }
+}
+
+async function runNativePreview({ action, app, pr }, env) {
+  if (!DEPLOY_APP_SLUGS.includes(app)) throw new Error(`Unsupported native preview app: ${app}`)
+  const appRoot = appRootPath(ROOT, app)
+  const { path: sourcePath, config: source } = readAppConfig(appRoot)
+  const workerName = `n3wth-${app}-preview`
+  const name = `pr-${pr}`
+  if (action === 'native-delete') {
+    const result = runWrangler(['preview', 'delete', '--config', sourcePath, '--worker-name', workerName, '--name', name, '--skip-confirmation'], { env })
+    if (!isMissingWorkerResult(result) && !/\[code: 10025\]/i.test(result.stderr || '')) {
+      assertCommandSucceeded(result, 'Wrangler preview delete')
+    }
+    return
+  }
+
+  const paths = previewPaths({ root: ROOT, app, pr })
+  const assetsDirectory = stagePreviewAppAssets({ app, appRoot, source, sourcePath, stageDirectory: join(paths.directory, 'assets') })
+  const { config } = writePreviewConfig({ root: ROOT, app, pr, sourcePath, accountId: accountIdFromEnv(env), assetsDirectory })
+  const { vars, ratelimits, ai, main, assets, compatibility_date, compatibility_flags, account_id } = config
+  if (app === 'garden') {
+    const portfolio = new URL(env.PORTFOLIO_PREVIEW_URL)
+    const host = portfolio.hostname.match(/^pr-([1-9]\d*)-n3wth-portfolio-preview\.[a-z0-9-]+\.workers\.dev$/)
+    if (portfolio.protocol !== 'https:' || portfolio.port || host?.[1] !== String(pr)) {
+      throw new Error('Garden requires the matching native portfolio preview URL.')
+    }
+    vars.TARGET_ORIGIN = portfolio.origin
+  }
+  const nativeConfig = join(paths.directory, 'wrangler-native.json')
+  writeFileSync(nativeConfig, JSON.stringify({
+    name: workerName, account_id, main, assets, compatibility_date, compatibility_flags,
+    workers_dev: false,
+    preview_urls: true,
+    previews: { vars, ratelimits, ai },
+  }))
+  const command = ['preview', '--config', nativeConfig, '--name', name, '--json', '--ignore-base-config']
+  const secretPath = join(paths.directory, 'preview-secret.json')
+  if (app === 'portfolio') {
+    if (!env.RESEND_API_KEY) throw new Error('RESEND_API_KEY repository secret is required.')
+    writeFileSync(secretPath, JSON.stringify({ RESEND_API_KEY: env.RESEND_API_KEY }), { mode: 0o600 })
+    command.push('--secrets-file', secretPath)
+  }
+  let result
+  try {
+    result = runWrangler(command, { env })
+  } finally {
+    rmSync(secretPath, { force: true })
+  }
+  assertCommandSucceeded(result, 'Wrangler preview')
+  // Wrangler prints asset upload progress before the final JSON, even with --json.
+  const jsonStart = result.stdout.lastIndexOf('\n{')
+  const { preview } = JSON.parse(result.stdout.slice(jsonStart + 1))
+  const previewUrl = preview.urls?.find(value => new URL(value).hostname.endsWith('.workers.dev'))
+  if (!previewUrl) throw new Error(`Cloudflare did not provide a workers.dev URL for ${workerName}/${name}.`)
+  const url = new URL(previewUrl)
+  await verifyPreviewReadiness({
+    host: url.host,
+    ...(app === 'garden' && { expectStatus: 308, expectLocation: `${vars.TARGET_ORIGIN}/` }),
+    log: console.error,
+  })
+  console.error(`Verified ${app} at ${url.origin}`)
+  console.log(url.origin)
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

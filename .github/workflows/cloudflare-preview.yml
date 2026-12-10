@@ -61,8 +61,7 @@ jobs:
         if: steps.affected.outputs.apps != '' && github.event.action != 'closed'
         env:
           APPS: ${{ steps.affected.outputs.apps }}
-          VITE_SUBSCRIBE_ENDPOINT: https://portfolio-pr-${{ github.event.pull_request.number }}.preview.n3wth.com/api/subscribe
-          NEXT_PUBLIC_SUBSCRIBE_ENDPOINT: https://portfolio-pr-${{ github.event.pull_request.number }}.preview.n3wth.com/api/subscribe
+          VITE_SUBSCRIBE_ENDPOINT: /api/subscribe
         run: |
           targets=()
           for app in $APPS; do
@@ -84,7 +83,6 @@ jobs:
         if: steps.affected.outputs.apps != '' && steps.current.outputs.deploy == 'true'
         env:
           CLOUDFLARE_ACCOUNT_ID: ac23513945eb49f73a89faf1be12384e
-          CLOUDFLARE_ZONE_ID: 5e3780e8b6272182ea60a146ede42577
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           RESEND_PREVIEW_SEGMENT_ID: ${{ secrets.RESEND_PREVIEW_SEGMENT_ID }}
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
@@ -92,13 +90,13 @@ jobs:
           APPS: ${{ steps.affected.outputs.apps }}
         run: |
           test -n "$CLOUDFLARE_API_TOKEN" || { echo 'CLOUDFLARE_API_TOKEN repository secret is required'; exit 1; }
+          export PORTFOLIO_PREVIEW_URL
+          PORTFOLIO_PREVIEW_URL="$(node scripts/cloudflare/cloudflare-preview.mjs native-deploy --app portfolio --pr "$PR_NUMBER")"
+          echo "Preview portfolio: $PORTFOLIO_PREVIEW_URL" >> "$GITHUB_STEP_SUMMARY"
           for app in $APPS; do
-            node scripts/cloudflare/cloudflare-preview.mjs deploy --app "$app" --pr "$PR_NUMBER"
-            if [ "$app" = portfolio ]; then
-              test -n "$RESEND_API_KEY" || { echo 'RESEND_API_KEY repository secret is required'; exit 1; }
-              printf '%s' "$RESEND_API_KEY" | npm exec -- wrangler secret put RESEND_API_KEY --config ".cloudflare/portfolio-pr-$PR_NUMBER/wrangler.json"
-            fi
-            echo "Preview $app: https://$app-pr-$PR_NUMBER.preview.n3wth.com" >> "$GITHUB_STEP_SUMMARY"
+            if [ "$app" = portfolio ]; then continue; fi
+            url="$(node scripts/cloudflare/cloudflare-preview.mjs native-deploy --app "$app" --pr "$PR_NUMBER")"
+            echo "Preview $app: $url" >> "$GITHUB_STEP_SUMMARY"
           done
       - name: Delete closed preview
         if: steps.affected.outputs.apps != '' && github.event.action == 'closed'
@@ -111,6 +109,10 @@ jobs:
         run: |
           test -n "$CLOUDFLARE_API_TOKEN" || { echo 'CLOUDFLARE_API_TOKEN repository secret is required'; exit 1; }
           status=0
+          for app in $(node scripts/cloudflare/deploy-apps.mjs --slugs); do
+            node scripts/cloudflare/cloudflare-preview.mjs native-delete --app "$app" --pr "$PR_NUMBER" || status=1
+          done
+          # Clean up custom Workers created by earlier runs of this workflow.
           for app in $APPS; do
             node scripts/cloudflare/cloudflare-preview.mjs delete --app "$app" --pr "$PR_NUMBER" || status=1
           done
