@@ -14,6 +14,7 @@
 - [Contact](https://n3wth.com/contact): hey@n3wth.com — product, AI safety, LED art, or coffee in San Francisco.
 - [Support](https://n3wth.com/support): support@n3wth.com — one inbox for every n3wth project.
 - [RSS feed](https://n3wth.com/feed.xml): New thinking pieces and weekly digests.
+- [MCP](https://n3wth.com/mcp): Read-only JSON-RPC tools for search, projects, writing, and pages. POST tools/list and tools/call. No authentication and no writes. Discovery: https://n3wth.com/.well-known/mcp.json
 
 ## Projects and tools
 

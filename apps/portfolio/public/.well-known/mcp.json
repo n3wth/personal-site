@@ -1,0 +1,9 @@
+{
+  "name": "n3wth",
+  "description": "Read-only tools for the public pages, projects, and writing on n3wth.com.",
+  "mcpVersion": "2025-06-18",
+  "transport": {
+    "type": "streamable-http",
+    "url": "https://n3wth.com/mcp"
+  }
+}

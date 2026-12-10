@@ -7,9 +7,9 @@
     "node": "24.x"
   },
   "scripts": {
-    "predev": "node scripts/build-notes.mjs && node scripts/build-digest.mjs",
+    "predev": "node scripts/build-notes.mjs && node scripts/build-digest.mjs && node scripts/build-mcp-catalog.mjs",
     "dev": "astro dev",
-    "prebuild": "node scripts/build-notes.mjs && node scripts/build-digest.mjs && node scripts/verify-content.mjs && node ../../docs/check.mjs",
+    "prebuild": "node scripts/build-notes.mjs && node scripts/build-digest.mjs && node scripts/build-mcp-catalog.mjs && node scripts/verify-content.mjs && node ../../docs/check.mjs",
     "build": "astro sync && tsc -b && astro build",
     "content:refresh": "node scripts/refresh-content.mjs",
     "graph:sync": "node scripts/memory-graph.mjs sync",
@@ -18,8 +18,8 @@
     "og:heroes": "node scripts/generate-hero-covers.mjs",
     "og:plates": "node scripts/extract-og-plates.mjs",
     "lint": "eslint .",
-    "check": "node scripts/build-notes.mjs && node scripts/build-digest.mjs && node --test scripts/notes.check.mjs scripts/notes/dates.check.mjs scripts/digest.check.mjs && npm run lint && npm run test --ignore-scripts -- --run && node scripts/verify-content.mjs && node ../../docs/check.mjs && npm run build --ignore-scripts && node --test scripts/prerender.check.mjs",
-    "pretest": "node scripts/build-notes.mjs && node scripts/build-digest.mjs",
+    "check": "node scripts/build-notes.mjs && node scripts/build-digest.mjs && node scripts/build-mcp-catalog.mjs && node --test scripts/notes.check.mjs scripts/notes/dates.check.mjs scripts/digest.check.mjs && npm run lint && npm run test --ignore-scripts -- --run && node scripts/verify-content.mjs && node ../../docs/check.mjs && npm run build --ignore-scripts && node --test scripts/prerender.check.mjs",
+    "pretest": "node scripts/build-notes.mjs && node scripts/build-digest.mjs && node scripts/build-mcp-catalog.mjs",
     "test": "vitest",
     "preview": "astro preview"
   },

@@ -154,3 +154,4 @@ Oliver builds and operates independent projects with coding agents. These projec
 - Sitemap: https://n3wth.com/sitemap.xml
 - RSS/Atom: https://n3wth.com/feed.xml
 - Documentation: https://n3wth.com/docs
+- MCP: https://n3wth.com/mcp (read-only JSON-RPC: initialize, tools/list, tools/call, ping). Discovery: https://n3wth.com/.well-known/mcp.json
