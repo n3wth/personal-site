@@ -7,6 +7,7 @@
   <title>{{TITLE}} | Oliver Newth</title>
   <meta name="description" content="{{DESCRIPTION}}">
   <link rel="canonical" href="{{CANONICAL_URL}}">
+  {{METADATA_LINK}}
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <meta property="og:type" content="video.other">
   <meta property="og:title" content="{{SOCIAL_TITLE}}">
@@ -17,6 +18,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <script src="https://cdn.jsdelivr.net/npm/@mux/mux-player@3.14.1" defer></script>
   <style>
+    @font-face { font-family: 'Suisse Intl'; src: url('/_watch/suisse-book.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+    @font-face { font-family: 'Suisse Intl'; src: url('/_watch/suisse-medium.woff2') format('woff2'); font-weight: 500; font-display: swap; }
     :root {
       color-scheme: light dark;
       --canvas: light-dark(#f5f5f7, #08090b);
@@ -87,25 +90,15 @@
     }
     :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
     iframe, mux-player {
-      --seek-backward-button: none;
-      --seek-forward-button: none;
-      --playback-rate-button: none;
-      --volume-range: none;
-      --pip-button: none;
-      --controls-backdrop-color: transparent;
+      --media-font-family: 'Suisse Intl', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
       display: block;
       box-sizing: border-box;
       inline-size: min(100%, calc(100cqh * {{VIDEO_WIDTH}} / {{VIDEO_HEIGHT}}));
       aspect-ratio: {{VIDEO_WIDTH}} / {{VIDEO_HEIGHT}};
-      border: 1px solid var(--line);
-      border-radius: clamp(.75rem, 1.5vw, 1.25rem);
+      border: 0;
+      border-radius: 0;
       background: #000;
     }
-    mux-player::part(control-bar bottom), mux-player::part(bottom time range) {
-      background-color: rgb(8 9 11 / 86%);
-    }
-    mux-player::part(bottom button) { border-radius: .5rem; }
-    mux-player::part(bottom time display) { font-variant-numeric: tabular-nums; }
     h1 {
       margin: 0;
       font-size: .875rem;
@@ -122,7 +115,7 @@
   <header>
     <nav aria-label="Watch page">
       <a class="brand" href="https://n3wth.com/" aria-describedby="portfolio-tooltip">
-        Oliver Newth
+        n3wth
         <span class="tooltip" id="portfolio-tooltip" role="tooltip"><span>Visit n3wth.com</span></span>
       </a>
       <h1>{{TITLE}}</h1>
@@ -137,7 +130,133 @@
     </nav>
   </header>
   <main class="watch">
-    <mux-player playback-id="{{PLAYBACK_ID}}" stream-type="on-demand" preload="none" poster="{{POSTER_URL}}" accent-color="#f2f3f5"
+    <!-- Lucide control icons
+    ISC License
+
+    Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2026 as part of Feather (MIT). All other copyright (c) for Lucide are held by Lucide Contributors 2026.
+
+    Permission to use, copy, modify, and/or distribute this software for any
+    purpose with or without fee is hereby granted, provided that the above
+    copyright notice and this permission notice appear in all copies.
+
+    THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+    WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+    MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+    ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+    WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+    ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+    OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+
+    The MIT License (MIT) (for portions derived from Feather)
+
+    Copyright (c) 2013-2026 Cole Bemis
+
+    Permission is hereby granted, free of charge, to any person obtaining a copy
+    of this software and associated documentation files (the "Software"), to deal
+    in the Software without restriction, including without limitation the rights
+    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+    copies of the Software, and to permit persons to whom the Software is
+    furnished to do so, subject to the following conditions:
+
+    The above copyright notice and this permission notice shall be included in all
+    copies or substantial portions of the Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+    SOFTWARE.
+    -->
+    <template id="n3wth-player">
+      <style>
+        media-controller {
+          width: 100%; height: 100%;
+          --media-primary-color: #f2f3f5;
+          --media-secondary-color: #08090b;
+          --media-control-background: transparent;
+          --media-control-hover-background: #ffffff19;
+          --media-control-height: 44px;
+          --media-button-icon-width: 18px;
+          --media-button-icon-height: 18px;
+          --media-range-track-height: 2px;
+        }
+        .controls { width: 100%; background: rgb(8 9 11 / 72%); }
+        media-time-range {
+          display: block; box-sizing: border-box; width: 100%; height: 20px;
+          --media-range-thumb-width: 7px;
+          --media-range-thumb-height: 7px;
+        }
+        media-time-range:hover, media-time-range:focus-within, media-time-range:active {
+          --media-range-thumb-width: 11px;
+          --media-range-thumb-height: 11px;
+        }
+        media-control-bar { display: flex; width: 100%; height: 44px; }
+        @media (hover: hover) and (pointer: fine) {
+          media-control-bar { height: 36px; --media-control-height: 36px; }
+        }
+        media-time-display { font-variant-numeric: tabular-nums; }
+        media-control-bar > [role="button"] { border-radius: .5rem; }
+        svg[stroke] { fill: none; stroke: currentColor; }
+        .spacer { flex: 1; }
+        media-rendition-menu, media-captions-menu { --media-control-background: #131316; --media-menu-background: #131316; }
+        .start { --media-button-icon-width: 32px; --media-button-icon-height: 32px; background: rgb(8 9 11 / 86%); border-radius: 50%; width: 64px; height: 64px; justify-content: center; }
+        .start:not(:focus-visible) { --media-tooltip-display: none; }
+        media-controller:not([mediapaused]) .start,
+        media-controller[mediahasplayed] .start,
+        media-controller:not([mediahasplayed]) .controls { display: none; }
+        media-controller[userinactive]:not([mediapaused]) .controls:not(:focus-within) { opacity: 0; pointer-events: none; }
+        media-rendition-menu-button[mediarenditionunavailable],
+        media-captions-menu-button:not([mediasubtitleslist]),
+        media-captions-menu-button[mediasubtitleslist=""] { display: none; }
+      </style>
+      <media-controller defaultstreamtype="on-demand">
+        <slot name="media" slot="media"></slot>
+        <slot name="poster" slot="poster"></slot>
+        <media-loading-indicator slot="centered-chrome" noautohide></media-loading-indicator>
+        <media-error-dialog slot="dialog" noautohide></media-error-dialog>
+        <media-play-button class="start" slot="centered-chrome">
+          <svg slot="play" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg>
+        </media-play-button>
+        <div class="controls">
+          <media-time-range></media-time-range>
+          <media-control-bar>
+            <media-play-button>
+              <svg slot="play" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg>
+              <svg slot="pause" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/></svg>
+            </media-play-button>
+            <media-time-display showduration></media-time-display>
+            <media-mute-button>
+              <svg slot="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/>
+                <path class="volume-waves" d="M16 9a5 5 0 0 1 0 6m3.364 3.364a9 9 0 0 0 0-12.728"/>
+                <path class="volume-off" d="m22 9-6 6m0-6 6 6"/>
+              </svg>
+            </media-mute-button>
+            <span class="spacer"></span>
+            <media-rendition-menu-button>
+              <svg slot="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M14 17H5M19 7h-9"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg>
+            </media-rendition-menu-button>
+            <media-rendition-menu anchor="auto" hidden></media-rendition-menu>
+            <media-captions-menu-button>
+              <svg slot="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 15h4m4 0h2M7 11h2m4 0h4"/></svg>
+            </media-captions-menu-button>
+            <media-captions-menu anchor="auto" hidden></media-captions-menu>
+            <media-fullscreen-button>
+              <svg slot="enter" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3m8 0h3a2 2 0 0 0 2-2v-3"/></svg>
+              <svg slot="exit" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3M3 16h3a2 2 0 0 1 2 2v3m8 0v-3a2 2 0 0 1 2-2h3"/></svg>
+            </media-fullscreen-button>
+          </media-control-bar>
+        </div>
+      </media-controller>
+      <style>
+        .volume-off, media-mute-button[mediavolumelevel="off"] .volume-waves { display: none; }
+        media-mute-button[mediavolumelevel="off"] .volume-off { display: initial; }
+      </style>
+    </template>
+    <mux-player theme="n3wth-player" playback-id="{{PLAYBACK_ID}}" stream-type="on-demand" preload="none" poster="{{POSTER_URL}}" accent-color="#f2f3f5"
       aria-label="{{PLAYER_LABEL}}" metadata-video-title="{{ANALYTICS_TITLE}}"{{COMPARISON_RESOLUTION_ATTRIBUTE}}></mux-player>
   </main>
   <script>
