@@ -240,6 +240,12 @@ html[data-theme='light'] .thinking-prototyping {
   color: var(--piece-ink) !important;
   opacity: 1 !important;
 }
+/* Beat muted step notes: keep links at full ink (p color must not win). */
+.thinking-prototyping .piece-step a,
+.thinking-prototyping .piece-step a.link-underline {
+  color: var(--piece-ink) !important;
+  opacity: 1 !important;
+}
 .thinking-prototyping :is(h2, .piece-muted) {
   color: var(--piece-muted) !important;
   opacity: 1 !important;
@@ -261,9 +267,10 @@ html[data-theme='light'] .thinking-prototyping {
   box-sizing: border-box;
   margin: 0;
   overflow: hidden;
-  border: 1px solid var(--color-border, rgba(255, 255, 255, 0.12));
+  /* Absolute terminal surface: Astryx light tokens must not wash code. */
+  border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: var(--radius-element, 12px);
-  background: var(--color-syntax-background, #0b0c0e);
+  background: #0b0c0e;
 }
 .thinking-prototyping .n3wth-code-block > button {
   position: absolute;
@@ -275,7 +282,7 @@ html[data-theme='light'] .thinking-prototyping {
   border: 0;
   border-radius: 6px;
   background: transparent;
-  color: var(--color-text-secondary, #9aa0a8);
+  color: #9aa0a8;
   font: inherit;
   font-size: 0.75rem;
   line-height: 1;
@@ -302,7 +309,7 @@ html[data-theme='light'] .thinking-prototyping {
   overflow-wrap: normal;
   word-break: normal;
   tab-size: 2;
-  color: var(--color-syntax-plain, #f2f3f5);
+  color: #f2f3f5;
   background: transparent;
 }
 .thinking-prototyping .n3wth-code-block:has(> button) code {
