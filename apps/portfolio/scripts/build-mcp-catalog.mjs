@@ -61,35 +61,37 @@ function jsxInline(fragment) {
     .trim()
 }
 
-/** Section copy from a Thinking piece. Inline code stays inside the paragraph. */
+/** Section copy from a Thinking piece, in source order. Inline code stays in the paragraph. */
 function extractProse(source) {
   const start = source.search(/export default function/)
   const body = start >= 0 ? source.slice(start) : source
   const chunks = []
   const taken = []
   const covers = index => taken.some(([from, to]) => index >= from && index < to)
+  const keep = (index, text) => {
+    if (text) chunks.push({ index, text })
+  }
   for (const match of body.matchAll(/prose=\{\s*<>([\s\S]*?)<\/>/g)) {
-    const text = jsxInline(match[1])
-    if (text) chunks.push(text)
+    keep(match.index, jsxInline(match[1]))
     taken.push([match.index, match.index + match[0].length])
   }
   for (const match of body.matchAll(/<Blockquote\b[^>]*>([\s\S]*?)<\/Blockquote>/g)) {
     if (covers(match.index)) continue
-    const text = jsxInline(match[1])
-    if (text) chunks.push(text)
+    keep(match.index, jsxInline(match[1]))
+    taken.push([match.index, match.index + match[0].length])
   }
   for (const match of body.matchAll(/<p\b([^>]*)>([\s\S]*?)<\/p>/g)) {
     if (covers(match.index)) continue
     if (/uppercase|font-mono|aria-hidden/.test(match[1])) continue
     const text = jsxInline(match[2])
-    if (text.length >= 40) chunks.push(text)
+    if (text.length >= 40) keep(match.index, text)
   }
   for (const match of body.matchAll(/\b(?:caption|title|description)\s*=\s*"([^"]+)"/g)) {
     if (covers(match.index)) continue
     const text = jsxInline(match[1])
-    if (text.length >= 40) chunks.push(text)
+    if (text.length >= 40) keep(match.index, text)
   }
-  return chunks.join('\n\n')
+  return chunks.sort((a, b) => a.index - b.index).map(chunk => chunk.text).join('\n\n')
 }
 
 function essayFiles(registry) {
