@@ -106,7 +106,7 @@ const tools = [
   },
   {
     name: 'get_page',
-    description: 'Read one same-site page as markdown: a route, essay, garden note, digest, or doc. path is a path on n3wth.com such as /work, /thinking/night-field, or /docs/r3/quickstart. External URLs are rejected.',
+    description: 'Read one same-site page as markdown: a route, essay, garden note, digest, or doc. Essays include the published section prose; interactive demos are left out. path is a path on n3wth.com such as /work, /thinking/night-field, or /docs/r3/quickstart. External URLs are rejected.',
     inputSchema: {
       type: 'object',
       additionalProperties: false,
@@ -266,7 +266,13 @@ function getPage(args: Record<string, unknown>): CallToolResult | string {
   if ('error' in path) return path.error
   const page = readSitePage(path.value)
   if ('error' in page) return page.error
-  return toolResult(page.markdown, { path: page.path, title: page.title, url: page.url, markdown: page.markdown })
+  return toolResult(page.markdown, {
+    path: page.path,
+    title: page.title,
+    url: page.url,
+    markdown: page.markdown,
+    ...(page.kind ? { kind: page.kind } : {}),
+  })
 }
 
 function getAbout(args: Record<string, unknown>): CallToolResult | string {

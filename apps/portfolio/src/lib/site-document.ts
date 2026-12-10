@@ -27,6 +27,7 @@ interface Catalog {
   notes: Record<string, CatalogEntry>
   docs: Record<string, CatalogEntry>
   digests: Record<string, CatalogEntry>
+  essays: Record<string, CatalogEntry>
 }
 
 interface WritingNote {
@@ -121,11 +122,19 @@ function routePath(route: RouteMeta): string {
   return route.path ? `/${route.path}` : '/'
 }
 
-function articleMarkdown(id: string): string | undefined {
+function articleMarkdown(id: string): { markdown: string, kind: 'essay' | 'summary' } | undefined {
   const article = articleMeta.find(entry => entry.id === id)
   if (!article) return undefined
+  const prose = pages.essays[id]?.markdown
   const summary = summaries[id]
-  return [`# ${article.title}`, '', article.date, '', article.dek, ...(summary ? ['', summary] : [])].join('\n')
+  const body = prose || summary
+  const note = prose
+    ? ''
+    : '\n\nThis is the published summary. The page is an interactive essay, and this response does not include its section prose.'
+  return {
+    kind: prose ? 'essay' : 'summary',
+    markdown: [`# ${article.title}`, '', article.date, '', article.dek, ...(body ? ['', body] : []), note].join('\n').trim(),
+  }
 }
 
 function projectRecord(slug: string) {
@@ -256,6 +265,7 @@ export interface SitePage {
   title: string
   url: string
   markdown: string
+  kind?: 'essay' | 'summary'
 }
 
 export function readSitePage(input: string): SitePage | { error: string } {
@@ -272,7 +282,7 @@ export function readSitePage(input: string): SitePage | { error: string } {
   const article = articleId && !articleId.includes('/') ? articleMarkdown(articleId) : undefined
   if (article) {
     const meta = articleMeta.find(entry => entry.id === articleId)
-    return { path, title: meta?.title ?? articleId, url: absoluteUrl(path), markdown: article }
+    return { path, title: meta?.title ?? articleId, url: absoluteUrl(path), markdown: article.markdown, kind: article.kind }
   }
   const projectSlug = path.startsWith('/projects/') ? path.slice('/projects/'.length) : ''
   if (projectSlug && !projectSlug.includes('/')) {
