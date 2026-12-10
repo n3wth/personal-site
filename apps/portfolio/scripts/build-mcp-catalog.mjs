@@ -61,7 +61,27 @@ function jsxInline(fragment) {
     .trim()
 }
 
-/** Section copy from a Thinking piece, in source order. Inline code stays in the paragraph. */
+function stringList(source, name) {
+  const match = source.match(new RegExp(`const ${name} = \\[([\\s\\S]*?)\\n\\]`))
+  if (!match) return null
+  const items = [...match[1].matchAll(/'((?:\\'|[^'])*)'|"((?:\\"|[^"])*)"/g)]
+    .map(item => (item[1] ?? item[2]).replace(/\\'/g, "'").replace(/\\"/g, '"').trim())
+    .filter(Boolean)
+  if (!items.length || !items.some(item => item.length >= 40)) return null
+  return items
+}
+
+function listMarkdown(source, html) {
+  const mapped = html.match(/\{(\w+)\.map\b/)
+  const mappedItems = mapped ? stringList(source, mapped[1]) : null
+  const items = mappedItems ?? [...html.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/g)]
+    .map(li => jsxInline(li[1]).replace(/^\{[^}]+\}$/, '').trim())
+    .filter(Boolean)
+  if (items.join(' ').length < 40) return ''
+  return items.map(item => `- ${item}`).join('\n')
+}
+
+/** Section copy from a Thinking piece, in source order. Inline code and lists stay with the paragraph they follow. */
 function extractProse(source) {
   const start = source.search(/export default function/)
   const body = start >= 0 ? source.slice(start) : source
@@ -78,6 +98,11 @@ function extractProse(source) {
   for (const match of body.matchAll(/<Blockquote\b[^>]*>([\s\S]*?)<\/Blockquote>/g)) {
     if (covers(match.index)) continue
     keep(match.index, jsxInline(match[1]))
+    taken.push([match.index, match.index + match[0].length])
+  }
+  for (const match of body.matchAll(/<(?:ol|ul)\b[^>]*>([\s\S]*?)<\/(?:ol|ul)>/g)) {
+    if (covers(match.index)) continue
+    keep(match.index, listMarkdown(source, match[0]))
     taken.push([match.index, match.index + match[0].length])
   }
   for (const match of body.matchAll(/<p\b([^>]*)>([\s\S]*?)<\/p>/g)) {
