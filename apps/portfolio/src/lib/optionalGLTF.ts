@@ -26,10 +26,6 @@ export function loadOptionalGLTF(url: string, retries = 2): Promise<GLTF | null>
   return attempt(retries)
 }
 
-export function preloadOptionalGLTF(url: string): void {
-  if (!cache.has(url)) cache.set(url, loadOptionalGLTF(url))
-}
-
 export function useOptionalGLTF(url: string): GLTF | null {
   let promise = cache.get(url)
   if (!promise) {
