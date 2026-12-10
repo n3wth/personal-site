@@ -1,0 +1,112 @@
+{
+  "openapi": "3.1.0",
+  "info": { "title": "n3wth video publishing", "version": "0.1.0" },
+  "servers": [{ "url": "https://video-api.n3wth.com" }],
+  "security": [{ "bearerAuth": [] }],
+  "paths": {
+    "/v1/videos": {
+      "post": {
+        "operationId": "createVideoUpload",
+        "summary": "Reserve a draft and obtain a short-lived direct upload URL",
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/VideoInput" } } } },
+        "responses": {
+          "201": { "description": "Draft created. Send video bytes directly to uploadUrl using PUT.", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Upload" } } } },
+          "400": { "description": "Invalid metadata" },
+          "401": { "description": "Missing or invalid credentials" },
+          "409": { "description": "Slug already reserved" }
+        }
+      }
+    },
+    "/v1/videos/{slug}": {
+      "parameters": [{ "$ref": "#/components/parameters/Slug" }],
+      "get": {
+        "operationId": "getVideoStatus",
+        "responses": {
+          "200": { "description": "Current video status", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Status" } } } },
+          "401": { "description": "Missing or invalid credentials" },
+          "404": { "description": "Video not found" }
+        }
+      }
+    },
+    "/v1/videos/{slug}/publish": {
+      "parameters": [{ "$ref": "#/components/parameters/Slug" }],
+      "post": {
+        "operationId": "publishVideo",
+        "summary": "Make the ready video and its metadata public",
+        "responses": {
+          "200": { "description": "Publication metadata", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/PublicVideo" } } } },
+          "401": { "description": "Missing or invalid credentials" },
+          "404": { "description": "Video not found" },
+          "409": { "description": "Video is not ready or publication is in progress" }
+        }
+      }
+    },
+    "/v/{slug}/metadata.json": {
+      "servers": [{ "url": "https://stream.n3wth.com" }],
+      "parameters": [{ "$ref": "#/components/parameters/Slug" }],
+      "get": {
+        "operationId": "getPublicVideoMetadata",
+        "security": [],
+        "responses": {
+          "200": { "description": "Public metadata", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/PublicVideo" } } } },
+          "404": { "description": "Video not found" }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": { "bearerAuth": { "type": "http", "scheme": "bearer" } },
+    "parameters": {
+      "Slug": { "name": "slug", "in": "path", "required": true, "schema": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" } }
+    },
+    "schemas": {
+      "Chapter": {
+        "type": "object", "required": ["seconds", "title"],
+        "properties": { "seconds": { "type": "number", "minimum": 0 }, "title": { "type": "string", "maxLength": 200 } }
+      },
+      "VideoInput": {
+        "type": "object", "required": ["slug", "title", "description"],
+        "properties": {
+          "slug": { "type": "string", "maxLength": 80, "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+          "title": { "type": "string", "maxLength": 160 },
+          "description": { "type": "string", "maxLength": 2000 },
+          "posterTime": { "type": "number", "minimum": 0 },
+          "chapters": { "type": "array", "maxItems": 50, "items": { "$ref": "#/components/schemas/Chapter" } },
+          "transcriptUrl": { "type": "string", "format": "uri" },
+          "original": {
+            "type": "object", "required": ["key", "filename", "width", "height"],
+            "properties": { "key": { "type": "string" }, "filename": { "type": "string" }, "width": { "type": "integer" }, "height": { "type": "integer" } }
+          }
+        }
+      },
+      "Upload": {
+        "type": "object", "required": ["slug", "status", "uploadUrl", "uploadMethod", "expiresIn"],
+        "properties": {
+          "slug": { "type": "string" }, "status": { "const": "awaiting_upload" },
+          "uploadUrl": { "type": "string", "format": "uri" }, "uploadMethod": { "const": "PUT" },
+          "expiresIn": { "type": "integer" }
+        }
+      },
+      "Status": {
+        "type": "object", "required": ["slug", "title", "status"],
+        "properties": {
+          "slug": { "type": "string" }, "title": { "type": "string" },
+          "status": { "enum": ["awaiting_upload", "processing", "ready", "published", "failed"] },
+          "watchUrl": { "type": "string", "format": "uri" }
+        }
+      },
+      "PublicVideo": {
+        "type": "object",
+        "properties": {
+          "slug": { "type": "string" }, "title": { "type": "string" }, "description": { "type": "string" },
+          "duration": { "type": "number" }, "width": { "type": "integer" }, "height": { "type": "integer" },
+          "chapters": { "type": "array", "items": { "$ref": "#/components/schemas/Chapter" } },
+          "transcriptUrl": { "type": ["string", "null"], "format": "uri" },
+          "watchUrl": { "type": "string", "format": "uri" }, "posterUrl": { "type": "string", "format": "uri" },
+          "downloadUrl": { "type": "string", "format": "uri" },
+          "publishedAt": { "type": "string", "format": "date-time" }
+        }
+      }
+    }
+  }
+}
