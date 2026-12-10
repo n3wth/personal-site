@@ -8,6 +8,12 @@
 @import './components/routeTransition.css';
 @import './components/harmony.css';
 
+/* The portfolio's italic display serif for section labels (SIL OFL). Move to packages/ui before another site uses it. */
+@font-face { font-family: 'Newsreader'; src: url('/fonts/Newsreader.woff2') format('woff2'); font-style: normal; font-weight: 300 700; font-display: swap; }
+@font-face { font-family: 'Newsreader'; src: url('/fonts/Newsreader-Italic.woff2') format('woff2'); font-style: italic; font-weight: 300 700; font-display: swap; }
+:root { --portfolio-display: 'Newsreader', 'Iowan Old Style', Georgia, serif; }
+.portfolio-section-label { font-family: var(--portfolio-display); font-size: clamp(1.75rem, 2.6vw, 2.125rem); font-style: italic; font-weight: 400; line-height: 1.15; letter-spacing: -.01em; }
+
 /* ============================================================
    n3wth.com — Wireframe / Blueprint design system
    Dark near-black canvas, hairline rails, Geist + Geist Mono.
@@ -78,10 +84,12 @@
 }
 @media (width < 1024px) and (scripting: enabled) {
   .portfolio-navigation { isolation: isolate; }
+  /* The control pill has a visible edge, so it takes the same gutter as the brand. */
+  .portfolio-navigation :has(> .portfolio-nav-glass) { padding-inline-end: max(var(--compact-gutter), env(safe-area-inset-right)); }
   .portfolio-nav-glass[data-glass-host] {
     display: block;
-    inset-block: var(--spacing-1);
-    inset-inline: auto max(calc(var(--compact-gutter) - var(--spacing-2)), env(safe-area-inset-right));
+    inset-block: calc((100% - 44px) / 2);
+    inset-inline: auto max(var(--compact-gutter), env(safe-area-inset-right));
     inline-size: 92px;
     border-radius: 999px;
   }
@@ -111,11 +119,19 @@
   border-inline-start: 1px solid var(--rail);
 }
 @media (max-width: 560px) {
+  /* One line: the links and Subscribe share the row and spread across it. */
   .portfolio-footer-group + .portfolio-footer-group {
     padding-inline-start: 0;
     border-inline-start: 0;
   }
-  .portfolio-footer-group:first-child { flex-basis: 100%; }
+  .portfolio-footer-group { display: contents; }
+  .portfolio-footer :has(> .portfolio-footer-group) { flex: 1 1 0; flex-wrap: nowrap; min-inline-size: 0; justify-content: space-between; gap: 0 var(--spacing-1); white-space: nowrap; }
+  .portfolio-footer :has(> nav > .portfolio-footer-group) { flex-wrap: nowrap; column-gap: var(--spacing-3); }
+  .portfolio-footer :has(> .portfolio-subscribe-trigger) { flex: 0 0 auto; }
+}
+@media (max-width: 350px) {
+  .portfolio-footer :has(> .portfolio-footer-group) { flex-wrap: wrap; justify-content: flex-start; column-gap: var(--spacing-4); }
+  :has(> nav > .portfolio-footer-group) { flex-wrap: wrap; }
 }
 .portfolio-subscribe-trigger {
   min-block-size: 44px;
