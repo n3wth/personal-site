@@ -84,6 +84,20 @@
 }
 @media (width < 1024px) and (scripting: enabled) {
   .portfolio-navigation { isolation: isolate; }
+  /* The open menu is one narrow column under the pill, with the pill's rounding and its edge. */
+  .portfolio-navigation #primary-navigation[data-open='true'] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    inline-size: 12rem;
+    margin-block-start: var(--spacing-1);
+    padding: var(--spacing-2);
+    border-radius: 22px;
+  }
+  .portfolio-navigation #primary-navigation .portfolio-nav-link {
+    min-block-size: 44px;
+    padding-inline: var(--spacing-4);
+    border-radius: 999px;
+  }
   /* The control pill has a visible edge, so it takes the same gutter as the brand. */
   .portfolio-navigation :has(> .portfolio-nav-glass) { padding-inline-end: calc(max(var(--compact-gutter), env(safe-area-inset-right)) - 4px); }
   .portfolio-nav-glass[data-glass-host] {
