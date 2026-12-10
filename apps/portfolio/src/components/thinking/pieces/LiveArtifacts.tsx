@@ -3,22 +3,7 @@ import type { ReactNode } from 'react'
 import { Blockquote } from '@n3wth/ui/primitives'
 import { Beat } from '../kit/Beat'
 
-/* "Live Artifacts" — the argument is that "live AI-generated artifact" names
-   three genuinely different architectures (sandboxed page + versioned link,
-   full in-browser dev environment, production component code), and they
-   trade control against containment on purpose. Prose drafted via Spiral
-   from gbrain's concepts/live-ai-artifacts-architecture note, in Oliver's
-   voice — no AI-brand names anywhere, per site policy, including in this
-   comment.
-
-   The one interaction is a real editable-text-in, live-render-out pair,
-   plus a "publish" affordance that bumps a version counter against a
-   fixed label — durable, editable, live, demonstrated rather than
-   described, and it sits inside the Beat that argues for exactly that
-   pattern (the sandboxed-page one, which this site's own Thinking pieces
-   use). No markdown library: a small hand-rolled inline parser for
-   **bold**, *italic*, `code`, and leading "# " headings, so nothing here
-   touches dangerouslySetInnerHTML. */
+/* Three architectures behind "live AI-generated artifact", with an editable-text demo that renders live and versions on publish. */
 
 function renderInline(line: string, keyPrefix: string): ReactNode[] {
   const tokens: ReactNode[] = []

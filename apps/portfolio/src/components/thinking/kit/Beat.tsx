@@ -13,9 +13,8 @@ import type { ReactNode } from 'react'
  * beats are genuinely sequential (a real pipeline/build order); omit it
  * otherwise rather than forcing a fake sequence.
  *
- * No borderTop here: each piece now lives alone on its own route
- * (/thinking/:slug), so there's nothing beside a Beat to divide from —
- * vertical rhythm comes from the padding alone.
+ * No borderTop: each piece has its own route (/thinking/:slug), so nothing
+ * sits beside a Beat to divide from. Vertical rhythm comes from padding.
  */
 export function Beat({
   stage,

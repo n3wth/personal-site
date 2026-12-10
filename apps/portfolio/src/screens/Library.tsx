@@ -8,14 +8,9 @@ import { GardenShelf } from '../components/library/GardenShelf'
 import { EcosystemStrip } from '../components/library/EcosystemStrip'
 
 /**
- * /library — the one page here that exists to be taken from rather than
- * read. Three shelves, each ending somewhere you can install, copy, or
- * click through to the real thing, and one of them (the essay kit) has no
- * other home on the internet.
- *
- * Every shelf and every kit primitive carries a stable id with
- * scroll-mt-24 on it, so the command palette can deep-link into any of
- * them and clear the fixed nav on the way.
+ * /library: shelves of things to install, copy, or click through to.
+ * Every shelf and kit primitive has a stable id with scroll-mt-24, so the
+ * command palette can deep-link to it and clear the fixed nav.
  */
 function Library() {
 

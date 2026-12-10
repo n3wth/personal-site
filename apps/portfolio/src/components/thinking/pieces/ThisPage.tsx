@@ -3,26 +3,7 @@ import { Beat } from '../kit/Beat'
 import { FlowDiagram } from '../kit/FlowDiagram'
 import type { FlowEdge, FlowNode } from '../kit/FlowDiagram'
 
-/* "How this backlog got built" — the meta piece about the process that
-   produced the other pieces in this registry. Source material is this
-   repo's own docs/thinking-pieces-tracker.md and its git log, not gbrain
-   or invented specifics. The table specimen below is a real excerpt of
-   that tracker (rows 1, 2, 5, 6, 9, 14, 16, 20, columns unchanged), not a
-   mockup of one. The FlowDiagram is the real per-piece pipeline the
-   tracker's "Process per piece" line describes: pull source, draft in
-   voice, build in parallel isolated worktrees, verify + compliance-grep,
-   merge into the one shared registry file. Stage numbers are honest —
-   this is the actual order work happened in, not decoration.
-
-   Two real mistakes are named without inventing detail beyond what the
-   tracker and commit history already record: a duplicate concurrent
-   build (two independent agent batches built the same four pieces at
-   once, caught only at integration — this repo's own git-worktree
-   history shows both lineages landing pieces 2-5 independently) and a
-   compliance miss on the gtd-mini draft (an LLM named by brand three
-   times, caught by the same grep step this piece describes, per that
-   piece's own merge commit). Neither mistake names a specific AI product
-   — the whole point of the second one is that this site can't. */
+/* How the Thinking pieces get built: the per-piece pipeline, a sample of the tracker, and two mistakes along the way. */
 
 const PIPELINE_NODES: FlowNode[] = [
   { id: 'source', label: 'Real source', x: 50, y: 110 },
