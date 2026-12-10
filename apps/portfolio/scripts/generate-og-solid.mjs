@@ -59,6 +59,7 @@ function getSolidCards() {
 
   // Thinking pieces - we'll add these from the registry
   const thinkingPieces = [
+    { id: 'prototyping', title: 'Prototype to a live URL on day one' },
     { id: 'night-field', title: 'What the night field broke' },
     { id: 'agents-org-design', title: 'Agents are an org design problem' },
     { id: 'trust-production', title: 'Trust is a runtime property' },

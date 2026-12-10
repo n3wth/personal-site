@@ -49,7 +49,8 @@
       "G23",
       "G24",
       "F01",
-      "egm-action-order"
+      "egm-action-order",
+      "prototyping"
     ]
   },
   "items": [
@@ -1312,6 +1313,41 @@
       ],
       "originalAsset": "Real before-and-after answer pair, matched pass-count chart, and original score screenshot.",
       "url": "https://n3wth.com/thinking/the-eval-score-went-up"
+    },
+    {
+      "id": "prototyping",
+      "site": "portfolio",
+      "title": "Prototype to a live URL on day one",
+      "slug": "prototyping",
+      "status": "pr_open",
+      "priority": "P2",
+      "keyword": "prototype to live url",
+      "searchMetrics": {
+        "volume": null,
+        "difficulty": null,
+        "intentCode": ""
+      },
+      "angle": "A practical day-one loop and stack for shipping a clickable prototype URL instead of a deck.",
+      "outline": [
+        "Why a live URL",
+        "Short build loop",
+        "Stack and get-started commands"
+      ],
+      "sources": [
+        "create-next-app-cli",
+        "vercel-cli-deploy",
+        "cloudflare-r2-create-buckets",
+        "n3wth-prototypes-live"
+      ],
+      "internalLinks": [
+        "Thinking",
+        "Agents"
+      ],
+      "grounding": [
+        "Author prototypes stack and live gallery at prototypes.n3wth.com"
+      ],
+      "originalAsset": "Ordered get-started command list and stack table grounded in the live prototypes gallery.",
+      "url": "https://n3wth.com/thinking/prototyping"
     }
   ]
 }

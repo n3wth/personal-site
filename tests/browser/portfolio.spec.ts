@@ -409,7 +409,7 @@ test('Thinking loads more writing on scroll and restores its collection and filt
   await expect(page).toHaveURL(/\/thinking#notes$/)
   await expect(page.getByRole('status')).toHaveText(unfilteredResults)
   await page.getByRole('navigation', { name: 'Writing format' }).getByRole('link', { name: 'Articles', exact: true }).click()
-  await expect(page.getByRole('status')).toHaveText('21 results')
+  await expect(page.getByRole('status')).toHaveText('22 results')
   await page.getByRole('navigation', { name: 'Writing format' }).getByRole('link', { name: 'Notes', exact: true }).click()
   await expect(page).toHaveURL(/kind=notes#notes$/)
   await expect(page.locator('.writing-results > li')).toHaveCount(24)

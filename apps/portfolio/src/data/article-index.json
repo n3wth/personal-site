@@ -1,5 +1,12 @@
 [
   {
+    "id": "prototyping",
+    "title": "Prototype to a live URL on day one",
+    "dek": "A working link beats a deck. Here is the stack I use, the loop I run, and the commands that take a blank machine to a public preview.",
+    "date": "2026-12-10",
+    "group": "system"
+  },
+  {
     "id": "night-field",
     "title": "What the night field broke",
     "dek": "The homepage is a real 3D scene built by an agent team. Here is everything that went black, spun around the wrong point, or skated across the ground before it worked.",
