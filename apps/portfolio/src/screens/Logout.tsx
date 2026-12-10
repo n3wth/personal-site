@@ -7,7 +7,7 @@ import { UtilityPage } from '../components/UtilityPage'
 function Logout() {
 
   return (
-    <UtilityPage label="Signed out" title="You’re signed out" description="Your session has ended. Close this tab, or head back in." actions={<>
+    <UtilityPage label="Signed out" title="You’re signed out" description="Your session has ended. You can close this tab or go home." actions={<>
       <Button label="Go home" variant="primary" href="/" />
       <Button label="Get support" variant="ghost" href="/support" />
     </>} />

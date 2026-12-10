@@ -9,7 +9,7 @@ export default function HomeActions() {
         <a href={sections.work.href}>See my work</a>
       </GlassButton>
       <GlassButton asChild size="lg" material="tinted" pull={false} icon={<ArrowRight aria-hidden="true" />}>
-        <a href={sections.projects.href}>Explore projects</a>
+        <a href={sections.projects.href}>See projects</a>
       </GlassButton>
     </div>
   )
