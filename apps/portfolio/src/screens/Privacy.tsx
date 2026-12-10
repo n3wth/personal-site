@@ -4,7 +4,7 @@ import { PageHeader, SiteSection, SiteDocSection, SiteText } from '@n3wth/ui/sit
 function Privacy() {
 
   return (
-    <section aria-label="Privacy Policy">
+    <section aria-label="Privacy Policy" className="policy-prose">
       <PageHeader
         align="center"
         className="site-content-gutter mx-auto max-w-3xl"
@@ -45,7 +45,7 @@ function Privacy() {
         <SiteDocSection title="They Won't Shut Up Hotline">
           <SiteText>
             When you call the They Won&apos;t Shut Up hotline at{' '}
-            <strong style={{ color: 'var(--ink)' }}>+1 (855) 580-0508</strong>, your phone number
+            <strong className="whitespace-nowrap" style={{ color: 'var(--ink)' }}>+1 (855) 580-0508</strong>, your phone number
             may be collected for the purpose of delivering follow-up SMS messages. Your phone number
             is not sold or shared with third parties or affiliates for their marketing, and is not
             used for cross-context behavioral advertising. Twilio acts as our SMS processor to send
@@ -58,12 +58,12 @@ function Privacy() {
         <SiteDocSection title="Elsa and Billy assistant SMS">
           <SiteText>
             When you opt in to Elsa by texting START to{' '}
-            <strong style={{ color: 'var(--ink)' }}>+1 (463) 258-8004</strong>, or to Billy at{' '}
-            <strong style={{ color: 'var(--ink)' }}>+1 (415) 718-0992</strong>, your phone number
+            <strong className="whitespace-nowrap" style={{ color: 'var(--ink)' }}>+1 (463) 258-8004</strong>, or to Billy at{' '}
+            <strong className="whitespace-nowrap" style={{ color: 'var(--ink)' }}>+1 (415) 718-0992</strong>, your phone number
             and related SMS content/metadata may be collected to send and receive assistant-related
             SMS (conversations, verification codes, transactional notices). Your phone number is not
             sold or shared with third parties or affiliates for their marketing, and is not used for
-            cross-context behavioral advertising. Messaging service providers process SMS for +1 463 258-8004 and +1 415 718-0992 on our behalf. Reply STOP to
+            cross-context behavioral advertising. Messaging service providers process SMS for <span className="whitespace-nowrap">+1 463 258-8004</span> and <span className="whitespace-nowrap">+1 415 718-0992</span> on our behalf. Reply STOP to
             opt out. See{' '}
             <a href="/elsa" className="link-underline">https://n3wth.com/elsa</a>{' '}
             and{' '}
@@ -107,12 +107,12 @@ function Privacy() {
             .
           </SiteText>
           <SiteText>
-            Messaging service providers process SMS for the Elsa assistant line at +1 463 258-8004
-            and the Billy assistant line at +1 415 718-0992 as service providers / processors on
+            Messaging service providers process SMS for the Elsa assistant line at <span className="whitespace-nowrap">+1 463 258-8004</span>
+            and the Billy assistant line at <span className="whitespace-nowrap">+1 415 718-0992</span> as service providers / processors on
             our behalf.
           </SiteText>
           <SiteText>
-            Twilio processes SMS for the They Won&apos;t Shut Up hotline (+1 855 580-0508) as a
+            Twilio processes SMS for the They Won&apos;t Shut Up hotline (<span className="whitespace-nowrap">+1 855 580-0508</span>) as a
             service provider / processor on our behalf. Twilio may retain data under its own
             policies. See{' '}
             <a
@@ -136,8 +136,8 @@ function Privacy() {
 
         <SiteDocSection title="SMS data retention">
           <SiteText>
-            Phone numbers and SMS conversation content or metadata related to Elsa (+1 463 258-8004),
-            Billy (+1 415 718-0992), and the They Won&apos;t Shut Up hotline (+1 855 580-0508) are retained for up to 24
+            Phone numbers and SMS conversation content or metadata related to Elsa (<span className="whitespace-nowrap">+1 463 258-8004</span>),
+            Billy (<span className="whitespace-nowrap">+1 415 718-0992</span>), and the They Won&apos;t Shut Up hotline (<span className="whitespace-nowrap">+1 855 580-0508</span>) are retained for up to 24
             months, unless a longer period is needed for security, disputes, or legal obligations.
             On a verified STOP or deletion request, we delete or anonymize that data sooner when
             feasible. Messaging providers may retain copies under their own processor policies.

@@ -4,7 +4,7 @@ import { PageHeader, SiteSection, SiteDocSection, SiteDocList, SiteText } from '
 function Terms() {
 
   return (
-    <section aria-label="Terms of Service">
+    <section aria-label="Terms of Service" className="policy-prose">
       <PageHeader
         align="center"
         className="site-content-gutter mx-auto max-w-3xl"
@@ -16,7 +16,7 @@ function Terms() {
         <SiteDocSection title="1. Acceptance">
           <SiteText>
             By using n3wth.com or calling the They Won&apos;t Shut Up hotline at{' '}
-            <strong style={{ color: 'var(--ink)' }}>+1 (855) 580-0508</strong>, you agree to these
+            <strong className="whitespace-nowrap" style={{ color: 'var(--ink)' }}>+1 (855) 580-0508</strong>, you agree to these
             terms. If you do not agree, do not use the service.
           </SiteText>
         </SiteDocSection>
@@ -52,10 +52,10 @@ function Terms() {
         <SiteDocSection title="Elsa and Billy assistant SMS">
           <SiteText>
             By texting START to Elsa at{' '}
-            <strong style={{ color: 'var(--ink)' }}>+1 (463) 258-8004</strong> after reading the
+            <strong className="whitespace-nowrap" style={{ color: 'var(--ink)' }}>+1 (463) 258-8004</strong> after reading the
             disclosures on{' '}
             <a href="/elsa" className="link-underline">https://n3wth.com/elsa</a>,
-            or to Billy at <strong style={{ color: 'var(--ink)' }}>+1 (415) 718-0992</strong> after
+            or to Billy at <strong className="whitespace-nowrap" style={{ color: 'var(--ink)' }}>+1 (415) 718-0992</strong> after
             reading the disclosures on{' '}
             <a href="/billy" className="link-underline">https://n3wth.com/billy</a>,
             you agree to the messaging terms on that page.
