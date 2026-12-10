@@ -45,17 +45,20 @@ function Code({ children, soft = false }: { children: string; soft?: boolean }) 
     return <code className="piece-code">{children}</code>
   }
 
-  const parts = children.split(/([./\-@<>])/g)
+  // Soft paths may break only after `/`, never inside a hyphenated segment.
+  const parts = children.split(/(\/)/g)
   return (
     <code className="piece-code piece-code--path">
       {parts.map((part, index) =>
-        part === '' ? null : /^[./\-@<>]$/.test(part) ? (
-          <Fragment key={`${part}-${index}`}>
-            {part}
+        part === '' ? null : part === '/' ? (
+          <Fragment key={`slash-${index}`}>
+            /
             <wbr />
           </Fragment>
         ) : (
-          <Fragment key={`${part}-${index}`}>{part}</Fragment>
+          <span key={`seg-${index}`} className="piece-code-segment">
+            {part}
+          </span>
         ),
       )}
     </code>
@@ -225,7 +228,6 @@ function StepCommands({
     commands?: string[]
     after: string
     note?: ReactNode
-    shell?: boolean
   }>
 }) {
   return (
@@ -246,13 +248,9 @@ function StepCommands({
               </p>
             )}
             <div className="piece-step-commands">
-              {commands.map((command) =>
-                step.shell === false ? (
-                  <CodeBlock key={command} code={command} language="text" size="sm" isWrapped showCopyButton />
-                ) : (
-                  <CommandBox key={command} command={command} isWrapped />
-                ),
-              )}
+              {commands.map((command) => (
+                <CommandBox key={command} command={command} isWrapped />
+              ))}
             </div>
             <p className="text-sm leading-relaxed" style={{ color: 'var(--piece-muted, var(--ink-dim))' }}>
               You should see: {step.after}
@@ -428,7 +426,6 @@ export default function Prototyping() {
               after:
                 'the CNAME saved in Cloudflare as DNS only (grey cloud). Then add that hostname under Vercel project Domains.',
               note: 'Paste these values into Cloudflare DNS. This is a DNS record. Do not run it in a shell. Replace the name for your subdomain. Apex domains use an A record instead. Keep DNS only so Vercel can issue certificates cleanly.',
-              shell: false,
             },
             {
               title: 'Optional: create an R2 bucket for assets',

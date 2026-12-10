@@ -1,7 +1,7 @@
 {
   "id": "prototyping",
   "contentPath": "apps/portfolio/src/components/thinking/pieces/Prototyping.tsx",
-  "contentSha256": "0836b1dab7879a1b045c6263a280c505a11370822cc4626c49aca97634c91997",
+  "contentSha256": "98ac408684bd47515206b6d9cd93d0f39e87d57eb0355061e3ebb7da6028ea14",
   "reviewedAt": "2026-12-10",
   "reviewer": "Codex editorial pass against official Next.js, Vercel, and Cloudflare docs plus the live prototypes gallery",
   "decision": "pass",

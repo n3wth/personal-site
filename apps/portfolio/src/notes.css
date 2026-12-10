@@ -232,18 +232,66 @@ html[data-theme='light'] .thinking-reading-page :is(h2, th, time) {
 .thinking-prototyping .n3wth-code-block {
   width: 100%;
   max-width: 100%;
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--color-border, rgba(255, 255, 255, 0.12));
+  border-radius: var(--radius-element, 12px);
+  background: var(--color-syntax-background, #0b0c0e);
 }
-.thinking-prototyping .n3wth-code-block :is(pre, code) {
+.thinking-prototyping .n3wth-code-block > button {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 1;
+  margin: 0;
+  padding: 0.25rem 0.5rem;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--color-text-secondary, #9aa0a8);
+  font: inherit;
+  font-size: 0.75rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.thinking-prototyping .n3wth-code-block pre {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0 !important;
+  overflow: visible;
+  background: transparent;
+}
+.thinking-prototyping .n3wth-code-block code {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  /* Even inner padding (~14–16px). Right side leaves room for the copy control. */
+  padding: 14px 16px !important;
   white-space: pre-wrap !important;
-  overflow-wrap: break-word;
+  overflow-wrap: normal;
   word-break: normal;
   tab-size: 2;
-  /* Hanging indent so wrapped shell lines stay under the command body. */
-  padding-inline-start: 1.25em !important;
+  color: var(--color-syntax-plain, #f2f3f5);
+  background: transparent;
+}
+.thinking-prototyping .n3wth-code-block:has(> button) code {
+  padding-inline-end: 48px !important;
+}
+/* Shell commands: hang continuation lines without cancelling the 16px left pad. */
+.thinking-prototyping .n3wth-shell-command code {
+  padding-inline-start: calc(16px + 1.25em) !important;
   text-indent: -1.25em;
 }
-.thinking-prototyping .n3wth-code-block:has(> button) :is(pre, code) {
-  padding-inline-end: 3rem !important;
+.thinking-prototyping .n3wth-shell-token {
+  display: inline;
+  white-space: nowrap;
 }
 .thinking-prototyping .piece-code {
   display: inline;
@@ -252,7 +300,11 @@ html[data-theme='light'] .thinking-reading-page :is(h2, th, time) {
 }
 .thinking-prototyping .piece-code--path {
   white-space: normal;
-  overflow-wrap: anywhere;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+.thinking-prototyping .piece-code-segment {
+  white-space: nowrap;
 }
 .thinking-prototyping .piece-steps {
   display: flex;
