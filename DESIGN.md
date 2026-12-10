@@ -73,7 +73,7 @@ Change the lowest appropriate shared layer. Do not copy shared components, CSS o
 
 ## Interaction
 
-Active primary navigation uses the shared bright label and a single text-width underline. Keep the indicator neutral and static, without a colored dot or traveling marker.
+Active primary navigation uses the shared bright label and a single text-width underline. Keep the indicator neutral and static, without a colored dot or traveling marker. Links underline in their own text colour on hover and focus; the harmony colours are for artwork only.
 
 The portfolio keeps desktop destinations centered in a fixed glass capsule. The name and search sit at the top of the page along the left and right gutters. A filled glass pill marks the current page. The selected search result uses an inset highlight. Keyboard navigation keeps its focus outline. Search opens in a compact panel and expands when an answer needs a second column.
 

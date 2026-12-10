@@ -97,7 +97,6 @@ if (path.startsWith('thinking/') || path.startsWith('digest/')) schemas.push(bui
         var harmony = function (role, space) { return 'color-mix(in ' + space + ', var(--harmony-' + role + '-' + names[first] + ') ' + share + ', var(--harmony-' + role + '-' + names[(first + 1) % 4] + '))' }
         var rootStyle = document.documentElement.style
         rootStyle.setProperty('--journey-ink', harmony('ink', 'oklch shorter hue'))
-        rootStyle.setProperty('--journey-accent', harmony('accent', 'oklch shorter hue'))
       } catch (error) { /* the default accents remain */ }
     </script>
   </head>
