@@ -525,8 +525,10 @@ body {
 @media (pointer: coarse) {
   /* min-height is ignored on display:inline — inline-flex makes the
      44px floor real for text links (footer, contact) too */
-  a, button { min-height: 44px; }
-  .link-underline {
+  /* Links inside running prose are exempt (WCAG 2.5.8) and keep normal inline
+     layout. A link that wraps its own paragraphs stays a block. */
+  a:where(:not(p a, .thinking-note-prose li a)), button { min-height: 44px; }
+  .link-underline:where(:not(p a, .thinking-note-prose li a, :has(> p))) {
     display: inline-flex;
     align-items: center;
   }
