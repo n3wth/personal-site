@@ -236,11 +236,11 @@ html[data-theme='light'] .thinking-prototyping {
   --piece-faint: #86868b;
   --piece-rule: rgba(8, 9, 11, 0.12);
 }
-.thinking-prototyping :is(h1, h3, .piece-ink, a, a.link-underline) {
+.thinking-prototyping :is(h1, h3, .piece-ink, .piece-step-num, a, a.link-underline) {
   color: var(--piece-ink) !important;
   opacity: 1 !important;
 }
-.thinking-prototyping :is(h2, .piece-muted, .piece-step-num) {
+.thinking-prototyping :is(h2, .piece-muted) {
   color: var(--piece-muted) !important;
   opacity: 1 !important;
 }
