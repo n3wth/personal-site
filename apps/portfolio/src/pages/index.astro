@@ -14,7 +14,7 @@ const essay = articles.find(item => item.id === 'field-guide')!
 <Layout {...meta}>
   <Content><HomeActions client:load /></Content>
   <section class="home-selection site-content-gutter" aria-labelledby="home-selection-title">
-    <SiteHeading id="home-selection-title" level={2}>Selected work and writing</SiteHeading>
+    <SiteHeading id="home-selection-title" level={2} className="portfolio-section-label">Selected work and writing</SiteHeading>
     <div class="home-selection-grid">
       <article class="home-installation">
         <img
@@ -30,17 +30,19 @@ const essay = articles.find(item => item.id === 'field-guide')!
         <div>
           <SiteHeading level={3} variant="section"><a href={`${sections.art.href}#${installation.id}`}>{installation.title}</a></SiteHeading>
           <SiteText>Lighting and Circle of Light ring.</SiteText>
-          <SiteText variant="supporting" className="home-installation-location">{installation.location} · {installation.year}</SiteText>
+          <SiteText variant="supporting" className="home-installation-location">Installation · {installation.location} · {installation.year}</SiteText>
         </div>
       </article>
       <div class="home-selection-stories">
         <article>
           <SiteHeading level={3} variant="item"><a href={project.url}>{project.name}</a></SiteHeading>
           <SiteText>{project.description}</SiteText>
+          <SiteText variant="supporting" className="home-selection-kind">Project</SiteText>
         </article>
         <article>
           <SiteHeading level={3} variant="item"><a href={`${sections.thinking.href}/${essay.id}`}>{essay.title}</a></SiteHeading>
           <SiteText>A field guide to telling a story through place and motion on the web.</SiteText>
+          <SiteText variant="supporting" className="home-selection-kind">Article · {new Date(essay.date).toLocaleDateString('en', { dateStyle: 'long', timeZone: 'UTC' })}</SiteText>
         </article>
       </div>
     </div>
@@ -57,9 +59,10 @@ const essay = articles.find(item => item.id === 'field-guide')!
     display: inline-flex;
     align-items: center;
     min-block-size: 44px;
-    text-decoration: underline;
-    text-underline-offset: .25em;
+    text-decoration: none;
   }
+  .home-selection a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+  .home-selection :global(.home-selection-kind) { margin-block-start: var(--spacing-2); }
   .home-selection a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
   .home-selection-stories { display: grid; gap: var(--spacing-4); margin-block-start: var(--spacing-6); }
   .home-selection-stories article { padding-block-start: var(--spacing-4); border-block-start: 1px solid var(--rail); }
