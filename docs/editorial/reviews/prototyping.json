@@ -1,7 +1,7 @@
 {
   "id": "prototyping",
   "contentPath": "apps/portfolio/src/components/thinking/pieces/Prototyping.tsx",
-  "contentSha256": "4014112c38a6509c8f494ae2ede6ec36379444181fb3339555cd20e4a221571a",
+  "contentSha256": "0836b1dab7879a1b045c6263a280c505a11370822cc4626c49aca97634c91997",
   "reviewedAt": "2026-12-10",
   "reviewer": "Codex editorial pass against official Next.js, Vercel, and Cloudflare docs plus the live prototypes gallery",
   "decision": "pass",
@@ -19,7 +19,7 @@
   "reviewNotes": "How-to essay grounded in Oliver's live prototypes gallery and vendor CLI docs. Private github.com/n3wth/prototypes is named in prose without an outbound URL because unauthenticated link checks return 404. Pinned package versions are author recommendations from the private checkout, not third-party citations. No secrets, customer data, or invented CLI behavior.",
   "claims": [
     {
-      "text": "--yes skips prompts and uses recommended defaults",
+      "text": "skips prompts and uses recommended defaults",
       "kind": "sourced",
       "sourceId": "create-next-app-cli",
       "sourcePassage": "--yes | Use previous preferences or defaults for all options",
@@ -51,12 +51,12 @@
       "verdict": "supported"
     },
     {
-      "text": "My prototypes repo pins next@16.5.0 and react@19.3.1.",
+      "text": "next@16.5.0",
       "kind": "recommendation",
-      "rationale": "Pinned versions come from the author's private prototypes package.json checkout for this pass. Readers should re-check their own lockfile; the essay is not a public registry citation."
+      "rationale": "Pinned Next and React versions (next@16.5.0, react@19.3.1) come from the author's private prototypes package.json checkout for this pass. Readers should re-check their own lockfile; the essay is not a public registry citation."
     },
     {
-      "text": "Draft means “look, don’t ship.”",
+      "text": "Draft means look, do not ship.",
       "kind": "recommendation",
       "rationale": "Process preference for agent-opened pull requests. Not a GitHub product guarantee."
     }

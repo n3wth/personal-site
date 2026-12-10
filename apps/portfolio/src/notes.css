@@ -210,8 +210,84 @@ html[data-theme='light'] .thinking-reading-page {
 html[data-theme='light'] .thinking-reading-page :is(h1, h2, h3, p, li, td, th, time, a) {
   color: var(--piece-ink);
 }
-html[data-theme='light'] .thinking-reading-page :is(h2, th, time),
-html[data-theme='light'] .thinking-reading-page p.n3wth-site-description,
-html[data-theme='light'] .thinking-reading-page [style*='piece-muted'] {
+html[data-theme='light'] .thinking-reading-page :is(h2, th, time) {
   color: var(--piece-muted);
+}
+
+/*
+  Prototyping article code system: one mono size and line-height for blocks
+  and inline code, soft wrap for long commands, reserved copy-button room.
+*/
+.thinking-prototyping {
+  --piece-code-size: 0.875rem;
+  --piece-code-leading: 1.55;
+  --piece-step-gap: 2.5rem;
+  --piece-stack: 0.75rem;
+}
+.thinking-prototyping :is(.n3wth-code-block, .n3wth-code-block pre, .n3wth-code-block code, .piece-code) {
+  font-family: var(--font-family-code), var(--font-mono), ui-monospace, monospace !important;
+  font-size: var(--piece-code-size) !important;
+  line-height: var(--piece-code-leading) !important;
+}
+.thinking-prototyping .n3wth-code-block {
+  width: 100%;
+  max-width: 100%;
+}
+.thinking-prototyping .n3wth-code-block :is(pre, code) {
+  white-space: pre-wrap !important;
+  overflow-wrap: break-word;
+  word-break: normal;
+  tab-size: 2;
+  /* Hanging indent so wrapped shell lines stay under the command body. */
+  padding-inline-start: 1.25em !important;
+  text-indent: -1.25em;
+}
+.thinking-prototyping .n3wth-code-block:has(> button) :is(pre, code) {
+  padding-inline-end: 3rem !important;
+}
+.thinking-prototyping .piece-code {
+  display: inline;
+  white-space: nowrap;
+  font-weight: 400;
+}
+.thinking-prototyping .piece-code--path {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.thinking-prototyping .piece-steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--piece-step-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.thinking-prototyping .piece-step {
+  display: flex;
+  flex-direction: column;
+  gap: var(--piece-stack);
+  min-width: 0;
+  max-width: 48rem;
+}
+.thinking-prototyping .piece-step-commands {
+  display: flex;
+  flex-direction: column;
+  gap: var(--piece-stack);
+  min-width: 0;
+}
+.thinking-prototyping .piece-stack-table {
+  width: 100%;
+  min-width: 36rem;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+.thinking-prototyping .piece-stack-table :is(th, td) {
+  padding: 0.875rem 1rem 0.875rem 0;
+  vertical-align: top;
+}
+.thinking-prototyping .piece-stack-table th:last-child,
+.thinking-prototyping .piece-stack-table td:last-child {
+  padding-inline-end: 0;
 }
