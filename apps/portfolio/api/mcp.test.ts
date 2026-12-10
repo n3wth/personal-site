@@ -70,6 +70,12 @@ describe('mcp endpoint', () => {
     const essay = await (await rpc('tools/call', { name: 'get_page', arguments: { path: '/thinking/night-field' } })).json()
     expect(essay.result.structuredContent.kind).toBe('essay')
     expect(essay.result.structuredContent.markdown).toContain('The first thing the night field did was go black')
+    const pdf = await (await rpc('tools/call', { name: 'get_page', arguments: { path: '/thinking/pdf-charspace' } })).json()
+    const pdfText = pdf.result.structuredContent.markdown
+    expect(pdfText).toContain('right-align call, `drawRightString`')
+    expect(pdfText).toContain('`ET`')
+    expect(pdfText).toContain('`stringWidth`')
+    expect(pdfText).toContain('t.setCharSpace(0)')
     const external = await (await rpc('tools/call', { name: 'get_page', arguments: { path: 'https://example.com/work' } })).json()
     expect(external.error.code).toBe(-32602)
     const offsite = await (await rpc('tools/call', { name: 'get_page', arguments: { path: '/projects/elephant-goldfish' } })).json()

@@ -43,29 +43,53 @@ function cleanMdx(markdown) {
     .trim()
 }
 
-function isProse(text) {
-  const value = text.replace(/\s+/g, ' ').trim()
-  if (value.length < 40) return ''
-  const words = value.split(' ').filter(Boolean)
-  if (words.length < 6) return ''
-  if (!/[A-Za-z]{3}/.test(value)) return ''
-  if (/^(?:import |export |https?:|\/[\w./-]+|var\(--)/.test(value)) return ''
-  return value
+function jsxInline(fragment) {
+  return fragment
+    .replace(/\{['"`]\s*['"`]\}/g, ' ')
+    .replace(/<br\s*\/?>/g, '\n')
+    .replace(/<code\b[^>]*>([\s\S]*?)<\/code>/g, (_, code) => `\`${code.trim()}\``)
+    .replace(/<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g, (_, href, label) => `[${label.replace(/<[^>]+>/g, '').trim()}](${href})`)
+    .replace(/<[^>]+>/g, '')
+    .replace(/&rsquo;|&#8217;|&apos;|&#39;/g, "'")
+    .replace(/&ldquo;|&rdquo;|&quot;/g, '"')
+    .replace(/&mdash;/g, '—')
+    .replace(/&ndash;/g, '–')
+    .replace(/&amp;/g, '&')
+    .replace(/[ \t]*\n[ \t]*/g, '\n')
+    .replace(/[ \t]{2,}/g, ' ')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim()
 }
 
-/** Section copy from a Thinking piece. Interactive specimens stay out. */
+/** Section copy from a Thinking piece. Inline code stays inside the paragraph. */
 function extractProse(source) {
-  const code = source.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:])\/\/.*$/gm, '$1')
+  const start = source.search(/export default function/)
+  const body = start >= 0 ? source.slice(start) : source
   const chunks = []
-  for (const match of code.matchAll(/>([^<>{}]+)</g)) {
-    const text = isProse(match[1])
+  const taken = []
+  const covers = index => taken.some(([from, to]) => index >= from && index < to)
+  for (const match of body.matchAll(/prose=\{\s*<>([\s\S]*?)<\/>/g)) {
+    const text = jsxInline(match[1])
+    if (text) chunks.push(text)
+    taken.push([match.index, match.index + match[0].length])
+  }
+  for (const match of body.matchAll(/<Blockquote\b[^>]*>([\s\S]*?)<\/Blockquote>/g)) {
+    if (covers(match.index)) continue
+    const text = jsxInline(match[1])
     if (text) chunks.push(text)
   }
-  for (const match of code.matchAll(/\b(?:caption|title|description|beforeLabel|afterLabel)\s*=\s*"([^"]+)"/g)) {
-    const text = isProse(match[1])
-    if (text) chunks.push(text)
+  for (const match of body.matchAll(/<p\b([^>]*)>([\s\S]*?)<\/p>/g)) {
+    if (covers(match.index)) continue
+    if (/uppercase|font-mono|aria-hidden/.test(match[1])) continue
+    const text = jsxInline(match[2])
+    if (text.length >= 40) chunks.push(text)
   }
-  return [...new Set(chunks)].join('\n\n')
+  for (const match of body.matchAll(/\b(?:caption|title|description)\s*=\s*"([^"]+)"/g)) {
+    if (covers(match.index)) continue
+    const text = jsxInline(match[1])
+    if (text.length >= 40) chunks.push(text)
+  }
+  return chunks.join('\n\n')
 }
 
 function essayFiles(registry) {
@@ -76,9 +100,10 @@ function essayFiles(registry) {
   }
   const bodies = registry.slice(registry.indexOf('const bodies'))
   const files = {}
-  for (const match of bodies.matchAll(/'([^']+)':\s*(\w+)/g)) {
-    const file = imports.get(match[2])
-    if (file) files[match[1]] = file.endsWith('.tsx') ? file : `${file}.tsx`
+  for (const match of bodies.matchAll(/(?:'([^']+)'|(\w+))\s*:\s*(\w+)/g)) {
+    const file = imports.get(match[3])
+    const id = match[1] || match[2]
+    if (file && id) files[id] = file.endsWith('.tsx') ? file : `${file}.tsx`
   }
   return files
 }
