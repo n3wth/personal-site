@@ -1,6 +1,7 @@
 import { afterEach, expect, it, vi } from 'vitest'
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { NotesIndex } from '../NotesIndex'
+import { relativeDate } from '../../../lib/relativeDate'
 import notes from '../../../data/writing-index.json'
 import { registeredPieces } from '../registry'
 import { renderToString } from 'react-dom/server'
@@ -82,4 +83,15 @@ it('appends writing and preserves format and sort in the accessible fallback', (
   expect(within(results).getAllByRole('listitem')).toHaveLength(48)
   expect(within(results).getAllByRole('link')[0]).toHaveTextContent(firstTitle!)
   expect(screen.getByRole('link', { name: 'Load more' })).toHaveAttribute('href', '/thinking?kind=notes&sort=title&page=3')
+})
+
+it('scales relative dates from days to months to years', () => {
+  expect(relativeDate(0)).toBe('today')
+  expect(relativeDate(-1)).toBe('yesterday')
+  expect(relativeDate(-29)).toBe('29 days ago')
+  expect(relativeDate(-30)).toBe('1 month ago')
+  expect(relativeDate(-141)).toBe('4 months ago')
+  expect(relativeDate(-364)).toBe('11 months ago')
+  expect(relativeDate(-365)).toBe('1 year ago')
+  expect(relativeDate(-900)).toBe('2 years ago')
 })
