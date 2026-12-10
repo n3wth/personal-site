@@ -1,3 +1,4 @@
+import { handleMcp } from './mcp'
 import { answerFromSite, type SiteAnswerEnv } from './site-answers'
 import { handleShipReview, type ShipReviewEnv } from './ship-review'
 import { shipReviewApi } from '../src/lib/shipReview'
@@ -198,6 +199,7 @@ export async function handlePortfolioApi(request: Request, env: SubscribeEnv & S
   const path = new URL(request.url).pathname.replace(/\/$/, '')
   if (path === '/api/agent' || path === '/api/github-stats') return json({ error: 'This endpoint has been retired' }, 410)
   if (path === shipReviewApi) return handleShipReview(request, env)
+  if (path === '/mcp') return handleMcp(request)
   if (path === '/api/search') return search(request, fetchImpl, env)
   if (path === '/api/subscribe') return handleSubscribe(request, env, fetchImpl, subscribeOptions)
   if (path === '/api/unsubscribe') return handleUnsubscribeRequest(request, env, fetchImpl)
