@@ -89,7 +89,6 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     inline-size: 12rem;
-    margin-block-start: var(--spacing-1);
     padding: var(--spacing-2);
     border-radius: 22px;
   }
