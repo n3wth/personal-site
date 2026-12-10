@@ -76,6 +76,7 @@ describe('mcp endpoint', () => {
     expect(pdfText).toContain('`ET`')
     expect(pdfText).toContain('`stringWidth`')
     expect(pdfText).toContain('t.setCharSpace(0)')
+    expect(pdfText.indexOf('A document generator built on reportlab')).toBeLessThan(pdfText.indexOf('The math was never wrong'))
     const external = await (await rpc('tools/call', { name: 'get_page', arguments: { path: 'https://example.com/work' } })).json()
     expect(external.error.code).toBe(-32602)
     const offsite = await (await rpc('tools/call', { name: 'get_page', arguments: { path: '/projects/elephant-goldfish' } })).json()
