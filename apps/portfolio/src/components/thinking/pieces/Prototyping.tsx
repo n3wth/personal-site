@@ -192,7 +192,7 @@ function StackTable() {
     <div className="w-full max-w-4xl overflow-x-auto">
       <table className="piece-stack-table">
         <thead>
-          <tr style={{ color: 'var(--piece-muted, var(--ink-dim))' }}>
+          <tr style={{ color: 'var(--piece-muted)' }}>
             <th style={{ fontWeight: 600 }}>Tool</th>
             <th style={{ fontWeight: 600 }}>What it does</th>
             <th style={{ fontWeight: 600 }}>Why I pick it</th>
@@ -200,17 +200,17 @@ function StackTable() {
         </thead>
         <tbody>
           {STACK.map((row, index) => (
-            <tr key={index} style={{ borderTop: '1px solid var(--piece-rule, var(--rail))' }}>
+            <tr key={index} style={{ borderTop: '1px solid var(--piece-rule)' }}>
               <td>
-                <div style={{ color: 'var(--piece-ink, var(--ink))', fontWeight: 600 }}>{row.tool}</div>
+                <div style={{ color: 'var(--piece-ink)', fontWeight: 600 }}>{row.tool}</div>
                 {row.free && (
-                  <div className="mt-1 text-xs" style={{ color: 'var(--piece-muted, var(--ink-dim))' }}>
+                  <div className="mt-1 text-xs" style={{ color: 'var(--piece-muted)' }}>
                     {row.free}
                   </div>
                 )}
               </td>
-              <td style={{ color: 'var(--piece-muted, var(--ink-dim))' }}>{row.does}</td>
-              <td style={{ color: 'var(--piece-muted, var(--ink-dim))' }}>{row.why}</td>
+              <td style={{ color: 'var(--piece-muted)' }}>{row.does}</td>
+              <td style={{ color: 'var(--piece-muted)' }}>{row.why}</td>
             </tr>
           ))}
         </tbody>
@@ -236,14 +236,14 @@ function StepCommands({
         const commands = step.commands ?? (step.command ? [step.command] : [])
         return (
           <li key={step.title} className="piece-step">
-            <h3 className="font-sans text-base" style={{ color: 'var(--piece-ink, var(--ink))', fontWeight: 600 }}>
-              <span className="mr-2 tabular-nums" style={{ color: 'var(--piece-muted, var(--ink-dim))', fontWeight: 400 }}>
+            <h3 className="font-sans text-base" style={{ color: 'var(--piece-ink)', fontWeight: 600 }}>
+              <span className="piece-step-num mr-2 tabular-nums" style={{ fontWeight: 400 }}>
                 {String(index + 1).padStart(2, '0')}
               </span>
               {step.title}
             </h3>
             {step.note && (
-              <p className="max-w-[62ch] text-sm leading-relaxed" style={{ color: 'var(--piece-muted, var(--ink-dim))' }}>
+              <p className="max-w-[62ch] text-sm leading-relaxed" style={{ color: 'var(--piece-muted)' }}>
                 {step.note}
               </p>
             )}
@@ -252,7 +252,7 @@ function StepCommands({
                 <CommandBox key={command} command={command} isWrapped />
               ))}
             </div>
-            <p className="text-sm leading-relaxed" style={{ color: 'var(--piece-muted, var(--ink-dim))' }}>
+            <p className="text-sm leading-relaxed" style={{ color: 'var(--piece-muted)' }}>
               You should see: {step.after}
             </p>
           </li>
@@ -265,7 +265,7 @@ function StepCommands({
 export default function Prototyping() {
   return (
     <div className="thinking-prototyping">
-      <p className="max-w-[62ch] text-base leading-relaxed md:text-lg" style={{ color: 'var(--piece-muted, var(--ink-dim))' }}>
+      <p className="max-w-[62ch] text-base leading-relaxed md:text-lg" style={{ color: 'var(--piece-muted)' }}>
         A working link beats a doc. It beats a Figma file that nobody can click. On day one I want a
         public URL I can open on my phone and send to a friend.
       </p>
@@ -300,7 +300,7 @@ export default function Prototyping() {
         </div>
         <ol
           className="mt-6 max-w-[62ch] list-decimal space-y-2 pl-5 text-base leading-relaxed"
-          style={{ color: 'var(--piece-muted, var(--ink-dim))' }}
+          style={{ color: 'var(--piece-muted)' }}
         >
           <li>Write the idea in one sentence.</li>
           <li>Expand it into a brief: goal, real components, screenshots, draft PR.</li>
@@ -457,13 +457,13 @@ export default function Prototyping() {
       >
         <div className="grid max-w-4xl gap-6">
           <div>
-            <p className="mb-2 text-sm" style={{ color: 'var(--piece-muted, var(--ink-dim))' }}>
+            <p className="mb-2 text-sm" style={{ color: 'var(--piece-muted)' }}>
               <Code soft>app/prototypes/recipe-box/page.tsx</Code>
             </p>
             <CodeBlock code={PAGE_SKELETON} language="tsx" size="sm" isWrapped showCopyButton />
           </div>
           <div>
-            <p className="mb-2 text-sm" style={{ color: 'var(--piece-muted, var(--ink-dim))' }}>
+            <p className="mb-2 text-sm" style={{ color: 'var(--piece-muted)' }}>
               Prepend this object in <Code soft>lib/prototypes.ts</Code> (newest first)
             </p>
             <CodeBlock code={REGISTRY_ENTRY} language="ts" size="sm" isWrapped showCopyButton />
@@ -471,7 +471,7 @@ export default function Prototyping() {
         </div>
         <p
           className="mt-6 max-w-[62ch] text-base leading-relaxed"
-          style={{ color: 'var(--piece-muted, var(--ink-dim))' }}
+          style={{ color: 'var(--piece-muted)' }}
         >
           Put interactive UI in a sibling client component. Keep secrets out of both files. If you
           need an API key, call it from a route handler and read <Code>process.env</Code>.
@@ -489,7 +489,7 @@ export default function Prototyping() {
         }
       >
         <div className="max-w-3xl">
-          <p className="mb-2 text-sm" style={{ color: 'var(--piece-muted, var(--ink-dim))' }}>
+          <p className="mb-2 text-sm" style={{ color: 'var(--piece-muted)' }}>
             Example brief
           </p>
           <CodeBlock code={BRIEF_EXAMPLE} language="markdown" size="sm" isWrapped showCopyButton />
@@ -526,7 +526,7 @@ export default function Prototyping() {
 
       <p
         className="mt-10 max-w-[62ch] text-base leading-relaxed"
-        style={{ color: 'var(--piece-muted, var(--ink-dim))' }}
+        style={{ color: 'var(--piece-muted)' }}
       >
         Live gallery:{' '}
         <a className="link-underline" href="https://prototypes.n3wth.com">

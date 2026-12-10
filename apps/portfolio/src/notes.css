@@ -215,14 +215,38 @@ html[data-theme='light'] .thinking-reading-page :is(h2, th, time) {
 }
 
 /*
-  Prototyping article code system: one mono size and line-height for blocks
-  and inline code, soft wrap for long commands, reserved copy-button room.
+  Prototyping article: absolute piece ink (never light-dark/--ink).
+  Astryx islands force color-scheme: dark, so light-dark() tokens read as
+  light text even when the page background is light.
 */
 .thinking-prototyping {
+  --piece-ink: #f2f3f5;
+  --piece-muted: #9aa0a8;
+  --piece-faint: #78787d;
+  --piece-rule: rgba(255, 255, 255, 0.12);
   --piece-code-size: 0.875rem;
   --piece-code-leading: 1.55;
   --piece-step-gap: 2.5rem;
   --piece-stack: 0.75rem;
+  color: var(--piece-ink);
+}
+html[data-theme='light'] .thinking-prototyping {
+  --piece-ink: #1d1d1f;
+  --piece-muted: #636366;
+  --piece-faint: #86868b;
+  --piece-rule: rgba(8, 9, 11, 0.12);
+}
+.thinking-prototyping :is(h1, h3, .piece-ink, a, a.link-underline) {
+  color: var(--piece-ink) !important;
+  opacity: 1 !important;
+}
+.thinking-prototyping :is(h2, .piece-muted, .piece-step-num) {
+  color: var(--piece-muted) !important;
+  opacity: 1 !important;
+}
+.thinking-prototyping .piece-step > p {
+  color: var(--piece-muted) !important;
+  opacity: 1 !important;
 }
 .thinking-prototyping :is(.n3wth-code-block, .n3wth-code-block pre, .n3wth-code-block code, .piece-code) {
   font-family: var(--font-family-code), var(--font-mono), ui-monospace, monospace !important;
