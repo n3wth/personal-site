@@ -130,7 +130,7 @@ function streamSearch(upstream: Response, responseHeaders: Headers): Response {
             }
           }
         } catch {
-          // Ignore malformed upstream events, matching the Vercel handler.
+          // Ignore malformed upstream events.
         }
         currentEvent = ''
       }

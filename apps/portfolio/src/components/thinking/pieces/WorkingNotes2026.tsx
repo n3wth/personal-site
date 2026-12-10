@@ -3,30 +3,8 @@ import { Blockquote } from '@n3wth/ui/primitives'
 import { Beat } from '../kit/Beat'
 import { AssembleField } from '@n3wth/ui/visuals'
 
-/* "Working notes: 2026" — grounded in a personal annual-planning document
-   that spans career, money, home life, and the infrastructure underneath
-   all three (source: gbrain goals/2026-goals). Per the privacy constraint
-   on this source, every specific — company names, dollar figures, people's
-   names, product names — is abstracted to a generic category. What
-   survives, and what the piece argues, is the shape: the plan names a
-   recurring check for three of its four categories and not the fourth.
-   That gap is real and load-bearing, not invented filler.
-
-   Interaction: a constellation built on the shared AssembleField kit
-   primitive,
-   with one cluster per generic goal category. Each cluster carries a
-   partial ring — not a completion percentage (none exists in the source),
-   but the review cadence attached to that category: how often something
-   actually checks on it. Click a cluster to read its cadence. No stage
-   numbers: this is a standing personal system, not a sequential build.
-
-   Layout note: AssembleField's <svg> hardcodes preserveAspectRatio
-   "xMidYMid slice", so the overlay <svg> repeats that value explicitly —
-   two layers sharing one container must scale identically or the rings
-   drift off their dot clusters. A near-square 2x2 layout (not a wide
-   1x4 row) with generous margin from every viewBox edge keeps all four
-   rings on-screen under "slice" across the container's real aspect
-   range, roughly 1.25:1 on a narrow phone up to 2.67:1 at max-w-3xl. */
+/* Constellation of 2026 planning categories; each cluster shows how often that category gets a review.
+   The overlay <svg> repeats AssembleField's "xMidYMid slice" so the rings stay on their dot clusters. */
 
 interface Category {
   id: string

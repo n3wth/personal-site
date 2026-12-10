@@ -2,9 +2,6 @@ import { ecosystem } from '../../data/library'
 
 /**
  * The closing strip: current projects and what each is for.
- *
- * A rail above each column, nothing around them. Four bordered cards here
- * would undo everything the rest of the page argues for.
  */
 export function EcosystemStrip() {
   return (

@@ -4,8 +4,8 @@ import { GLTFLoader, type GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js'
 /* A model the scene can live without. drei's `useGLTF` suspends and
    rethrows on any load error, so one dropped GLB escapes its nested
    Suspense and trips SceneBoundary, which swaps the whole night field for
-   a still image. This mirrors optionalTexture for GLB models: load with a
-   couple of retries, then resolve to null instead of throwing. A caller
+   a still image. This loads with a
+   couple of retries, then resolves to null instead of throwing. A caller
    that gets null simply skips that model, so a transient fetch failure
    drops one prop instead of the entire scene. Genuine WebGL context loss
    still throws from the reconciler and falls to SceneBoundary as before. */
