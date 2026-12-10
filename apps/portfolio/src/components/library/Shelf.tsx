@@ -31,10 +31,10 @@ export function Shelf({
             >
               <a href={`#${id}`} className="link-underline">{title}</a>
             </h2>
-            {meta && <p className="mt-3 text-sm" style={{ color: 'var(--ink-dim)' }}>{meta}</p>}
+            {meta && <p className="text-sm" style={{ color: 'var(--ink-dim)' }}>{meta}</p>}
 
             <p
-              className="mt-5 max-w-[64ch] text-base leading-relaxed md:text-lg"
+              className="max-w-[64ch] text-base leading-relaxed md:text-lg"
               style={{ color: 'var(--ink-dim)' }}
             >
               {intro}

@@ -39,7 +39,7 @@ export function validateCatalog(videos) {
       !['480p', '540p', '720p', '1080p', '1440p', '2160p'].includes(comparison.minResolution))) {
       throw new Error('Invalid comparison settings for ' + slug)
     }
-    if (original && (typeof original.key !== 'string' || !/^videos\/(?:[\w .-]+\/)*[\w .-]+\.mp4$/.test(original.key) ||
+    if (original && (typeof original.key !== 'string' || !/^(?:videos\/(?:[\w .-]+\/)*)?[\w .-]+\.mp4$/.test(original.key) ||
       original.key.split('/').some(part => part === '.' || part === '..') ||
       typeof original.filename !== 'string' || !/^[\w .-]+\.mp4$/.test(original.filename) ||
       !positiveInt(original.width) || !positiveInt(original.height))) {
@@ -48,7 +48,7 @@ export function validateCatalog(videos) {
   }
 }
 
-export function replaceWatchRegion(source, videos, template) {
+export function replaceWatchRegion(source, videos, template, fonts = {}) {
   if (source.split(start).length !== 2 || source.split(end).length !== 2) {
     throw new Error('Shared Worker route boundaries changed')
   }
@@ -64,7 +64,7 @@ export function replaceWatchRegion(source, videos, template) {
 
   const block = beginManaged +
     '    const watchPageResponse = await (' + watchResponse.toString() + ')(request, ' +
-    JSON.stringify(videos) + ', ' + JSON.stringify(template) + ')\n' +
+    JSON.stringify(videos) + ', ' + JSON.stringify(template) + ', ' + JSON.stringify(fonts) + ')\n' +
     '    if (watchPageResponse) return watchPageResponse\n' +
     endManaged + '\n'
   return { source: source.slice(0, from) + block + source.slice(to), migrating }
@@ -78,6 +78,12 @@ async function main() {
   const [template, catalogText] = await Promise.all(['watch-page.html', 'videos.json'].map(file =>
     readFile(new URL(file, import.meta.url), 'utf8')))
   const videos = JSON.parse(catalogText)
+  const fonts = Object.fromEntries(await Promise.all(['Book', 'Medium'].map(async weight => {
+    const file = new URL('../../packages/ui/public/fonts/SuisseIntl-' + weight + '.woff2', import.meta.url)
+    const bytes = await readFile(file)
+    if (bytes.subarray(0, 4).toString() !== 'wOF2') throw new Error('Invalid portfolio font: ' + weight)
+    return ['/_watch/suisse-' + weight.toLowerCase() + '.woff2', bytes.toString('base64')]
+  })))
   validateCatalog(videos)
   for (const video of videos) {
     const page = await watchResponse(new Request(origin + '/' + video.slug), videos, template)
@@ -110,7 +116,7 @@ async function main() {
   }
 
   const current = await getModule()
-  const next = replaceWatchRegion(current.source, videos, template)
+  const next = replaceWatchRegion(current.source, videos, template, fonts)
   const agentsUrl = origin + '/agents-team-demo'
   const smoke = async (url, options) => fetch(url, { ...options, redirect: 'manual' })
   if (!(await smoke(agentsUrl)).ok) throw new Error('Agents smoke check failed before publish')
@@ -164,7 +170,11 @@ async function main() {
       const file = await smoke(origin + '/' + slug + '/download', { method: 'HEAD' })
       return file.ok && file.headers.get('Content-Disposition') === 'attachment; filename="' + original.filename + '"'
     }))
-    if (published.every(Boolean) && (await smoke(agentsUrl)).ok) {
+    const liveFonts = await Promise.all(Object.keys(fonts).map(async path => {
+      const response = await smoke(origin + path, { method: 'HEAD' })
+      return response.ok && response.headers.get('Content-Type') === 'font/woff2'
+    }))
+    if (published.every(Boolean) && liveFonts.every(Boolean) && (await smoke(agentsUrl)).ok) {
       console.log('Verified live watch pages, originals and the Agents route.')
       return
     }

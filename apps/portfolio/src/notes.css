@@ -192,3 +192,185 @@
 .thinking-note-prose .callout-title { font-weight: 600; }
 .thinking-note-prose .contains-task-list { list-style: none; padding-inline-start: 0; }
 .thinking-reading-page { max-width: 48rem; margin-inline: auto; }
+
+/* Piece ink follows html[data-theme] even inside dark Astryx islands (color-scheme: dark). */
+.thinking-reading-page {
+  --piece-ink: #f2f3f5;
+  --piece-muted: #9aa0a8;
+  --piece-faint: #78787d;
+  --piece-rule: rgba(255, 255, 255, 0.12);
+}
+html[data-theme='light'] .thinking-reading-page {
+  --piece-ink: #1d1d1f;
+  --piece-muted: #636366;
+  --piece-faint: #86868b;
+  --piece-rule: rgba(8, 9, 11, 0.12);
+}
+/* Page chrome (title/dek/meta) inherits the same ink when the document is light. */
+html[data-theme='light'] .thinking-reading-page :is(h1, h2, h3, p, li, td, th, time, a) {
+  color: var(--piece-ink);
+}
+html[data-theme='light'] .thinking-reading-page :is(h2, th, time) {
+  color: var(--piece-muted);
+}
+
+/*
+  Prototyping article: absolute piece ink (never light-dark/--ink).
+  Astryx islands force color-scheme: dark, so light-dark() tokens read as
+  light text even when the page background is light.
+*/
+.thinking-prototyping {
+  --piece-ink: #f2f3f5;
+  --piece-muted: #9aa0a8;
+  --piece-faint: #78787d;
+  --piece-rule: rgba(255, 255, 255, 0.12);
+  --piece-code-size: 0.875rem;
+  --piece-code-leading: 1.55;
+  --piece-step-gap: 2.5rem;
+  --piece-stack: 0.75rem;
+  color: var(--piece-ink);
+}
+html[data-theme='light'] .thinking-prototyping {
+  --piece-ink: #1d1d1f;
+  --piece-muted: #636366;
+  --piece-faint: #86868b;
+  --piece-rule: rgba(8, 9, 11, 0.12);
+}
+.thinking-prototyping :is(h1, h3, .piece-ink, .piece-step-num, a, a.link-underline) {
+  color: var(--piece-ink) !important;
+  opacity: 1 !important;
+}
+/* Beat muted step notes: keep links at full ink (p color must not win). */
+.thinking-prototyping .piece-step a,
+.thinking-prototyping .piece-step a.link-underline {
+  color: var(--piece-ink) !important;
+  opacity: 1 !important;
+}
+.thinking-prototyping :is(h2, .piece-muted) {
+  color: var(--piece-muted) !important;
+  opacity: 1 !important;
+}
+.thinking-prototyping .piece-step > p {
+  color: var(--piece-muted) !important;
+  opacity: 1 !important;
+}
+.thinking-prototyping :is(.n3wth-code-block, .n3wth-code-block pre, .n3wth-code-block code, .piece-code) {
+  font-family: var(--font-family-code), var(--font-mono), ui-monospace, monospace !important;
+  font-size: var(--piece-code-size) !important;
+  line-height: var(--piece-code-leading) !important;
+}
+.thinking-prototyping .n3wth-code-block {
+  width: 100%;
+  max-width: 100%;
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  margin: 0;
+  overflow: hidden;
+  /* Absolute terminal surface: Astryx light tokens must not wash code. */
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-element, 12px);
+  background: #0b0c0e;
+}
+.thinking-prototyping .n3wth-code-block > button {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 1;
+  margin: 0;
+  padding: 0.25rem 0.5rem;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #9aa0a8;
+  font: inherit;
+  font-size: 0.75rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.thinking-prototyping .n3wth-code-block pre {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0 !important;
+  overflow: visible;
+  background: transparent;
+}
+.thinking-prototyping .n3wth-code-block code {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  /* Even inner padding (~14–16px). Right side leaves room for the copy control. */
+  padding: 14px 16px !important;
+  white-space: pre-wrap !important;
+  overflow-wrap: normal;
+  word-break: normal;
+  tab-size: 2;
+  color: #f2f3f5;
+  background: transparent;
+}
+.thinking-prototyping .n3wth-code-block:has(> button) code {
+  padding-inline-end: 48px !important;
+}
+/* Shell commands: hang continuation lines without cancelling the 16px left pad. */
+.thinking-prototyping .n3wth-shell-command code {
+  padding-inline-start: calc(16px + 1.25em) !important;
+  text-indent: -1.25em;
+}
+.thinking-prototyping .n3wth-shell-token {
+  display: inline;
+  white-space: nowrap;
+}
+.thinking-prototyping .piece-code {
+  display: inline;
+  white-space: nowrap;
+  font-weight: 400;
+}
+.thinking-prototyping .piece-code--path {
+  white-space: normal;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+.thinking-prototyping .piece-code-segment {
+  white-space: nowrap;
+}
+.thinking-prototyping .piece-steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--piece-step-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.thinking-prototyping .piece-step {
+  display: flex;
+  flex-direction: column;
+  gap: var(--piece-stack);
+  min-width: 0;
+  max-width: 48rem;
+}
+.thinking-prototyping .piece-step-commands {
+  display: flex;
+  flex-direction: column;
+  gap: var(--piece-stack);
+  min-width: 0;
+}
+.thinking-prototyping .piece-stack-table {
+  width: 100%;
+  min-width: 36rem;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+.thinking-prototyping .piece-stack-table :is(th, td) {
+  padding: 0.875rem 1rem 0.875rem 0;
+  vertical-align: top;
+}
+.thinking-prototyping .piece-stack-table th:last-child,
+.thinking-prototyping .piece-stack-table td:last-child {
+  padding-inline-end: 0;
+}

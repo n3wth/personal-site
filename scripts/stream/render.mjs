@@ -1,20 +1,29 @@
 // The publisher embeds this self-contained function into the shared Worker.
-export async function watchResponse(request, videos, template) {
+export async function watchResponse(request, videos, template, fonts = {}, pathPrefix = '') {
   const url = new URL(request.url)
+  if (Object.hasOwn(fonts, url.pathname)) {
+    if (request.method !== 'GET' && request.method !== 'HEAD') {
+      return new Response(null, { status: 405, headers: { Allow: 'GET, HEAD' } })
+    }
+    const bytes = request.method === 'HEAD' ? null : Uint8Array.from(atob(fonts[url.pathname]), char => char.charCodeAt(0))
+    return new Response(bytes, {
+      headers: { 'Content-Type': 'font/woff2', 'Cache-Control': 'public, max-age=86400' },
+    })
+  }
   if (url.pathname === '/favicon.ico' || url.pathname === '/favicon.svg') {
     return Response.redirect('https://n3wth.com' + url.pathname, 302)
   }
 
   const video = videos.find(({ slug, aliases = [] }) =>
-    [slug, ...aliases].some(path => url.pathname === '/' + path || url.pathname === '/' + path + '/') ||
-    url.pathname === '/' + slug + '/download')
+    [slug, ...aliases].some(path => url.pathname === pathPrefix + '/' + path || url.pathname === pathPrefix + '/' + path + '/') ||
+    url.pathname === pathPrefix + '/' + slug + '/download')
   if (!video) return null
   if (request.method !== 'GET' && request.method !== 'HEAD') {
     return new Response(null, { status: 405, headers: { Allow: 'GET, HEAD' } })
   }
 
   const { original } = video
-  const downloadPath = '/' + video.slug + '/download'
+  const downloadPath = pathPrefix + '/' + video.slug + '/download'
   if (url.pathname === downloadPath) {
     if (!original) return new Response(null, { status: 404 })
     const headers = new Headers()
@@ -39,7 +48,8 @@ export async function watchResponse(request, videos, template) {
     TITLE: video.title,
     SOCIAL_TITLE: video.socialTitle ?? video.title,
     DESCRIPTION: video.description,
-    CANONICAL_URL: 'https://stream.n3wth.com/' + video.slug,
+    CANONICAL_URL: 'https://stream.n3wth.com' + pathPrefix + '/' + video.slug,
+    METADATA_LINK: video.metadataUrl,
     POSTER_URL: 'https://image.mux.com/' + playbackId + '/thumbnail.jpg?time=' + (video.posterTime ?? 0) + '&width=1200',
     IMAGE_ALT: video.imageAlt ?? video.title,
     PLAYBACK_ID: playbackId,
@@ -60,6 +70,8 @@ export async function watchResponse(request, videos, template) {
     .replace(/\{\{([A-Z_]+)\}\}/g, (_, key) => {
       if (!Object.hasOwn(values, key)) throw new Error('Unknown watch template field: ' + key)
       if (key === 'COMPARISON_RESOLUTION_ATTRIBUTE') return resolution ? ' min-resolution="' + escape(resolution) + '"' : ''
+      if (key === 'METADATA_LINK') return video.metadataUrl
+        ? '<link rel="alternate" type="application/json" href="' + escape(video.metadataUrl) + '">' : ''
       return escape(values[key])
     })
   return new Response(request.method === 'HEAD' ? null : html, {

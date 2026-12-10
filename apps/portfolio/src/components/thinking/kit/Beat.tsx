@@ -35,13 +35,13 @@ export function Beat({
           {stage && (
             /* h2 so heading nav works inside long pieces; font-sans keeps
                the visual identical (headings otherwise inherit Suisse Intl). */
-            <h2 className="font-sans text-xs uppercase tracking-wide" style={{ color: 'var(--ink-dim)' }}>
+            <h2 className="font-sans text-xs uppercase tracking-wide" style={{ color: 'var(--piece-muted, var(--ink-dim))' }}>
               {stage.n} {stage.label}
             </h2>
           )}
           <p
             className={`max-w-[62ch] text-base leading-relaxed md:text-lg ${stage ? 'mt-3' : ''}`}
-            style={{ color: 'var(--ink)' }}
+            style={{ color: 'var(--piece-ink, var(--ink))' }}
           >
             {prose}
           </p>

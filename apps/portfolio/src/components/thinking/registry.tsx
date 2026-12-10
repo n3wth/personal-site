@@ -51,8 +51,10 @@ const WorkingNotes2026 = import.meta.env.SSR ? serverBodies['./pieces/WorkingNot
 const PdfCharspaceGotcha = import.meta.env.SSR ? serverBodies['./pieces/PdfCharspaceGotcha.tsx'] : lazy(() => import('./pieces/PdfCharspaceGotcha'))
 const ThisPage = import.meta.env.SSR ? serverBodies['./pieces/ThisPage.tsx'] : lazy(() => import('./pieces/ThisPage'))
 const FieldGuide = import.meta.env.SSR ? serverBodies['./pieces/FieldGuide/FieldGuide.tsx'] : lazy(() => import('./pieces/FieldGuide/FieldGuide'))
+const Prototyping = import.meta.env.SSR ? serverBodies['./pieces/Prototyping.tsx'] : lazy(() => import('./pieces/Prototyping'))
 
 const bodies: Record<string, ComponentType> = {
+  prototyping: Prototyping,
   'night-field': NightField,
   'agents-org-design': AgentsOrgDesign,
   'trust-production': TrustProduction,
