@@ -85,12 +85,13 @@
 @media (width < 1024px) and (scripting: enabled) {
   .portfolio-navigation { isolation: isolate; }
   /* The control pill has a visible edge, so it takes the same gutter as the brand. */
-  .portfolio-navigation :has(> .portfolio-nav-glass) { padding-inline-end: max(var(--compact-gutter), env(safe-area-inset-right)); }
+  .portfolio-navigation :has(> .portfolio-nav-glass) { padding-inline-end: calc(max(var(--compact-gutter), env(safe-area-inset-right)) - 4px); }
   .portfolio-nav-glass[data-glass-host] {
     display: block;
-    inset-block: calc((100% - 44px) / 2);
+    /* The visible pill is smaller than its two 44px tap targets, so it clears the top edge. */
+    inset-block: calc((100% - 36px) / 2);
     inset-inline: auto max(var(--compact-gutter), env(safe-area-inset-right));
-    inline-size: 92px;
+    inline-size: 84px;
     border-radius: 999px;
   }
 }
