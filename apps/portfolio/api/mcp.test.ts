@@ -55,7 +55,7 @@ describe('mcp endpoint', () => {
     const found = await (await rpc('tools/call', { name: 'get_project', arguments: { slug: 'r3' } })).json()
     expect(found.result.structuredContent.install).toBe('npx @n3wth/r3')
     expect(found.result.structuredContent.year).toBeNull()
-    expect(found.result.content[0].text).toContain('Memory that stays available')
+    expect(found.result.content[0].text).toContain('Local memory')
     const missing = await (await rpc('tools/call', { name: 'get_project', arguments: { slug: 'not-a-project' } })).json()
     expect(missing.error).toMatchObject({ code: -32602, message: 'Unknown project: not-a-project' })
   })

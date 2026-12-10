@@ -36,7 +36,7 @@ function ErrorPage() {
 
   return (
     <UtilityPage label="Error" title={headline} description={<>
-      Trying again usually clears it. If it keeps happening,{' '}
+      Try again. If it keeps happening,{' '}
       <a href="/support" className="underline underline-offset-4">get support</a>{' '}
       and include the details below.
     </>} actions={<>

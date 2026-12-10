@@ -27,7 +27,7 @@ describe('Contour homepage', () => {
     }
     expect(screen.queryByRole('navigation', { name: 'Scene destinations' })).toBeNull()
     expect(screen.getByRole('link', { name: 'See my work' })).toHaveAttribute('href', '/work')
-    expect(screen.getByRole('link', { name: 'Explore projects' })).toHaveAttribute('href', '/projects')
+    expect(screen.getByRole('link', { name: 'See projects' })).toHaveAttribute('href', '/projects')
     expect(screen.getByText(/I build tools for working with AI/)).toBeInTheDocument()
     expect(screen.queryByRole('navigation', { name: 'Site chapters' })).toBeNull()
     const landscape = screen.getByRole('region', { name: 'AI product lead at Google' }).querySelector('.home-artwork')!
