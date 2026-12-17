@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useListFocus } from '@n3wth/ui/primitives'
 import { Beat } from '../kit/Beat'
 
 /**
@@ -59,6 +60,11 @@ const RUNS: Run[] = [
 ]
 
 function TimelineScrubber() {
+  const { listRef, handleFocus, handleKeyDown } = useListFocus<HTMLDivElement>({
+    itemSelector: 'button',
+    orientation: 'horizontal',
+    hasRovingTabIndex: true,
+  })
   const [selected, setSelected] = useState<number | null>(null)
   const [hovered, setHovered] = useState<number | null>(null)
   const active = hovered ?? selected
@@ -76,12 +82,15 @@ function TimelineScrubber() {
 
   return (
     <div>
-      <p className="font-mono text-xs" style={{ color: 'var(--ink-faint)' }}>
+      <p className="font-mono text-xs" style={{ color: 'var(--ink-label)' }}>
         illustrative day — cron every 15 min, 9:00 to 17:00
       </p>
 
       <div
-        role="group"
+        ref={listRef}
+        role="toolbar"
+        onFocus={handleFocus}
+        onKeyDown={handleKeyDown}
         aria-label="Cron runs through the day, one tick per fifteen minutes"
         className="mt-4 flex touch-pan-y items-stretch gap-[3px]"
         onMouseLeave={() => setHovered(null)}
@@ -131,7 +140,7 @@ function TimelineScrubber() {
         })}
       </div>
 
-      <div className="mt-3 flex gap-5 font-mono text-[11px]" style={{ color: 'var(--ink-faint)' }}>
+      <div className="mt-3 flex gap-5 font-mono text-[11px]" style={{ color: 'var(--ink-label)' }}>
         <span className="flex items-center gap-1.5">
           <span className="inline-block h-2.5 w-2.5" style={{ background: 'var(--ink)' }} />
           changed something
@@ -145,7 +154,7 @@ function TimelineScrubber() {
       <div className="kit-specimen-swap mt-5 min-h-[3.5rem]" key={active ?? 'none'} aria-live="polite">
         {run ? (
           <p className="text-sm leading-relaxed" style={{ color: 'var(--ink)' }}>
-            <span className="font-mono text-xs" style={{ color: 'var(--ink-faint)' }}>
+            <span className="font-mono text-xs" style={{ color: 'var(--ink-label)' }}>
               {run.time}
             </span>{' '}
             — {run.caption}
