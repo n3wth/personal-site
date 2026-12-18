@@ -631,6 +631,33 @@ test('site identity is present in initial HTML and rendered routes', async ({ pa
   await expect(page.getByRole('heading', { level: 1, name: 'AI product lead at Google', exact: true })).toHaveCount(1)
 })
 
+test('the run timeline is one tab stop and arrow keys preview without selecting', async ({ page }, testInfo) => {
+  await page.goto('/thinking/gtd-mini')
+  const timeline = page.getByLabel('Cron runs through the day, one tick per fifteen minutes')
+  const ticks = timeline.getByRole('button')
+  await expect(timeline.locator('button:not([tabindex="-1"])')).toHaveCount(1)
+  await ticks.first().focus()
+  await page.keyboard.press('ArrowRight')
+  await expect(ticks.nth(1)).toBeFocused()
+  await expect(page.getByText(/Bumped a stale draft/)).toBeVisible()
+  await expect(ticks.nth(1)).toHaveAttribute('aria-pressed', 'false')
+  await page.keyboard.press('Space')
+  await page.keyboard.press('End')
+  await expect(ticks.last()).toBeFocused()
+  await page.keyboard.press('Home')
+  await expect(ticks.first()).toBeFocused()
+  await page.keyboard.press('ArrowLeft')
+  await expect(ticks.last()).toBeFocused()
+  await expect(ticks.nth(1)).toHaveAttribute('aria-pressed', 'true')
+  await page.keyboard.press('ArrowLeft')
+  await expect(ticks.nth(-2)).toBeFocused()
+  await page.screenshot({ path: testInfo.outputPath('run-timeline.png') })
+  await page.keyboard.press('Tab')
+  await expect(timeline.locator(':focus')).toHaveCount(0)
+  await page.keyboard.press('Shift+Tab')
+  await expect(ticks.nth(-2)).toBeFocused()
+})
+
 test('diagrams are immediately visible with normal motion', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   for (const route of ['/thinking/gtd-mini', '/library']) {
