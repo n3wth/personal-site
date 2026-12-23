@@ -131,8 +131,8 @@
       "id": "G02",
       "site": "garden",
       "title": "Give every durable fact one authoritative home",
-      "slug": "canonical-memory-authority",
-      "status": "planned",
+      "slug": "give-every-durable-fact-one-authoritative-home",
+      "status": "published",
       "priority": "P1",
       "keyword": "agent memory",
       "searchMetrics": {
@@ -149,7 +149,9 @@
       ],
       "sources": [
         "memory",
-        "prov-dm"
+        "agent-forget-bench",
+        "prov-dm",
+        "postgresql-materialized-views"
       ],
       "internalLinks": [
         "Knowledge Management Systems",
@@ -159,7 +161,7 @@
         "wiki/originals/ideas/2026-09-11-agent-memory-hierarchy-and-canonical-authority-321a0c"
       ],
       "originalAsset": "Publish a portable memory-location decision table.",
-      "url": "https://garden.n3wth.com/canonical-memory-authority"
+      "url": "https://garden.n3wth.com/give-every-durable-fact-one-authoritative-home"
     },
     {
       "id": "G03",

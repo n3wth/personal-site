@@ -1,0 +1,72 @@
+{
+  "id": "G02",
+  "contentPath": "apps/portfolio/content/Give Every Durable Fact One Authoritative Home.md",
+  "contentSha256": "0734b7d797542d2ca7bf312340b4682db27dd17ffe6350138a33deb4d626946a",
+  "reviewedAt": "2026-12-23",
+  "reviewer": "Webby editorial pass against live arXiv abstracts, W3C PROV-DM Recommendation, and PostgreSQL 19 documentation",
+  "decision": "pass",
+  "scores": {
+    "originality": 4,
+    "usefulness": 5,
+    "evidence": 5,
+    "clarity": 5,
+    "limitations": 5
+  },
+  "publicSafe": true,
+  "brandsChecked": true,
+  "internalLinksChecked": true,
+  "claimsComplete": true,
+  "reviewNotes": "Original contribution is the four-class memory-location decision table, the read-time conflict precedence rule, and the five-fact stale-duplicate test. All four outbound sources were fetched live and verified on 2026-12-23 across three independent domains. The escalation-email scenario is explicitly labeled hypothetical. Limits section bounds the thesis against distributed multi-writer systems, exploratory notes, and cross-team schema disagreements.",
+  "claims": [
+    {
+      "text": "[LongMemEval](https://arxiv.org/abs/2410.10813) breaks long-term memory into five core abilities: information extraction, multi-session reasoning, temporal reasoning, knowledge updates, and abstention, and divides system design into indexing, retrieval, and reading.",
+      "kind": "sourced",
+      "sourceId": "memory",
+      "sourcePassage": "five core long-term memory abilities of chat assistants: information extraction, multi-session reasoning, temporal reasoning, knowledge updates, and abstention ... a unified framework that breaks down the long-term memory design into three stages: indexing, retrieval, and reading.",
+      "limitation": "Describes a benchmark taxonomy and framework, not empirical validation of a single-writer production architecture.",
+      "verdict": "supported"
+    },
+    {
+      "text": "[AgentForgetBench](https://arxiv.org/abs/2612.33038) models every deletion in a memory harness at one of three granularities: an object (one fact), an event (one message), or an association (a file or group). When a store bundles outdated and valid facts together, deleting the stale unit erases valid memory alongside it.",
+      "kind": "sourced",
+      "sourceId": "agent-forget-bench",
+      "sourcePassage": "every deletion in a harness acts at an object (one fact), event (one message), or association (file or group) granularity. When a granularity bundles outdated and valid facts, deleting it erases valid memory too",
+      "limitation": "Preprint benchmark covering three natural streams, synthetic worlds, and three deployed memory stores; granularity tradeoffs depend on workload.",
+      "verdict": "supported"
+    },
+    {
+      "text": "The same benchmark reports that summary compaction causes retrieval loss that even lossless rewriting cannot fix, and that when a language model edits multi-fact entries in place, default prompts break down after three updates unless instructed to change only the modified fact.",
+      "kind": "sourced",
+      "sourceId": "agent-forget-bench",
+      "sourcePassage": "(1) summary compaction causes retrieval loss even lossless rewriting cannot fix; (2) when an LLM edits multi-fact Mem0 entries, default prompts break down after three updates, whereas appending an explicit rule to update only changed facts lifts clean updates while keeping untouched facts",
+      "limitation": "Finding is specific to the evaluated models, prompts, and memory harnesses in the preprint.",
+      "verdict": "supported"
+    },
+    {
+      "text": "In [PostgreSQL materialized views](https://www.postgresql.org/docs/current/rules-materializedviews.html), a view persists query results for fast reads, cannot be directly updated, and keeps its defining query so fresh data can be regenerated on refresh. The documentation notes the explicit tradeoff: reading the materialized view is faster than querying the base tables, and the data is not always current.",
+      "kind": "sourced",
+      "sourceId": "postgresql-materialized-views",
+      "sourcePassage": "the materialized view cannot subsequently be directly updated and that the query used to create the materialized view is stored in exactly the same way that a view's query is stored, so that fresh data can be generated for the materialized view with: REFRESH MATERIALIZED VIEW mymatview; ... While access to the data stored in a materialized view is often much faster than accessing the underlying tables directly or through a view, the data is not always current; yet sometimes current data is not needed.",
+      "limitation": "Relational database feature documentation used as an architectural analogy for agent memory projections.",
+      "verdict": "supported"
+    },
+    {
+      "text": "The [W3C PROV data model](https://www.w3.org/TR/prov-dm/) gives clean vocabulary for this distinction: a derivation is a transformation or construction of a new entity from a pre-existing one, and a revision is a derivation where the new entity is a revised version of an original.",
+      "kind": "sourced",
+      "sourceId": "prov-dm",
+      "sourcePassage": "A derivation is a transformation of an entity into another, an update of an entity resulting in a new one, or the construction of a new entity based on a pre-existing entity. ... A revision is a derivation for which the resulting entity is a revised version of some original.",
+      "limitation": "W3C Recommendation defining provenance concepts; adopting the vocabulary does not enforce consistency by itself.",
+      "verdict": "supported"
+    },
+    {
+      "text": "Consider a hypothetical example. Suppose an agent tracks a team's escalation email in a canonical contacts table, while past meeting summaries live in a vector store.",
+      "kind": "illustration",
+      "rationale": "Explicitly labeled hypothetical scenario illustrating how stale vector chunks outweigh a single canonical row when copies are stored instead of pointers."
+    },
+    {
+      "text": "Give every durable fact one authoritative home, and restrict every other store to either a pointer or a read-only projection rebuilt from that home.",
+      "kind": "recommendation",
+      "rationale": "Author's architectural rule; the Limits section bounds it against distributed multi-writer environments, exploratory notes, and cross-team schema disagreements."
+    }
+  ]
+}
