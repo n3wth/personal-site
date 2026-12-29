@@ -27,6 +27,12 @@
     mix-blend-mode: normal;
   }
 
+  /* The THEM photograph is on Home and Art, so it travels between them. */
+  ::view-transition-group(art-them) { animation-duration: 420ms; animation-timing-function: var(--route-ease); }
+  /* On any other route it has no partner: drop it rather than fade it over the navigation. */
+  ::view-transition-old(art-them):only-child { animation: none; opacity: 0; }
+  ::view-transition-new(art-them):only-child { animation: route-fade-in 280ms var(--route-ease) both; }
+
   /* The live content fades, with no snapshot, so nothing is drawn over the navigation. */
   [data-route-arrival] #main { animation: route-fade-in 280ms var(--route-ease) both; }
 }

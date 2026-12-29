@@ -82,6 +82,7 @@ export function Creative() {
         <div className="art-opening-scene">
           <div className="art-opening-image">
             <img
+              style={{ viewTransitionName: `art-${opener.id}` }}
               src={opener.image}
               srcSet={`${opener.image.replace('.webp', '-800.webp')} 800w, ${opener.image.replace('.webp', '-1200.webp')} 1200w, ${opener.image} 2000w`}
               sizes="(max-width: 767px) max(100vw, 91svh), max(100vw, 114svh)"
