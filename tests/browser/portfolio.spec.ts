@@ -475,6 +475,16 @@ test('Thinking defers the index and Field Guide defers its WebGL code', async ({
   scripts.length = 0
   await page.goto('/thinking/field-guide')
   await expect(page.getByRole('heading', { name: 'Figure out the story' })).toBeAttached()
+  const playa = page.getByRole('img', { name: /cracked playa/i })
+  const dusk = page.getByRole('img', { name: /playa at dusk/i })
+  for (const photograph of [playa, dusk]) {
+    await expect(photograph).toBeVisible()
+    await expect.poll(() => photograph.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0)
+  }
+  const [left, right] = await Promise.all([playa.boundingBox(), dusk.boundingBox()])
+  expect(left!.y).toBe(right!.y)
+  expect(left!.x + left!.width).toBeLessThanOrEqual(right!.x)
+  await expect(page.getByText('What happens when you stop scrolling?')).toBeVisible()
   expect(scripts.some(url => /\/(CameoCanvas|BikeCanvas|TeapotCanvas|FlythroughCanvas)\./.test(url))).toBe(false)
   const model = page.getByRole('img', { name: /homepage trail signpost/ })
   await expect(async () => {

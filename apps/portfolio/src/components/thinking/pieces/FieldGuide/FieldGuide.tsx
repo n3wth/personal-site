@@ -228,10 +228,9 @@ export default function FieldGuide() {
 
       {/* ---------- prologue ---------- */}
       <p className="max-w-[62ch] text-base leading-relaxed md:text-lg" style={{ color: 'var(--ink-dim)' }}>
-        A guide in three chapters: find the story, build the world, hand the playhead to the
-        reader. The worked example is this site. Every model, texture, and trick below is live on
-        the homepage right now, and the page you're reading performs each technique as it explains
-        it.
+        This site once opened on a desert at night. This guide rebuilds that scene in three
+        chapters. Find the story that gives the place meaning, build the objects that make it
+        recognizable, then decide what moves as the reader scrolls.
       </p>
 
       <p
@@ -242,18 +241,38 @@ export default function FieldGuide() {
         Most personal sites are inventories. Yours could be a place.
       </p>
 
-      <figure className="bleed mt-14" data-parallax>
-        <div className="h-[56svh] w-full overflow-hidden md:h-[74svh]" data-expand-clip>
-          <img
-            src="/images/empty-playa.webp"
-            alt="The Black Rock Desert playa, empty to the horizon under a pale sky"
-            className="h-full w-full scale-[1.16] object-cover will-change-transform"
-            loading="lazy"
-          />
+      <figure className="bleed mt-14">
+        <div className="grid grid-cols-2 gap-px overflow-hidden" data-expand-clip>
+          <div className="h-[clamp(13rem,43vw,34rem)] overflow-hidden">
+            <img
+              src="/images/empty-playa.webp"
+              srcSet="/images/empty-playa-800.webp 800w, /images/empty-playa-1200.webp 1200w, /images/empty-playa.webp 2000w"
+              sizes="50vw"
+              width={2000}
+              height={1116}
+              alt="Cracked playa stretching to a thin line of light on the horizon"
+              className="h-full w-full object-cover"
+              decoding="async"
+            />
+          </div>
+          <div className="h-[clamp(13rem,43vw,34rem)] overflow-hidden">
+            <img
+              src="/images/installations/them.webp"
+              srcSet="/images/installations/them-800.webp 800w, /images/installations/them-1200.webp 1200w, /images/installations/them.webp 2000w"
+              sizes="50vw"
+              width={2000}
+              height={1500}
+              alt="The playa at dusk, with distant installations against the mountains"
+              className="h-full w-full object-cover object-bottom"
+              decoding="async"
+            />
+          </div>
         </div>
         <figcaption className="mx-auto mt-3" style={{ maxWidth: 'var(--frame-max)', paddingInline: 'var(--gutter)' }}>
-          <span className="mono">/images/empty-playa.webp</span>
-          <span className="meta"> · the site before anyone builds anything</span>
+          <span className="meta">
+            The empty playa at left. At right, Black Rock City at dusk, from the <a href="/art#them" className="link-underline">THEM</a> project.
+            The desert gave the site its horizon. The installations gave visitors somewhere to go.
+          </span>
         </figcaption>
       </figure>
 
@@ -261,7 +280,7 @@ export default function FieldGuide() {
         <p className="text-base leading-relaxed md:text-lg" style={{ color: 'var(--ink)' }}>
           An inventory says what you've done: roles, dates, a grid of screenshots, a contact form.
           Useful, forgettable. A place says what it's like to be you for five minutes. The front
-          door here is a desert at night with five glowing structures, because that's the truest
+          door in the original design was a desert at night with five glowing structures, because that's the truest
           available fact about its owner: he ships AI products for a living and builds light art
           for the playa, and one of those had to become the ground the other stands on.
         </p>
@@ -314,7 +333,7 @@ export default function FieldGuide() {
               StoryBrand people built a whole methodology on that observation about brands, and it
               holds harder for personal pages. A visitor arrives mid-problem (hire someone, book a
               speaker, check whether you're real) and wants a guide, not an audience. So the
-              homepage greets them with somewhere to go instead of a banner announcing greatness.
+              original homepage gave them somewhere to go as soon as they arrived.
               The dish points at the sky for a living; this one is pointed at you.
             </>
           }
@@ -432,36 +451,32 @@ export default function FieldGuide() {
               demo. THEM stood in the Black Rock Desert as a pack of thylacines in steel and LED
               rope; the Pink Triangle faces the whole city from Twin Peaks every June. On the art
               page these photographs do documentary work. Here they're doing material work: proof
-              that the place your site describes exists somewhere outside a GPU.
+              that the place your site describes exists somewhere outside a GPU. In the digital
+              scene, the pack gives the camera something to pass. The triangle gives the eye
+              somewhere to go beyond it.
             </>
           }
         />
 
         <div className="bleed mt-4" style={{ paddingInline: 'var(--gutter)' }}>
-          <div className="mx-auto grid gap-6 md:grid-cols-2" style={{ maxWidth: '1600px' }}>
-          <figure data-parallax>
-            <div className="aspect-[4/3] w-full overflow-hidden">
-              <img
-                src="/images/installations/them.webp"
-                alt="THEM: thylacine light sculptures glowing at night in the Black Rock Desert"
-                className="h-full w-full scale-[1.16] object-cover will-change-transform"
-                loading="lazy"
-              />
-            </div>
-            <figcaption className="meta mt-2">THEM, Black Rock Desert. Its steel understudies hold still in the finale below.</figcaption>
-          </figure>
-          <figure data-parallax>
-            <div className="aspect-[4/3] w-full overflow-hidden">
+          <figure className="mx-auto max-w-[72rem]" data-parallax>
+            <div className="aspect-video w-full overflow-hidden rounded-lg">
               <img
                 src="/images/installations/pink-triangle.webp"
+                srcSet="/images/installations/pink-triangle-640.webp 640w, /images/installations/pink-triangle-960.webp 960w, /images/installations/pink-triangle-1280.webp 1280w, /images/installations/pink-triangle.webp 2000w"
+                sizes="(min-width: 1200px) 1152px, 100vw"
+                width={2000}
+                height={1125}
                 alt="The illuminated Pink Triangle installation on Twin Peaks over San Francisco at night"
                 className="h-full w-full scale-[1.16] object-cover will-change-transform"
                 loading="lazy"
               />
             </div>
-            <figcaption className="meta mt-2">Pink Triangle, Twin Peaks. On the homepage it holds the far ridge.</figcaption>
+            <figcaption className="meta mt-2">
+              <a href="/art#pink-triangle" className="link-underline">Pink Triangle</a>, Twin Peaks.
+              In the original homepage scene it held the far ridge.
+            </figcaption>
           </figure>
-          </div>
         </div>
       </section>
 
@@ -486,6 +501,30 @@ export default function FieldGuide() {
             </>
           }
         />
+
+        <figure className="my-12 max-w-3xl border-y py-6" style={{ borderColor: 'var(--rail)' }}>
+          <figcaption className="display text-lg">What happens when you stop scrolling?</figcaption>
+          <dl className="mt-5 grid gap-7 sm:grid-cols-2">
+            <div>
+              <dt className="text-base font-medium">The page’s clock</dt>
+              <dd className="mt-3">
+                <div aria-hidden="true" className="flex items-center gap-2 text-sm" style={{ color: 'var(--ink-dim)' }}>
+                  Enter <span className="h-px flex-1 bg-[var(--ink-dim)]" /> Stop <span className="h-px flex-1 bg-[var(--ink-dim)]" /> Finish
+                </div>
+                <p className="meta mt-3">The opening line finishes its reveal even if you stop.</p>
+              </dd>
+            </div>
+            <div>
+              <dt className="text-base font-medium">The reader’s clock</dt>
+              <dd className="mt-3">
+                <div aria-hidden="true" className="flex items-center gap-2 text-sm" style={{ color: 'var(--ink-dim)' }}>
+                  Scroll <span className="flex-1 border-t border-dashed border-[var(--ink-dim)]" /> Hold <span className="flex-1 border-t border-dashed border-[var(--ink-dim)]" /> Reverse
+                </div>
+                <p className="meta mt-3">The bike pauses at the current frame. Scroll back to undo the build.</p>
+              </dd>
+            </div>
+          </dl>
+        </figure>
 
         <Beat
           prose={
@@ -528,7 +567,7 @@ export default function FieldGuide() {
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <a href="/" className="btn">
-            Walk the field
+            Visit the homepage
           </a>
           <a href="/thinking/night-field" className="btn">
             What broke building it

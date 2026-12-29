@@ -32,7 +32,7 @@ const CAPTIONS = [
   {
     label: 'pack',
     text:
-      'The pack is holding still. On the homepage these three amble on their own clock; that is the movie. A flythrough running two clocks at once reads as broken, so each scene picks one and commits.',
+      'The pack is holding still. On the original homepage these three ambled on their own clock. Here the camera supplies the motion, so you can pause on the pack or back up and see it approach again.',
   },
   {
     label: 'dish',
