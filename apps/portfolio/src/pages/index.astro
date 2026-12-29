@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/SiteLayout.astro'
 import Content from '../screens/Home'
+import { ProjectVisual } from '../components/ProjectVisual'
 import HomeActions from '../components/HomeActions'
 import { SiteHeading, SiteText } from '@n3wth/ui/site'
 import { installations, projects, sections } from '../data/content'
@@ -20,14 +21,15 @@ const essay = articles.find(item => item.id === 'field-guide')!
         <img
           src={installation.image}
           srcset={`${installation.image.replace('.webp', '-800.webp')} 800w, ${installation.image.replace('.webp', '-1200.webp')} 1200w, ${installation.image} 2000w`}
-          sizes="(min-width: 1152px) 680px, (min-width: 768px) 60vw, 100vw"
+          sizes="(max-width: 767px) max(100vw, 91svh), max(100vw, 114svh)"
           width="2000"
           height="1500"
           alt={installation.imageAlt}
           loading="lazy"
           decoding="async"
+          style="view-transition-name: art-them"
         />
-        <div>
+        <div class="home-installation-caption">
           <SiteHeading level={3} variant="section"><a href={`${sections.art.href}#${installation.id}`}>{installation.title}</a></SiteHeading>
           <SiteText>Lighting and Circle of Light ring.</SiteText>
           <SiteText variant="supporting" className="home-installation-location">Installation · {installation.location} · {installation.year}</SiteText>
@@ -35,12 +37,14 @@ const essay = articles.find(item => item.id === 'field-guide')!
       </article>
       <div class="home-selection-stories">
         <article>
-          <SiteHeading level={3} variant="item"><a href={project.url}>{project.name}</a></SiteHeading>
+          <div class="home-story-visual home-story-visual--project"><ProjectVisual slug={project.id} /></div>
+          <SiteHeading level={3} variant="section"><a href={project.url}>{project.name}</a></SiteHeading>
           <SiteText>{project.description}</SiteText>
           <SiteText variant="supporting" className="home-selection-kind">Project</SiteText>
         </article>
         <article>
-          <SiteHeading level={3} variant="item"><a href={`${sections.thinking.href}/${essay.id}`}>{essay.title}</a></SiteHeading>
+          <div class="home-story-visual"><img src="/images/empty-playa.webp" srcset="/images/empty-playa-800.webp 800w, /images/empty-playa-1200.webp 1200w, /images/empty-playa.webp 2000w" sizes="(max-width: 767px) 134vw, (min-width: 1152px) 690px, 64vw" width="2000" height="1116" alt="The Black Rock Desert playa, empty to the horizon under a pale sky" loading="lazy" decoding="async" /></div>
+          <SiteHeading level={3} variant="section"><a href={`${sections.thinking.href}/${essay.id}`}>{essay.title}</a></SiteHeading>
           <SiteText>A field guide to telling a story through place and motion on the web.</SiteText>
           <SiteText variant="supporting" className="home-selection-kind">Article · {new Date(essay.date).toLocaleDateString('en', { dateStyle: 'long', timeZone: 'UTC' })}</SiteText>
         </article>
@@ -52,23 +56,48 @@ const essay = articles.find(item => item.id === 'field-guide')!
 <style>
   .home-selection { padding-block: var(--spacing-8) var(--spacing-12); }
   .home-selection-grid { margin-block-start: var(--spacing-6); }
-  .home-installation { display: grid; gap: var(--spacing-3); align-items: center; }
-  .home-installation img { display: block; width: 100%; height: auto; border-radius: var(--radius-element); }
-  .home-installation-location { margin-block-start: var(--spacing-2); }
+  /* The photograph runs edge to edge; its caption returns to the page gutter. */
+  .home-installation { position: relative; inline-size: 100vw; margin-inline: calc(50% - 50vw); }
+  .home-installation img { display: block; inline-size: 100%; block-size: min(68svh, 125vw); object-fit: cover; object-position: center bottom; }
+  .home-installation-caption {
+    display: grid;
+    max-inline-size: var(--frame-max);
+    margin-inline: auto;
+    padding: var(--spacing-4) var(--gutter) 0;
+  }
+  .home-installation-caption :global(.home-installation-location) { margin-block-start: var(--spacing-2); }
   .home-selection a {
     display: inline-flex;
     align-items: center;
     min-block-size: 44px;
     text-decoration: none;
   }
-  .home-selection a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+  .home-selection article { position: relative; }
+  /* The whole piece, picture included, is one target. */
+  .home-selection article :global(h3) a::after { content: ''; position: absolute; inset: 0; }
+  .home-selection article:hover a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
   .home-selection :global(.home-selection-kind) { margin-block-start: var(--spacing-2); }
   .home-selection a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
-  .home-selection-stories { display: grid; gap: var(--spacing-4); margin-block-start: var(--spacing-6); }
-  .home-selection-stories article { padding-block-start: var(--spacing-4); border-block-start: 1px solid var(--rail); }
+  .home-selection-stories { display: grid; gap: var(--spacing-12); margin-block-start: var(--spacing-12); }
   .home-selection-stories p { max-inline-size: 54ch; }
+  .home-story-visual {
+    display: grid;
+    aspect-ratio: 4 / 3;
+    margin-block-end: var(--spacing-4);
+    overflow: hidden;
+    border-radius: var(--radius-element);
+    background: var(--color-background-surface);
+  }
+  .home-story-visual img { inline-size: 100%; block-size: 100%; object-fit: cover; }
+  .home-story-visual--project { place-items: center; padding: var(--spacing-6); }
+  .home-story-visual--project :global(.project-visual) { inline-size: 100%; min-block-size: 0; padding: 0; background: none; }
+  /* The graph carries the example here; its question and answer stay on Projects. */
+  .home-story-visual--project :global(.project-memory p) { display: none; }
+  .home-story-visual--project :global(.project-memory svg) { max-inline-size: 26rem; }
   @media (min-width: 768px) {
-    .home-installation { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--spacing-8); }
+    .home-installation img { block-size: min(85svh, 75vw); }
+    .home-installation-caption { grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; column-gap: var(--spacing-8); }
+    .home-installation-caption :global(.home-installation-location) { grid-area: 1 / 2; margin: 0; }
     .home-selection-stories { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-8); }
   }
 </style>
