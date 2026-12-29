@@ -12,7 +12,7 @@
 
 .portfolio-story-copy {
   min-inline-size: 0;
-  padding: var(--spacing-5) var(--story-gutter) var(--spacing-8);
+  padding: clamp(1.25rem, 4svh, 2.75rem) var(--story-gutter) clamp(2rem, 5svh, 3.5rem);
 }
 
 .portfolio-story-copy .portfolio-story-title {

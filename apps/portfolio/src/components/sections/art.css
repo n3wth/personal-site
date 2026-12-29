@@ -45,7 +45,7 @@
   letter-spacing: -.02em;
 }
 
-.art-provenance { margin: var(--spacing-3) 0 0; }
+.art-provenance { margin: var(--spacing-3) 0 0; max-inline-size: 60ch; }
 .art-credits {
   max-inline-size: 60ch;
   margin: var(--spacing-1) 0 0;
@@ -53,9 +53,7 @@
   text-wrap: pretty;
 }
 
-.art-works {
-  padding-bottom: 3rem;
-}
+.art-works { padding-bottom: clamp(1rem, 4svh, 3rem); }
 
 .art-work-image img {
   display: block;
