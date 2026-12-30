@@ -334,5 +334,37 @@
     "quality": "Official PostgreSQL 19 documentation describing read-only persisted query projections; specific to relational databases, used here as an architectural pattern.",
     "discoveredOn": "2026-12-23",
     "readVia": "Official PostgreSQL documentation page fetched via HTTP on 2026-12-23"
+  },
+  "rfc9110-idempotency": {
+    "title": "RFC 9110: HTTP Semantics, section 9.2.2 Idempotent Methods",
+    "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
+    "kind": "standard",
+    "quality": "IETF Internet Standard published June 2022 defining HTTP method semantics and automatic retry conditions.",
+    "discoveredOn": "2026-12-30",
+    "readVia": "Official RFC Editor HTML and text fetched directly; section 9.2.2 read"
+  },
+  "limbo-duplicate-actions": {
+    "title": "Where Does Exactly-Once Live? Model, Harness, and Tool-Contract Effects on Duplicate Side Effects in LLM Agents",
+    "url": "https://arxiv.org/abs/2609.29095",
+    "kind": "research",
+    "quality": "September 2026 preprint by Jiapeng Li evaluating duplicate agent actions in a deterministic sandbox; not a production measurement.",
+    "discoveredOn": "2026-12-30",
+    "readVia": "Live web search followed by direct fetch of the arXiv abstract page and full HTML paper"
+  },
+  "ietf-idempotency-key-09": {
+    "title": "The Idempotency-Key HTTP Header Field, draft-ietf-httpapi-idempotency-key-header-09",
+    "url": "https://www.ietf.org/archive/id/draft-ietf-httpapi-idempotency-key-header-09.html",
+    "kind": "standard",
+    "quality": "IETF HTTPAPI working group Internet-Draft dated November 21, 2026; work in progress, not a published RFC.",
+    "discoveredOn": "2026-12-30",
+    "readVia": "Official IETF HTML and text fetched directly; sections 1 through 2.7 read"
+  },
+  "stripe-idempotent-requests": {
+    "title": "Stripe API Reference: Idempotent requests",
+    "url": "https://docs.stripe.com/api/idempotent_requests",
+    "kind": "implementation",
+    "quality": "Maintained vendor documentation of its own idempotency implementation; retention details differ by API version.",
+    "discoveredOn": "2026-12-30",
+    "readVia": "Official API reference page fetched directly and read"
   }
 }

@@ -337,9 +337,9 @@
     {
       "id": "G08",
       "site": "garden",
-      "title": "Make retries safe for tools that change things",
-      "slug": "idempotent-agent-tools",
-      "status": "planned",
+      "title": "Agent retries need an identity that survives restarts",
+      "slug": "agent-retries-need-an-identity-that-survives-restarts",
+      "status": "published",
       "priority": "P2",
       "keyword": "idempotency",
       "searchMetrics": {
@@ -355,8 +355,10 @@
         "reconcile ambiguous responses"
       ],
       "sources": [
-        "retries",
-        "mcp"
+        "rfc9110-idempotency",
+        "limbo-duplicate-actions",
+        "ietf-idempotency-key-09",
+        "stripe-idempotent-requests"
       ],
       "internalLinks": [
         "System Design",
@@ -366,7 +368,7 @@
         "concepts/reliable-frontier-model-operating-system"
       ],
       "originalAsset": "Offer a tested idempotency example to a relevant SDK.",
-      "url": "https://garden.n3wth.com/idempotent-agent-tools"
+      "url": "https://garden.n3wth.com/agent-retries-need-an-identity-that-survives-restarts"
     },
     {
       "id": "G09",
