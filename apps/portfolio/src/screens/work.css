@@ -57,7 +57,7 @@
 .work-chapter:first-child .work-company { font-size: var(--font-size-2xl); }
 .work-detail, .work-period { font-size: var(--font-size-sm); color: var(--ink-dim); }
 .work-period { white-space: nowrap; font-variant-numeric: tabular-nums; }
-.work-chapter-story { max-inline-size: 62ch; }
+.work-chapter-story { max-inline-size: 62ch; line-height: 1.55; }
 .work-education { padding-block: var(--spacing-8); max-width: 65ch; }
 
 @media (min-width: 1024px) {
